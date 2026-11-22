@@ -874,12 +874,14 @@ body.rolled.sliding-out main { transform: translateX(var(--outX, 200px)) transla
   }
   function clearU() { cancelAnimationFrame(raf); mainEl.style.removeProperty("--u"); mainEl.style.clipPath = ""; }
   function ease(k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
-  function animU(from, to, ms, done) {
+  // gentle start that gets going at once (no slow "wait" at the beginning), easing out at the end
+  function easeOut(k) { return 1 - Math.pow(1 - k, 2.4); }
+  function animU(from, to, ms, done, ez) {
     cancelAnimationFrame(raf);
-    var t0 = performance.now();
+    var t0 = performance.now(), f = ez || ease;
     function step(now) {
       var k = Math.min(1, (now - t0) / ms);
-      setU(from + (to - from) * ease(k));
+      setU(from + (to - from) * f(k));
       if (k < 1) raf = requestAnimationFrame(step); else if (done) done();
     }
     raf = requestAnimationFrame(step);
@@ -939,8 +941,8 @@ body.rolled.sliding-out main { transform: translateX(var(--outX, 200px)) transla
     later(function () { B.add("tube-gone"); B.remove("rolled", "sliding-out"); }, 1650, false); // case fades; scroll comes forward and grows
     later(function () {
       var to = mainEl.offsetHeight;
-      animU(ROLL, to, unrollMs(to - ROLL), clearU);         // unroll with everything on it
-    }, 2600, false);
+      animU(ROLL, to, unrollMs(to - ROLL), clearU, easeOut); // unroll with everything on it (starts while it is still rising, so no pause)
+    }, 2200, false);
   }
 
   // Roll up: the scroll rolls back up, slides back into the case, the cap goes back on and the seal returns.
