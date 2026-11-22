@@ -665,6 +665,19 @@ body.rolled.sliding-out main { transform: translateX(var(--outX, 200px)) transla
 .tube-end, .tube-cap { top: -8%; height: 116%; }
 .tube-end { width: calc(var(--tubeH) * .42); left: calc(var(--tubeH) * -.42 + var(--tubeH) * .16); }
 .tube-cap { width: calc(var(--tubeH) * .62); right: calc(var(--tubeH) * -.62 + var(--tubeH) * .14); }
+/* ================= smoother unroll (22 Nov) =================
+   The bottom rod is a real element (.rod-bottom) moved with a GPU transform; the old main::after rod is off.
+   The big blurred filter shadow under the whole scroll is replaced by a cheap box-shadow, and <main> gets its own layer. */
+main { will-change: transform; }
+main::after { display: none !important; }
+main::before { filter: none !important; box-shadow: 0 22px 40px -10px rgba(0, 0, 0, .55); }
+.rod-bottom { position: absolute; left: -12px; right: -12px; top: calc(100% - 18px); height: 18px; z-index: -1; pointer-events: none;
+  will-change: transform; opacity: 0; transition: opacity .45s var(--ease);
+  background:
+    linear-gradient(90deg, #D4AE5A 0 20px, #8A6A2A 20px 23px, transparent 23px calc(100% - 23px), #8A6A2A calc(100% - 23px) calc(100% - 20px), #D4AE5A calc(100% - 20px)),
+    linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, .5); }
+body.opened.scroll-on .rod-bottom { opacity: 1; }
 </style>
 </head>
 <body data-version="church">
@@ -868,21 +881,28 @@ body.rolled.sliding-out main { transform: translateX(var(--outX, 200px)) transla
   // ---- the big scroll: clip <main> from the top down and move the bottom rod with the edge ----
   var mainEl = document.querySelector("main");
   var raf = 0;
+  // the bottom rod is a real element moved with a transform (cheap for the browser), not a pseudo-element moved with a CSS variable
+  var rodB = document.createElement("div");
+  rodB.className = "rod-bottom"; rodB.setAttribute("aria-hidden", "true");
+  mainEl.appendChild(rodB);
   function setU(u) {
-    mainEl.style.setProperty("--u", u + "px");
-    mainEl.style.clipPath = "inset(-80px -80px calc(100% - " + u + "px) -80px)";
+    var H = setU.H || mainEl.offsetHeight;   // measured once per animation, not every frame
+    mainEl.style.clipPath = "inset(-80px -80px " + Math.max(0, H - u) + "px -80px)";
+    rodB.style.top = "0px";
+    rodB.style.transform = "translate3d(0," + (u - 18) + "px,0)";
   }
-  function clearU() { cancelAnimationFrame(raf); mainEl.style.removeProperty("--u"); mainEl.style.clipPath = ""; }
+  function clearU() { cancelAnimationFrame(raf); mainEl.style.clipPath = ""; rodB.style.top = ""; rodB.style.transform = ""; }
   function ease(k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
   // gentle start that gets going at once (no slow "wait" at the beginning), easing out at the end
   function easeOut(k) { return 1 - Math.pow(1 - k, 2.4); }
   function animU(from, to, ms, done, ez) {
     cancelAnimationFrame(raf);
     var t0 = performance.now(), f = ez || ease;
+    setU.H = mainEl.offsetHeight;
     function step(now) {
       var k = Math.min(1, (now - t0) / ms);
       setU(from + (to - from) * f(k));
-      if (k < 1) raf = requestAnimationFrame(step); else if (done) done();
+      if (k < 1) raf = requestAnimationFrame(step); else { setU.H = 0; if (done) done(); }
     }
     raf = requestAnimationFrame(step);
   }
@@ -1127,7 +1147,7 @@ body.rolled.sliding-out main { transform: translateX(var(--outX, 200px)) transla
     ctx.translate(p.x, p.y); ctx.rotate(p.rot);
     ctx.scale(.45 + .55 * Math.abs(Math.cos(p.flip)), 1);
     ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
-    ctx.shadowColor = "rgba(232,121,139,.4)"; ctx.shadowBlur = s * .4;
+    // (no canvas glow: it is slow to draw every frame while the scroll animates)
     ctx.beginPath();
     ctx.moveTo(0, s * .35);
     ctx.bezierCurveTo(-s * .1, s * .25, -s, -s * .15, -s * .55, -s * .6);
