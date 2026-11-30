@@ -261,7 +261,13 @@ main { position: relative; z-index: 1; min-height: 100%; display: flex; flex-dir
 .lb-next { right: max(12px, env(safe-area-inset-right, 0px)); top: 50%; margin-top: -23px; }
 .lb-count { margin: 0; color: rgba(255,255,255,.85); font: 500 13px var(--body); letter-spacing: .18em; }
 @media (max-width: 600px) { .lb-prev, .lb-next { top: auto; bottom: max(16px, env(safe-area-inset-bottom, 0px)); margin-top: 0; } .lb-prev { left: 22%; } .lb-next { right: 22%; } .lb-count { position: absolute; bottom: max(30px, env(safe-area-inset-bottom, 0px)); } }
-body.lb-open { overflow: hidden; }/* ---------- swipe through the stamp photos ---------- */
+body.lb-open { overflow: hidden; }
+.lightbox.single .lb-prev, .lightbox.single .lb-next, .lightbox.single .lb-count { display: none; }
+@media (max-width: 700px) {
+  .lightbox.single { display: block; overflow: auto; -webkit-overflow-scrolling: touch; padding: 76px 12px 24px; text-align: center; }
+  .lightbox.single .lb-img { max-width: none; max-height: none; width: auto; height: min(72vh, 620px); height: min(72dvh, 620px); }
+  .lightbox.single .lb-close { position: fixed; }
+}/* ---------- swipe through the stamp photos ---------- */
 .stamp-photo { touch-action: pan-y; }
 .ph { -webkit-user-drag: none; user-select: none; }
 .stamp-dots { position: absolute; left: calc(var(--w) * .032); bottom: calc(var(--w) * .024); display: flex; gap: 4px; }
@@ -792,8 +798,8 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
           <details><summary>Can I bring a guest?</summary>
             <p>We'd love to celebrate with everyone, but space is limited. If you'd like to bring a plus one, please message us first and we'll do our best to make room.</p></details>
           <details><summary>Where can I park?</summary>
-            <p><b>Morning · Church (PJEFC)</b><br>Parking at PJEFC is limited and kept for families with young children, the elderly and OKU. Nearby options: roadside bays on Jalan 13/6, Infinite Centre (Konica Minolta, RM5, cash only), Good Day Milk Factory (RM4.40, cashless) and Jaya One (RM5.50, cashless). Please come early and follow the parking team. Tap the map to enlarge.</p>
-            <a class="park-map" href="parking.webp" target="_blank" rel="noopener"><img src="parking.webp" alt="Map of parking near PJEFC: A PJEFC, B roadside on Jalan 13/6, C Konica Minolta, D Good Day Milk Factory, E Jaya One" loading="lazy" width="1395" height="825"></a>
+            <p><b>Morning · Church (PJEFC)</b><br>Parking is available on the premises, and there are some nearby options too. Tap the map below to see them.</p>
+            <a class="park-map" href="parking.webp" target="_blank" rel="noopener" aria-label="Enlarge parking map"><img src="parking.webp" alt="Map of parking near PJEFC: A PJEFC, B roadside on Jalan 13/6, C Konica Minolta, D Good Day Milk Factory, E Jaya One" loading="lazy" width="1395" height="825"></a>
             <p class="v-both"><b>Evening · Dinner (Rama V)</b><br>Valet parking is available: just hand your key to the valet. Parking at the venue is limited, so please carpool if you can. If it's full, park along the roadside nearby.</p></details>
           <details><summary>Travelling from overseas?</summary>
             <p>The nearest airport is Kuala Lumpur International Airport (KLIA), about 45 to 60 minutes by car to Petaling Jaya<span class="v-both"> and Kuala Lumpur</span>. All times are Malaysia time (GMT+8). Message us if you'd like hotel suggestions.</p></details>
@@ -1041,8 +1047,21 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), count = document.getElementById("lb-count");
   var pics = Array.prototype.slice.call(document.querySelectorAll(".stamp-photo .ph"));
   if (!stampPhoto || !lb || !pics.length) return;
-  var idx = 0, lastFocus = null;
+  var idx = 0, lastFocus = null, single = false;
+  // The parking map opens in the same viewer, on its own (no arrows; on phones it scrolls sideways).
+  var park = document.querySelector(".park-map");
+  if (park) park.addEventListener("click", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var p = park.querySelector("img");
+    single = true; lb.classList.add("single"); lastFocus = park;
+    img.src = park.getAttribute("href"); img.alt = p.alt;
+    lb.hidden = false; document.body.classList.add("lb-open");
+    lb.scrollLeft = 0; lb.scrollTop = 0;
+    lb.getBoundingClientRect(); lb.classList.add("show");
+    document.getElementById("lb-close").focus();
+  });
   function show(i, animate) {
+    if (single) return;
     idx = (i + pics.length) % pics.length;
     var set = function () { img.src = pics[idx].src; img.alt = pics[idx].alt; count.textContent = (idx + 1) + " / " + pics.length; img.classList.remove("swap"); };
     if (animate) { img.classList.add("swap"); setTimeout(set, 180); } else set();
@@ -1058,7 +1077,7 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   }
   function closeBox() {
     lb.classList.remove("show"); document.body.classList.remove("lb-open");
-    setTimeout(function () { lb.hidden = true; }, 350);
+    setTimeout(function () { lb.hidden = true; lb.classList.remove("single"); single = false; }, 350);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   stampPhoto.addEventListener("click", function (e) { if (!scene.classList.contains("done")) return; e.stopPropagation(); if (window.stampWasSwiped && window.stampWasSwiped()) return; openBox(); });
