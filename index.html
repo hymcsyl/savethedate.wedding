@@ -220,6 +220,9 @@ main { position: relative; z-index: 1; min-height: 100%; display: flex; flex-dir
 .faq details[open] summary::after { content: "\2013"; }
 .faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .faq details p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--text2); }
+.faq details p b { font-weight: 600; }
+.park-map { display: block; margin: 0 0 14px; }
+.park-map img { display: block; width: 100%; height: auto; border: 1px solid rgba(184, 146, 58, .45); }
 
 /* ---------- laptops and wide screens: card on the left (stays in view), everything else on the right ---------- */
 @media (min-width: 99999px) { /* two-column layout switched off 21 Nov: everything sits in one big scroll */
@@ -693,7 +696,6 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
             <div class="stamp">
               <div class="stamp-photo">
                 <img class="ph on" draggable="false" src="photo-walk.jpg" style="object-position: 55% 48%" alt="Yoong Ming and Cassey walking along a garden path in kimono">
-                <img class="ph" draggable="false" src="photo-deer.jpg" style="object-position: 44% 62%" alt="Yoong Ming and Cassey holding a sign: 好久不见，婚礼见，2027.05.01">
                 <img class="ph" draggable="false" src="photo-kamikochi.jpg" style="object-position: 47% 55%" alt="Yoong Ming and Cassey sitting back to back by a mountain river">
                 <img class="ph" draggable="false" src="photo-kimono.jpg" style="object-position: 50% 38%" alt="Yoong Ming and Cassey in kimono">
                 <img class="ph" draggable="false" src="photo-shirakawa.jpg" style="object-position: 46% 50%" alt="Yoong Ming and Cassey in front of rice fields and a thatched farmhouse">
@@ -787,6 +789,12 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
         <div class="faq">
           <details><summary>When will we get the full details?</summary>
             <p>Your formal invitation will come around February to March 2027, with the times and a link to RSVP.</p></details>
+          <details><summary>Can I bring a guest?</summary>
+            <p>We'd love to celebrate with everyone, but space is limited. If you'd like to bring a plus one, please message us first and we'll do our best to make room.</p></details>
+          <details><summary>Where can I park?</summary>
+            <p><b>Morning · Church (PJEFC)</b><br>Parking at PJEFC is limited and kept for families with young children, the elderly and OKU. Nearby options: roadside bays on Jalan 13/6, Infinite Centre (Konica Minolta, RM5, cash only), Good Day Milk Factory (RM4.40, cashless) and Jaya One (RM5.50, cashless). Please come early and follow the parking team. Tap the map to enlarge.</p>
+            <a class="park-map" href="parking.webp" target="_blank" rel="noopener"><img src="parking.webp" alt="Map of parking near PJEFC: A PJEFC, B roadside on Jalan 13/6, C Konica Minolta, D Good Day Milk Factory, E Jaya One" loading="lazy" width="1395" height="825"></a>
+            <p class="v-both"><b>Evening · Dinner (Rama V)</b><br>Valet parking is available: just hand your key to the valet. Parking at the venue is limited, so please carpool if you can. If it's full, park along the roadside nearby.</p></details>
           <details><summary>Travelling from overseas?</summary>
             <p>The nearest airport is Kuala Lumpur International Airport (KLIA), about 45 to 60 minutes by car to Petaling Jaya<span class="v-both"> and Kuala Lumpur</span>. All times are Malaysia time (GMT+8). Message us if you'd like hotel suggestions.</p></details>
         </div>
