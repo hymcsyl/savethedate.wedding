@@ -221,6 +221,11 @@ main { position: relative; z-index: 1; min-height: 100%; display: flex; flex-dir
 .faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .faq details p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--text2); }
 .faq details p b { font-weight: 600; }
+/* Chinese lines under English headings, questions and answers (30 Nov) */
+.h-zh { display: block; margin-top: 4px; font-family: var(--zh); font-style: normal; font-weight: 600; font-size: .62em; letter-spacing: .12em; }
+.q-zh { display: block; margin-top: 3px; font-family: var(--zh); font-weight: 500; font-size: 14px; opacity: .85; }
+.faq details p.a-zh { font-family: var(--zh); font-size: 14.5px; line-height: 1.75; }
+.sig-zh { display: block; margin-top: 6px; font-family: var(--zh); font-style: normal; font-size: 13px; letter-spacing: .1em; }
 .park-map { display: block; margin: 0 0 14px; }
 .park-map img { display: block; width: 100%; height: auto; border: 1px solid rgba(184, 146, 58, .45); }
 
@@ -728,9 +733,9 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
           <p class="c-zh">何勇明 · 苏泳霖</p>
           <div class="c-rule"><i></i></div>
           <p class="c-date">01 · 05 · 2027</p>
-          <p class="c-day">Saturday, 1 May 2027</p>
-          <p class="c-venue"><em>Morning</em> · Church · PJEFC, Petaling Jaya<br>Light refreshments after the service</p>
-          <p class="c-follow">Formal invitation to follow</p>
+          <p class="c-day">Saturday, 1 May 2027 · 星期六</p>
+          <p class="c-venue"><em>Morning</em> 上午 · Church 教堂 · PJEFC, Petaling Jaya<br>Light refreshments after the service · 礼拜后备有茶点</p>
+          <p class="c-follow">Formal invitation to follow · 正式请柬随后奉上</p>
         </div>
       </div>
     </div>
@@ -755,22 +760,22 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   </div>
 
   <div class="after" id="after" hidden>
-    <a class="btn btn-solid" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
-    <a class="btn btn-ghost" id="site" target="_blank" rel="noopener">View our wedding website</a>
+    <a class="btn btn-solid" id="cal" target="_blank" rel="noopener">Add to Google Calendar · 加入谷歌日历</a>
+    <a class="btn btn-ghost" id="site" target="_blank" rel="noopener">View our wedding website · 浏览婚礼网站</a>
     <div class="extra">
       <section class="sec" aria-labelledby="cd-h">
-        <p class="sec-eye">Counting down</p>
-        <h2 id="cd-h">Until we say "I do"</h2>
+        <p class="sec-eye">Counting down · 倒数计时</p>
+        <h2 id="cd-h">Until we say "I do"<span class="h-zh">直到我们说"我愿意"</span></h2>
         <div class="cd" role="timer" aria-live="off">
-          <div><b id="cd-d">–</b><span>Days</span></div>
-          <div><b id="cd-h2">–</b><span>Hours</span></div>
-          <div><b id="cd-m">–</b><span>Mins</span></div>
-          <div><b id="cd-s">–</b><span>Secs</span></div>
+          <div><b id="cd-d">–</b><span>Days 天</span></div>
+          <div><b id="cd-h2">–</b><span>Hours 时</span></div>
+          <div><b id="cd-m">–</b><span>Mins 分</span></div>
+          <div><b id="cd-s">–</b><span>Secs 秒</span></div>
         </div>
       </section>
 
       <section class="sec" aria-label="Scripture for our marriage">
-        <p class="sec-eye">Scripture for our marriage</p>
+        <p class="sec-eye">Scripture for our marriage · 婚姻经文</p>
         <blockquote class="verse">
           <p>Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs. Love does not delight in evil but rejoices with the truth. It always protects, always trusts, always hopes, always perseveres.</p>
           <cite>1 Corinthians 13:4–7 (NIV)</cite>
@@ -780,8 +785,8 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
       </section>
 
       <section class="sec" aria-labelledby="st-h">
-        <p class="sec-eye">How it started</p>
-        <h2 id="st-h">Our Story</h2>
+        <p class="sec-eye">How it started · 缘起</p>
+        <h2 id="st-h">Our Story<span class="h-zh">我们的故事</span></h2>
         <div class="story">
           <p>We met at church, and our very first conversation was about… how good the <b>curry tom yam</b> was. 🍲</p>
           <p>Many conversations (and many more good meals) later, we're getting married, and we'd love for you to be there.</p>
@@ -790,19 +795,24 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
       </section>
 
       <section class="sec" aria-labelledby="fq-h">
-        <p class="sec-eye">Good to know</p>
-        <h2 id="fq-h">Questions</h2>
+        <p class="sec-eye">Good to know · 温馨提示</p>
+        <h2 id="fq-h">Questions<span class="h-zh">常见问题</span></h2>
         <div class="faq">
-          <details><summary>When will we get the full details?</summary>
-            <p>Your formal invitation will come around February to March 2027, with the times and a link to RSVP.</p></details>
-          <details><summary>Can I bring a guest?</summary>
-            <p>We'd love to celebrate with everyone, but space is limited. If you'd like to bring a plus one, please message us first and we'll do our best to make room.</p></details>
-          <details><summary>Where can I park?</summary>
+          <details><summary><span>When will we get the full details?<span class="q-zh">什么时候会收到详细资料？</span></span></summary>
+            <p>Your formal invitation will come around February to March 2027, with the times and a link to RSVP.</p>
+            <p class="a-zh">正式请柬将于2027年2月至3月左右发出，届时会附上详细时间和回复出席（RSVP）的链接。</p></details>
+          <details><summary><span>Can I bring a guest?<span class="q-zh">可以携伴出席吗？</span></span></summary>
+            <p>We'd love to celebrate with everyone, but space is limited. If you'd like to bring a plus one, please message us first and we'll do our best to make room.</p>
+            <p class="a-zh">我们很希望与大家一同庆祝，但场地有限。如想携伴出席，请先联系我们，我们会尽量安排。</p></details>
+          <details><summary><span>Where can I park?<span class="q-zh">哪里可以停车？</span></span></summary>
             <p><b>Morning · Church (PJEFC)</b><br>Parking is available on the premises, and there are some nearby options too. Tap the map below to see them.</p>
+            <p class="a-zh"><b>上午 · 教堂（PJEFC）</b><br>教会内设有停车位，附近也有其他停车选择。请点击下方地图查看。</p>
             <a class="park-map" href="../parking.webp" target="_blank" rel="noopener" aria-label="Enlarge parking map"><img src="../parking.webp" alt="Map of parking near PJEFC: A PJEFC, B roadside on Jalan 13/6, C Konica Minolta, D Good Day Milk Factory, E Jaya One" loading="lazy" width="1395" height="825"></a>
-            <p class="v-both"><b>Evening · Dinner (Rama V)</b><br>Valet parking is available: just hand your key to the valet. Parking at the venue is limited, so please carpool if you can. If it's full, park along the roadside nearby.</p></details>
-          <details><summary>Travelling from overseas?</summary>
-            <p>The nearest airport is Kuala Lumpur International Airport (KLIA), about 45 to 60 minutes by car to Petaling Jaya<span class="v-both"> and Kuala Lumpur</span>. All times are Malaysia time (GMT+8). Message us if you'd like hotel suggestions.</p></details>
+            <p class="v-both"><b>Evening · Dinner (Rama V)</b><br>Valet parking is available: just hand your key to the valet. Parking at the venue is limited, so please carpool if you can. If it's full, park along the roadside nearby.</p>
+            <p class="a-zh v-both"><b>晚上 · 婚宴（Rama V）</b><br>设有代客泊车服务，只需把车钥匙交给泊车员即可。场地停车位有限，建议尽量共乘。如车位已满，可停在附近路边。</p></details>
+          <details><summary><span>Travelling from overseas?<span class="q-zh">从海外过来？</span></span></summary>
+            <p>The nearest airport is Kuala Lumpur International Airport (KLIA), about 45 to 60 minutes by car to Petaling Jaya<span class="v-both"> and Kuala Lumpur</span>. All times are Malaysia time (GMT+8). Message us if you'd like hotel suggestions.</p>
+            <p class="a-zh">最近的机场是吉隆坡国际机场（KLIA），开车到八打灵再也<span class="v-both">和吉隆坡</span>约45至60分钟。所有时间均为马来西亚时间（GMT+8）。如需酒店推荐，欢迎联系我们。</p></details>
         </div>
       </section>
     </div>
@@ -810,7 +820,7 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
     <div class="love">
       <p>Stay tuned and we'll be in touch with more details closer to the date 🗓️✨</p>
       <p class="love-zh">敬请期待，婚期临近时我们会再与您分享更多详情。</p>
-      <p class="love-sig">With love,<br><span>Yoong Ming &amp; Cassey</span></p>
+      <p class="love-sig">With love,<br><span>Yoong Ming &amp; Cassey</span><small class="sig-zh">何勇明 · 苏泳霖 敬上</small></p>
     </div>
     <button class="replay" id="replay" type="button">Roll up the scroll · 卷起卷轴</button>
   </div>
