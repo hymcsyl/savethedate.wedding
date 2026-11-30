@@ -7,8 +7,8 @@
 <meta name="description" content="Yoong Ming &amp; Cassey are getting married. Saturday, 1 May 2027 · PJEFC, Petaling Jaya.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Save the Date · Yoong Ming &amp; Cassey">
-<meta property="og:description" content="Saturday, 1 May 2027 · PJEFC, Petaling Jaya. Tap to open your envelope.">
-<meta property="og:image" content="https://savethedate.yoongmingandcassey.com/love/card.png">
+<meta property="og:description" content="Saturday, 1 May 2027 · PJEFC, Petaling Jaya. Tap to open your save-the-date · 点击打开电子喜帖">
+<meta property="og:image" content="https://savethedate.yoongmingandcassey.com/love/card.png?v=2">
 <meta property="og:url" content="https://savethedate.yoongmingandcassey.com/love/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23A0566B'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23D5B172' stroke-width='1.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23F8ECF4'%3EY%26amp;C%3C/text%3E%3C/svg%3E">
@@ -225,6 +225,7 @@ main { position: relative; z-index: 1; min-height: 100%; display: flex; flex-dir
 .h-zh { display: block; margin-top: 4px; font-family: var(--zh); font-style: normal; font-weight: 600; font-size: .62em; letter-spacing: .12em; }
 .q-zh { display: block; margin-top: 3px; font-family: var(--zh); font-weight: 500; font-size: 14px; opacity: .85; }
 .faq details p.a-zh { font-family: var(--zh); font-size: 14.5px; line-height: 1.75; }
+.c-follow-zh { display: block; font-family: var(--zh); font-style: normal; font-size: .85em; letter-spacing: .12em; }
 .sig-zh { display: block; margin-top: 6px; font-family: var(--zh); font-style: normal; font-size: 13px; letter-spacing: .1em; }
 .park-map { display: block; margin: 0 0 14px; }
 .park-map img { display: block; width: 100%; height: auto; border: 1px solid rgba(184, 146, 58, .45); }
@@ -734,8 +735,8 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
           <div class="c-rule"><i></i></div>
           <p class="c-date">01 · 05 · 2027</p>
           <p class="c-day">Saturday, 1 May 2027 · 星期六</p>
-          <p class="c-venue"><em>Morning</em> 上午 · Church 教堂 · PJEFC, Petaling Jaya<br>Light refreshments after the service · 礼拜后备有茶点</p>
-          <p class="c-follow">Formal invitation to follow · 正式请柬随后奉上</p>
+          <p class="c-venue"><em>Morning</em> 上午 · Church 教堂 · PJEFC, Petaling Jaya<br>Refreshments after the service · 礼拜后备有茶点</p>
+          <p class="c-follow">Formal invitation to follow<span class="c-follow-zh">正式请柬随后奉上</span></p>
         </div>
       </div>
     </div>
@@ -847,6 +848,11 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   var REDIRECT = false;
   var SITE_URL = "https://yoongmingandcassey.com";
   if (REDIRECT) { location.replace(SITE_URL); return; }
+  // Always start at the top with the case closed: browsers otherwise jump back to where the guest was
+  // last time, or bring back the page as it was left (half-open) when they return to the tab.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
 
   var scene = document.getElementById("scene");
   var after = document.getElementById("after");
@@ -910,8 +916,8 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   rodB.className = "rod-bottom"; rodB.setAttribute("aria-hidden", "true");
   mainEl.appendChild(rodB);
   function setU(u) {
-    var H = setU.H || mainEl.offsetHeight;   // measured once per animation, not every frame
-    mainEl.style.clipPath = "inset(-80px -80px " + Math.max(0, H - u) + "px -80px)";
+    // bottom edge as "100% minus u", so the visible part stays u px tall even when fonts or photos load later and the scroll grows
+    mainEl.style.clipPath = "inset(-80px -80px calc(100% - " + Math.round(u) + "px) -80px)";
     rodB.style.top = "0px";
     rodB.style.transform = "translate3d(0," + (u - 18) + "px,0)";
   }
@@ -978,6 +984,7 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   function open(instant) {
     if (opened) return;
     opened = true;
+    window.scrollTo(0, 0);
     var fast = instant || reduce;
     if (fast) { B.add("out", "tube-gone"); B.remove("rolled", "sliding-out"); clearU(); return; }
     B.add("out");                                            // seal fades, the cap comes off
