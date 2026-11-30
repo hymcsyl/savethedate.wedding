@@ -214,6 +214,7 @@ main { position: relative; z-index: 1; min-height: 100%; display: flex; flex-dir
 .story p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink); }
 .story b { font-weight: 500; color: #7E3B50; }
 .story .story-zh { font-family: var(--zh); font-weight: 600; font-size: 14px; color: var(--text2); line-height: 1.8; }
+.story .story-zh-first { margin-top: 10px; padding-top: 16px; border-top: 1px solid rgba(214, 178, 106, .35); }
 .faq { width: 100%; text-align: left; background: var(--paper); border: 1px solid rgba(184, 146, 58, .45); padding: 2px 16px; }
 .faq details { border-bottom: 1px solid #EFE4DE; }
 .faq details:last-child { border-bottom: 0; }
@@ -793,8 +794,15 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
         <h2 id="st-h">Our Story<span class="h-zh">我们的故事</span></h2>
         <div class="story">
           <p>We met at church, and our very first conversation was about… how good the <b>curry tom yam</b> was. 🍲</p>
-          <p>Many conversations (and many more good meals) later, we're getting married, and we'd love for you to be there.</p>
-          <p class="story-zh">我们在教会相识，第一次聊天的话题竟然是——咖喱冬炎汤有多好吃！🍲 后来聊了很多，也一起吃了很多好吃的，现在我们要结婚了，期待与您一同庆祝。</p>
+          <p>Our first date was a walk in the park, just walking and talking. That one conversation turned into many more, and many more good meals together.</p>
+          <p>Along the way we found out we're great travel buddies too: walking through Kyoto in kimono, sitting by the river in Kamikochi, and wandering among the farmhouses of Shirakawa-go.</p>
+          <p>Then came the proposal. Cassey thought she was going on a girls' trip, until Yoong Ming suddenly appeared to surprise her. 💍</p>
+          <p><b><span class="together-days">1,372</span> days together</b> and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
+          <p class="story-zh story-zh-first">我们在教会相识，第一次聊天的话题竟然是——咖喱冬炎汤有多好吃！🍲</p>
+          <p class="story-zh">第一次约会，我们去公园散步聊天。从那以后，我们越聊越多，也一起吃了很多好吃的。</p>
+          <p class="story-zh">后来我们发现彼此也是很好的旅伴：一起穿着和服漫步京都，在上高地的河边静坐，走进白川乡的合掌村。</p>
+          <p class="story-zh">求婚那天，泳霖以为自己要和姐妹们去旅行，没想到勇明突然出现，给了她一个大惊喜。💍</p>
+          <p class="story-zh">在一起 <b class="together-days">1,372</b> 天了。一路走来，感谢神的带领。现在我们要结婚了，诚挚期待您与我们一同庆祝。</p>
         </div>
       </section>
 
@@ -1026,6 +1034,9 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   function cdTick() {
     var s = Math.max(0, Math.floor((cdTarget - Date.now()) / 1000));
     document.getElementById("cd-d").textContent = Math.floor(s / 86400);
+    // days together, counted from 27 Feb 2023 (1,372 days on 30 Nov 2026)
+    var together = Math.floor((Date.now() - Date.UTC(2023, 1, 26, 16)) / 86400000);
+    document.querySelectorAll(".together-days").forEach(function (el) { el.textContent = together.toLocaleString("en-US"); });
     document.getElementById("cd-h2").textContent = Math.floor(s / 3600) % 24;
     document.getElementById("cd-m").textContent = Math.floor(s / 60) % 60;
     document.getElementById("cd-s").textContent = s % 60;
