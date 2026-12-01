@@ -684,6 +684,15 @@ body.rolled.sliding-out main { transform: translateX(var(--outX, 200px)) transla
 .tube-end, .tube-cap { top: -8%; height: 116%; }
 .tube-end { width: calc(var(--tubeH) * .42); left: calc(var(--tubeH) * -.42 + var(--tubeH) * .16); }
 .tube-cap { width: calc(var(--tubeH) * .62); right: calc(var(--tubeH) * -.62 + var(--tubeH) * .14); }
+/* (1 Dec) nothing may make the page wider than the screen: when the scroll slid out past the right edge,
+   phones widened the page and everything jumped/zoomed for a moment */
+html { overflow-x: hidden; }
+html, body { overflow-x: clip; }
+/* (1 Dec) the empty case slides away off the left edge instead of fading out:
+   fading it on phones showed a see-through rectangle over the rising scroll */
+body.tube-gone .tube { opacity: 1; visibility: hidden; pointer-events: none;
+  transform: translateX(calc(-50vw - var(--tubeW, 360px) - var(--tubeH)));
+  transition: transform .6s cubic-bezier(.55, 0, .8, .2), visibility 0s linear .6s; }
 /* ================= smoother unroll (22 Nov) =================
    The bottom rod is a real element (.rod-bottom) moved with a GPU transform; the old main::after rod is off.
    The big blurred filter shadow under the whole scroll is replaced by a cheap box-shadow, and <main> gets its own layer. */
