@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://savethedate.yoongmingandcassey.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23A0566B'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23D5B172' stroke-width='1.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23F8ECF4'%3EY%26amp;C%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,800;1,6..96,500;1,6..96,700&family=Great+Vibes&family=Jost:wght@400;500&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@500&display=swap">
@@ -229,6 +230,11 @@ main { position: relative; z-index: 1; min-height: 100%; display: flex; flex-dir
 .h-zh { display: block; margin-top: 4px; font-family: var(--zh); font-style: normal; font-weight: 600; font-size: .62em; letter-spacing: .12em; }
 .q-zh { display: block; margin-top: 3px; font-family: var(--zh); font-weight: 500; font-size: 14px; opacity: .85; }
 .faq details p.a-zh { font-family: var(--zh); font-size: 14.5px; line-height: 1.75; }
+.gamebox { position: fixed; inset: 0; z-index: 80; background: #3A2418; }
+.gamebox iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gamebox-close { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
+  width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: #7E3B50; font-size: 26px; line-height: 42px; cursor: pointer; }
+.gamebox-close:focus-visible { outline: 2px solid #D6B26A; outline-offset: 2px; }
 .play-txt { margin: 0; max-width: 34ch; font-size: 16px; line-height: 1.6; color: #F6E9D2; }
 .play-txt span { display: block; margin-top: 6px; font-family: var(--zh); font-weight: 600; font-size: 14px; color: #F1E2CB; }
 .c-follow-zh { display: block; font-family: var(--zh); font-style: normal; font-size: .85em; letter-spacing: .12em; }
@@ -300,7 +306,10 @@ body.lb-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .music.playing .ico-on { animation: none; } }
 /* seal monogram (signature style, chosen 21 Nov) */
 .seal { width: 72px; height: 72px; margin-left: -36px; top: calc(var(--w) * (.8 + .37) - 36px); }
-.seal .sig-mono text { font-family: "Great Vibes", "Segoe Script", cursive; font-style: normal; font-weight: 400; }
+/* the seal's script font is kept on this site (not only Google Fonts), so the Y C monogram looks right
+   even where Google Fonts is blocked, e.g. some work networks (Great Vibes, SIL Open Font License) */
+@font-face { font-family: "YC Seal"; src: url("/fonts/great-vibes-latin.woff2") format("woff2"); font-display: block; }
+.seal .sig-mono text { font-family: "YC Seal", "Great Vibes", "Segoe Script", cursive; font-style: normal; font-weight: 400; }
 /* ---------- readability (21 Nov): thin italic Bodoni only for names and headings; longer text in clear Jost, Chinese in Noto Sans SC, darker greys ---------- */
 :root { --text2: #47413D; --zhb: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
 .c-day { font-family: var(--body); font-style: normal; font-weight: 500; letter-spacing: .04em; font-size: calc(var(--w) * .043); color: var(--ink); }
@@ -1047,11 +1056,8 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
 
   if (location.hash === "#open") { document.body.classList.add("instant"); open(true); requestAnimationFrame(function () { document.body.classList.remove("instant"); }); }
 
-  // Coming back from the little game (its Back button or the phone's back gesture): show the letter already open,
-  // at the game section, instead of making the guest tap the seal again. The Play link leaves a note for this tab.
-  document.querySelectorAll('a[href="/play/"]').forEach(function (a) {
-    a.addEventListener("click", function () { try { sessionStorage.setItem("ymc-open", "1"); } catch (e) {} });
-  });
+  // Coming back from the little game page when it was opened on its own (the game normally opens on top of
+  // the letter instead, see "Little game" below): show the letter already open, at the game section.
   var backFromGame = false;
   try { backFromGame = sessionStorage.getItem("ymc-open") === "1"; sessionStorage.removeItem("ymc-open"); } catch (e) {}
   if (backFromGame && !opened) {
@@ -1161,6 +1167,34 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
     if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1), true);
   });
+})();
+// Little game: opens on top of the open letter (so the letter stays where it was), pauses the music while it plays
+// and carries the music on when the guest closes it (× button, the game's Back button, or Esc).
+(function () {
+  var audio = document.getElementById("bgm"), box = null, resumeMusic = false, lastFocus = null;
+  function closeGame() {
+    if (!box) return;
+    box.parentNode.removeChild(box); box = null;
+    document.body.classList.remove("lb-open");
+    if (resumeMusic && audio) audio.play().catch(function () {});
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function openGame(e) {
+    e.preventDefault();
+    if (box) return;
+    lastFocus = document.activeElement;
+    resumeMusic = !!(audio && !audio.paused); if (resumeMusic) audio.pause();
+    box = document.createElement("div");
+    box.className = "gamebox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Run to Cassey game");
+    box.innerHTML = '<iframe src="/play/?embed=1" title="Run to Cassey game" allow="autoplay"></iframe>' +
+      '<button type="button" class="gamebox-close" aria-label="Close the game">&times;</button>';
+    document.body.appendChild(box); document.body.classList.add("lb-open");
+    box.querySelector(".gamebox-close").addEventListener("click", closeGame);
+    box.querySelector("iframe").focus();
+  }
+  document.querySelectorAll('a[href="/play/"]').forEach(function (a) { a.addEventListener("click", openGame); });
+  window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data === "ymc-close-game") closeGame(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box) closeGame(); });
 })();
 // Background music: starts softly when a guest opens the envelope (browsers only allow sound after a tap), with a mute button.
 (function () {
