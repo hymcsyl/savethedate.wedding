@@ -777,7 +777,6 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
 
   <div class="after" id="after" hidden>
     <a class="btn btn-solid" id="cal" target="_blank" rel="noopener">Add to Google Calendar · 加入谷歌日历</a>
-    <a class="btn btn-ghost" id="play-top" href="/play/">🎮 Play a little game · 玩小游戏</a>
     <a class="btn btn-ghost" id="site" target="_blank" rel="noopener">View our wedding website · 浏览婚礼网站</a>
     <div class="extra">
       <section class="sec" aria-labelledby="cd-h">
@@ -1047,6 +1046,21 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   document.getElementById("replay").addEventListener("click", function (e) { e.stopPropagation(); reset(); });
 
   if (location.hash === "#open") { document.body.classList.add("instant"); open(true); requestAnimationFrame(function () { document.body.classList.remove("instant"); }); }
+
+  // Coming back from the little game (its Back button or the phone's back gesture): show the letter already open,
+  // at the game section, instead of making the guest tap the seal again. The Play link leaves a note for this tab.
+  document.querySelectorAll('a[href="/play/"]').forEach(function (a) {
+    a.addEventListener("click", function () { try { sessionStorage.setItem("ymc-open", "1"); } catch (e) {} });
+  });
+  var backFromGame = false;
+  try { backFromGame = sessionStorage.getItem("ymc-open") === "1"; sessionStorage.removeItem("ymc-open"); } catch (e) {}
+  if (backFromGame && !opened) {
+    document.body.classList.add("instant"); open(true);
+    setTimeout(function () {
+      document.body.classList.remove("instant");
+      var sec = document.getElementById("pl-h"); if (sec) sec.scrollIntoView({ block: "center" });
+    }, 60);
+  }
 
   // Countdown to 1 May 2027, 10:00 am Malaysia time, ticking every second
   var cdTarget = Date.UTC(2027, 4, 1, 2, 0, 0);
