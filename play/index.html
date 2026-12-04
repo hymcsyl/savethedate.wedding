@@ -33,6 +33,8 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 .hud { position: absolute; left: 18px; right: 18px; top: 16px; display: flex; justify-content: space-between; align-items: center;
   font: 10px/1 var(--px); color: #4A1620; pointer-events: none; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
 .hud b { font-weight: 400; color: #B3253E; }
+.hud .lives { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; font-size: 13px; letter-spacing: 2px; }
+.hud .lives i { font-style: normal; opacity: .22; filter: grayscale(1); }
 .overlay { position: absolute; inset: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   text-align: center; padding: 14px; background: rgba(46, 12, 18, .72); }
 .overlay[hidden] { display: none; }
@@ -58,12 +60,12 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 
 <div class="frame">
   <canvas id="game" width="400" height="240" aria-label="Game: Yoong Ming runs to reach Cassey. Tap or press space to jump."></canvas>
-  <div class="hud" aria-hidden="true"><span>♥ <b id="hearts">0</b></span><span id="best"></span></div>
+  <div class="hud" aria-hidden="true"><span>♥ <b id="hearts">0</b></span><span id="lives" class="lives">💍💍💍</span></div>
 
   <div class="overlay" id="start">
     <p class="big">Help Yoong Ming reach his bride!</p>
     <p class="zh">帮勇明赶到新娘身边！</p>
-    <p class="small">Tap the screen or press Space to jump. Collect hearts ♥ and bowls of curry tom yam 🍲 on the way.<br><span style="font-family:var(--zh)">点击屏幕或按空格键跳跃，沿路收集爱心和咖喱冬炎汤。</span></p>
+    <p class="small">Tap the screen or press Space to jump. Collect hearts ♥ and bowls of curry tom yam 🍲 on the way. You have 3 rings 💍: bump into 3 things and it's game over!<br><span style="font-family:var(--zh)">点击屏幕或按空格键跳跃，沿路收集爱心和咖喱冬炎汤。碰到3次就要重来哦！</span></p>
     <div class="row"><button class="btn" id="go" type="button">Start · 开始</button></div>
   </div>
 
@@ -71,7 +73,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 
 <div class="overlay endpanel" id="end" hidden>
   <p class="big" id="end-title">You made it!</p>
-  <p class="zh">你成功了！</p>
+  <p class="zh" id="end-zh">你成功了！</p>
   <p class="small" id="end-score"></p>
   <p class="zh">2027年5月1日 · 婚礼见</p>
   <p class="small">See you on Saturday, 1 May 2027 💍</p>
@@ -185,11 +187,14 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
     { rows: DEER, px: 3, w: 42, h: 33, label: "deer" }];
   var st, obs, items, clouds, pops, last = 0, raf = 0, running = false;
   var best = 0; try { best = +localStorage.getItem("ymc-run-best") || 0; } catch (e) {}
-  function showBest() { document.getElementById("best").textContent = best ? "BEST ♥ " + best : ""; }
-  showBest();
+  var LIVES = 3;
+  function showLives() {
+    var s = ""; for (var i = 0; i < LIVES; i++) s += i < st.lives ? "💍" : "<i>💍</i>";
+    document.getElementById("lives").innerHTML = s;
+  }
 
   function reset() {
-    st = { x: 0, speed: 165, y: GROUND, vy: 0, onGround: true, t: 0, hearts: 0, bumps: 0, slow: 0, inv: 0, phase: "run", walk: 0, endT: 0 };
+    st = { x: 0, speed: 165, y: GROUND, vy: 0, onGround: true, t: 0, hearts: 0, bumps: 0, lives: LIVES, slow: 0, inv: 0, phase: "run", walk: 0, endT: 0 };
     obs = []; items = []; pops = [];
     clouds = []; for (var i = 0; i < 5; i++) clouds.push({ x: Math.random() * W, y: 18 + Math.random() * 60, s: .15 + Math.random() * .2 });
     // obstacles and pickups along the road, none in the last stretch before Cassey
@@ -297,9 +302,16 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
       // Yoong Ming's box in world space
       var bx = st.x + 70 + 4, by = st.y - 30, bw = 16, bh = 28;
       obs.forEach(function (o) {
-        if (o.hit || st.inv > 0) return;
+        if (o.hit || st.inv > 0 || st.phase !== "run") return;
         if (overlap(bx, by, bw, bh, o.x + 3, GROUND - o.k.h + 4, o.k.w - 6, o.k.h - 4)) {
-          o.hit = true; st.bumps++; st.slow = .6; st.inv = 1.1; st.vy = -160; st.onGround = false;
+          o.hit = true; st.bumps++; st.lives--; showLives();
+          if (st.lives <= 0) {
+            // third bump: he pops up and falls off the bottom of the screen
+            st.phase = "dead"; st.endT = 0; st.vy = -380; st.onGround = false;
+            pop(70 + 12, st.y - 40, "OH NO!", "#7A1C28");
+            return;
+          }
+          st.slow = .6; st.inv = 1.1; st.vy = -160; st.onGround = false;
           pop(70 + 12, st.y - 40, o.k.label === "deer" ? "OH DEER!" : "OOPS!", "#7A1C28");
         }
       });
@@ -313,6 +325,9 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
         }
       });
       if (st.x >= LEVEL) { st.phase = "end"; st.endT = 0; st.y = GROUND; st.vy = 0; st.onGround = true; }
+    } else if (st.phase === "dead") {
+      st.endT += dt; st.vy += 1400 * dt; st.y += st.vy * dt;
+      if (st.endT > 1.3 && running) finish(false);
     } else if (st.phase === "end") {
       st.endT += dt;
       // walk up to Cassey under the arch, then hearts burst
@@ -321,29 +336,33 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
       if (st.walk >= stopAt && st.endT > .3 && Math.random() < dt * 14) {
         pops.push({ x: 70 + st.walk + 6 + (Math.random() * 40 - 10), y: GROUND - 50, heart: true, age: 0, life: 1.4, vy: -30 - Math.random() * 30 });
       }
-      if (st.endT > 3.2 && running) finish();
+      if (st.endT > 3.2 && running) finish(true);
     }
     pops.forEach(function (p) { p.age += dt; p.y += (p.vy || -22) * dt; });
     pops = pops.filter(function (p) { return p.age < p.life; });
   }
 
   function loop(now) {
-    var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    var dt = Math.max(0, Math.min(.05, (now - last) / 1000 || 0)); last = now;
     step(dt); draw();
-    if (running || st.phase === "end") raf = requestAnimationFrame(loop);
+    if (running || st.phase === "end" || st.phase === "dead") raf = requestAnimationFrame(loop);
   }
 
   function start() {
-    reset(); document.getElementById("hearts").textContent = "0";
+    reset(); showLives(); document.getElementById("hearts").textContent = "0";
     document.getElementById("start").hidden = true; document.getElementById("end").hidden = true;
     running = true; cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
     cv.focus && cv.focus();
   }
-  function finish() {
+  function finish(won) {
     running = false;
-    var newBest = st.hearts > best;
-    if (newBest) { best = st.hearts; try { localStorage.setItem("ymc-run-best", best); } catch (e) {} showBest(); }
-    document.getElementById("end-score").textContent = "Hearts collected · 爱心: " + st.hearts + (newBest ? "  (new best!)" : "") + (st.bumps ? "  ·  Bumps · 碰撞: " + st.bumps : "  ·  No bumps! 完美！");
+    var newBest = won && st.hearts > best;
+    if (newBest) { best = st.hearts; try { localStorage.setItem("ymc-run-best", best); } catch (e) {} }
+    document.getElementById("end-title").textContent = won ? "You made it!" : "Oh no! Try again";
+    document.getElementById("end-zh").textContent = won ? "你成功了！" : "哎呀，再试一次！新娘还在等你！";
+    document.getElementById("end-score").textContent = won
+      ? "Hearts collected · 爱心: " + st.hearts + (newBest ? "  (new best!)" : best ? "  ·  Best · 最高: " + best : "") + (st.bumps ? "" : "  ·  No bumps! 完美！")
+      : "Cassey is still waiting under the arch. You got " + Math.round(Math.min(1, st.x / LEVEL) * 100) + "% of the way there.";
     document.getElementById("end").hidden = false;
     document.getElementById("end").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
