@@ -18,7 +18,7 @@
 <link rel="preload" href="/fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,800;1,6..96,500;1,6..96,700&family=Great+Vibes&family=Jost:wght@400;500&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,800;1,6..96,500;1,6..96,700&family=Great+Vibes&family=Zhi+Mang+Xing&family=Jost:wght@400;500&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@500&display=swap">
 <style>
 /* One envelope on washi paper: tap the Y&C seal, the flap lifts, the card rises out and the envelope drops away.
    Single deliberate light look, like printed stationery. All geometry is in units of --w, the envelope width. */
@@ -643,10 +643,154 @@ body.opened .done .card { box-shadow: 0 16px 30px -14px rgba(60, 40, 25, .45); }
     linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F);
   box-shadow: 0 4px 8px rgba(0, 0, 0, .5); }
 body.opened.scroll-on .rod-bottom { opacity: 1; }
+/* ================= invitation style (12 Dec), modelled on the reference video the user liked =================
+   Full-screen olive embossed envelope with a red wax YC seal and "You're invited" (#cover); tapping the seal folds
+   the flap up and fades the envelope away to a full-screen photo cover (.hero), then the details on handmade paper
+   (paper.jpg, the user's texture). Brush script (Mr Dafoe, close to "Brightwall") for headings,
+   Zhi Mang Xing handwriting for Chinese headings. Previous version: backups\garden-letter-2026-12-11 */
+@font-face { font-family: "YC Brush"; src: url("/fonts/title-brush.woff2") format("woff2"); font-display: swap; }
+:root { --brush: "YC Brush", "Mr Dafoe", "Segoe Script", cursive; --zhhand: "Zhi Mang Xing", var(--zh); --wine: #9E1B32; --olive: #6E6A44; --forest: #2F3A2A; }
+html { background: #EEE9DF; }
+body::before { background: url("../paper.jpg") center top / cover no-repeat, #EEE9DF !important; }
+@media (max-width: 520px) { body::before { background-size: cover, auto !important; } }
+#petals { z-index: 45; }
+
+/* ---- the envelope cover ---- */
+.cover { position: fixed; inset: 0; z-index: 40; overflow: hidden; display: block;
+  background: #8B8662 url("../emboss.svg") 0 0 / 260px 260px;
+  box-shadow: inset 0 0 140px rgba(35, 30, 10, .5);
+  transition: opacity .9s ease; -webkit-tap-highlight-color: transparent; }
+.cover::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 45%, rgba(255, 250, 225, .14), rgba(0, 0, 0, 0) 60%); }
+.cv-flapwrap { position: absolute; left: -3%; right: -3%; top: 0; height: 47%; z-index: 2;
+  filter: drop-shadow(0 10px 12px rgba(30, 25, 8, .5)); transform-origin: 50% 0; perspective: 900px; }
+.cv-flap { position: absolute; inset: 0; transform-origin: 50% 0;
+  background: #96916B url("../emboss.svg") 40px 20px / 260px 260px;
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 50% 100%, 0 34%);
+  transition: transform 1s cubic-bezier(.55, 0, .3, 1), opacity .6s ease .5s; }
+.cv-seal { position: absolute; left: 50%; top: 47%; z-index: 3; width: min(36vw, 150px); height: min(36vw, 150px);
+  margin: calc(min(36vw, 150px) / -2) 0 0 calc(min(36vw, 150px) / -2); padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 6px 8px rgba(40, 5, 8, .45)); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .45s ease; }
+.cv-seal svg { display: block; width: 100%; height: 100%; }
+.cv-seal .cv-mono text { font-family: "YC Seal", "Great Vibes", "Segoe Script", cursive; }
+.cv-seal:hover { transform: scale(1.05); }
+.cv-seal:focus-visible { outline: 2px solid #F4E6C0; outline-offset: 6px; border-radius: 50%; }
+.cv-invited { position: absolute; left: 0; right: 0; top: 64%; z-index: 1; margin: 0; text-align: center;
+  font: 400 clamp(46px, 13vw, 84px) / 1 var(--brush); color: #4F4A2A;
+  text-shadow: -1px -1px 0 rgba(20, 15, 0, .35), 1px 1px 0 rgba(255, 248, 215, .35); transition: opacity .5s ease; }
+.cv-invited span { display: block; margin-top: 12px; font: 400 clamp(22px, 6vw, 30px) / 1.2 var(--zhhand); letter-spacing: .12em; }
+.cv-hint { position: absolute; left: 0; right: 0; bottom: max(28px, 6vh); z-index: 1; margin: 0; text-align: center;
+  font: 500 14px var(--body); letter-spacing: .08em; color: #F2EBCF; text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  animation: cvPulse 2.4s ease-in-out infinite; }
+@keyframes cvPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.cover.opening .cv-seal { transform: scale(1.12); opacity: 0; pointer-events: none; }
+.cover.opening .cv-flap { transform: rotateX(178deg); opacity: 0; }
+.cover.opening .cv-invited, .cover.opening .cv-hint { opacity: 0; animation: none; }
+.cover.gone { opacity: 0; pointer-events: none; }
+.cover[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .cover, .cv-flap, .cv-seal { transition-duration: .01s !important; } .cv-hint { animation: none; } }
+
+/* ---- the photo cover after opening ---- */
+.hero { display: none; }
+body.opened .hero { display: block; position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.hero-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; filter: saturate(.95); }
+.hero-ph img.on { opacity: 1; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 15, 10, .45) 0%, rgba(20, 15, 10, 0) 30%, rgba(238, 233, 223, 0) 48%, rgba(238, 233, 223, .85) 70%, #EEE9DF 92%); }
+.hero-top { position: absolute; left: 0; right: 0; top: max(40px, 7vh); z-index: 2; text-align: center; color: #FFFFFF; }
+.hero-title { margin: 0; font: 400 clamp(56px, 16vw, 112px) / 1 var(--brush); text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
+.hero-title-zh { margin: 6px 0 0; font: 400 clamp(22px, 6vw, 30px) / 1.2 var(--zhhand); letter-spacing: .2em; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.hero-bottom { position: absolute; left: 16px; right: 16px; bottom: max(64px, 9vh); z-index: 2; text-align: center; color: #2B1F18; }
+.hero-bottom p { margin: 0; }
+.hero-names { font: 400 clamp(42px, 11.5vw, 70px) / 1.05 var(--brush); color: var(--wine); }
+.hero-names-zh { margin-top: 4px !important; font: 400 clamp(24px, 6.4vw, 32px) / 1.2 var(--zhhand); letter-spacing: .14em; color: #3A2A20; }
+.hero-date { margin-top: 10px !important; font: 700 clamp(26px, 7vw, 36px) / 1.1 var(--display); letter-spacing: .06em; color: #2B1F18; }
+.hero-day { margin-top: 4px !important; font: 500 15px var(--body); color: #4A3A30; }
+.hero-venue { margin-top: 6px !important; font: 500 13.5px / 1.55 var(--body); color: #4A3A30; }
+.hero-venue em { font-family: var(--display); font-style: italic; font-weight: 600; color: var(--wine); }
+.hero-follow { margin-top: 8px !important; font: italic 600 15px var(--display); color: var(--wine); }
+.hero-follow span { display: block; font: 400 17px var(--zhhand); letter-spacing: .12em; font-style: normal; }
+.hero-scroll { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; margin: 0; text-align: center; font: 500 12px var(--body); letter-spacing: .14em; color: #6E6A44; }
+.hero-scroll span { display: block; font-size: 20px; line-height: .8; animation: cvBob 1.8s ease-in-out infinite; }
+@keyframes cvBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* ---- the details on handmade paper ---- */
+body.opened .scene { display: none; }
+body.opened main { margin-top: 0; padding-top: 28px; }
+main::before { background: none !important; box-shadow: none !important; }
+.sec h2 { font: 400 clamp(44px, 12vw, 64px) / 1.05 var(--brush); color: var(--wine); letter-spacing: 0; }
+.h-zh { font-family: var(--zhhand); font-weight: 400; font-size: 24px; letter-spacing: .1em; color: #3A2A20; margin-top: 6px; }
+.sec-eye { color: var(--olive); }
+.btn-solid { background: var(--wine); border-color: var(--wine); color: #FBF4E8; }
+.cd div { background: var(--forest); border-color: var(--forest); }
+.cd b { color: #F4EEDD; }
+.cd span { color: #CFC8A8; }
+.verse { background: var(--forest); border-color: var(--forest); }
+.verse p, .verse .verse-zh { color: #F1EBDA; }
+.verse .verse-zh { border-top-color: rgba(241, 235, 218, .25); }
+.verse cite { color: #D7C48F; }
+.story b { color: var(--wine); }
+.faq { background: rgba(255, 253, 248, .45); }
+.love .love-sig span { font: 400 clamp(34px, 9vw, 46px) / 1.1 var(--brush); color: var(--wine); }
+.sig-zh { font-family: var(--zhhand); font-size: 18px; }
+.replay { color: var(--wine); }
+/* ---- fonts (12 Dec): titles = Brightwall look (stand-in: Mr Dafoe, fonts/title-brush.woff2);
+   normal text = Coral Lovers look (stand-in: Playfair Display, fonts/text-regular.woff2 + text-italic.woff2).
+   To use the real Brightwall / Coral Lovers, replace those three files with the licensed web fonts. ---- */
+@font-face { font-family: "YC Text"; src: url("/fonts/text-regular.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "YC Text"; src: url("/fonts/text-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+:root { --body: "YC Text", "Playfair Display", Georgia, serif; --display: "YC Text", "Playfair Display", Georgia, serif; }
+/* photo cover: keep the photo clear in the top part and put the names below it on paper, not over faces */
+body.opened .hero::before { background: linear-gradient(180deg, rgba(20, 15, 10, .45) 0%, rgba(20, 15, 10, 0) 26%, rgba(238, 233, 223, 0) 50%, rgba(238, 233, 223, .92) 63%, #EEE9DF 72%); }
+.hero-ph img { height: 72%; }
+.hero-bottom { bottom: max(46px, 6vh); }
+.hero-names { font-size: clamp(38px, 10vw, 66px); white-space: nowrap; }
+.hero-bottom { bottom: max(62px, 7.5vh); }
+.hero-venue { font-size: 13px; }
+.hero-scroll { bottom: 8px; font-size: 11px; }
+.sec h2 { font-size: clamp(38px, 10.5vw, 58px); text-wrap: balance; }
 </style>
 </head>
 <body>
 <canvas id="petals" aria-hidden="true"></canvas>
+<!-- full-screen olive envelope with a red wax seal (12 Dec); tapping the seal opens it -->
+<div class="cover" id="cover">
+  <div class="cv-flapwrap" aria-hidden="true"><div class="cv-flap"></div></div>
+  <button class="cv-seal" id="cv-seal" type="button" aria-label="Open your invitation">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <defs><radialGradient id="wax" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#E25A62"/><stop offset=".5" stop-color="#B9242F"/><stop offset="1" stop-color="#7A1118"/></radialGradient></defs>
+      <path d="M60 5 C77 3 95 13 106 29 C117 45 117 69 108 86 C99 104 81 116 60 115 C41 116 22 106 12 89 C2 72 3 48 12 32 C22 15 41 6 60 5 Z" fill="url(#wax)"/>
+      <path d="M60 5 C77 3 95 13 106 29 C117 45 117 69 108 86 C99 104 81 116 60 115 C41 116 22 106 12 89 C2 72 3 48 12 32 C22 15 41 6 60 5 Z" fill="none" stroke="#5E0C12" stroke-opacity=".35" stroke-width="1.5"/>
+      <circle cx="60" cy="60" r="39" fill="none" stroke="#6E1018" stroke-opacity=".5" stroke-width="3"/>
+      <circle cx="59" cy="59" r="39" fill="none" stroke="#F49AA0" stroke-opacity=".35" stroke-width="1"/>
+      <g class="cv-mono">
+        <text x="49" y="72" text-anchor="middle" font-size="44" fill="#F8B2B6" fill-opacity=".35" transform="translate(-1 -1)">Y</text>
+        <text x="72" y="77" text-anchor="middle" font-size="44" fill="#F8B2B6" fill-opacity=".35" transform="translate(-1 -1)">C</text>
+        <text x="49" y="72" text-anchor="middle" font-size="44" fill="#7A1118">Y</text>
+        <text x="72" y="77" text-anchor="middle" font-size="44" fill="#7A1118">C</text>
+      </g>
+    </svg>
+  </button>
+  <p class="cv-invited">You're invited<span>诚挚邀请您</span></p>
+  <p class="cv-hint">Tap the seal to open · 点击打开</p>
+</div>
+<!-- after opening: a full-screen photo cover (12 Dec) -->
+<section class="hero" id="hero" aria-label="Save the date, Yoong Ming and Cassey, 1 May 2027">
+  <div class="hero-ph" id="hero-ph"></div>
+  <div class="hero-top">
+    <p class="hero-title">Save the Date</p>
+    <p class="hero-title-zh">婚期预告</p>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-names">Yoong Ming &amp; Cassey</p>
+    <p class="hero-names-zh">何勇明 · 苏泳霖</p>
+    <p class="hero-date">01 · 05 · 2027</p>
+    <p class="hero-day">Saturday, 1 May 2027 · 星期六</p>
+    <p class="hero-venue" id="hero-venue"></p>
+    <p class="hero-follow">Formal invitation to follow<span>正式请柬随后奉上</span></p>
+  </div>
+  <p class="hero-scroll" aria-hidden="true">Scroll · 向下滑<span>⌄</span></p>
+</section>
 <main>
   <div class="scene" id="scene" aria-label="Envelope. Tap to open your save the date.">
     <div class="env-part env-back"></div>
@@ -965,9 +1109,55 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
     later(function () { scene.classList.remove("opening"); opened = false; }, t + 2100, reduce);
   }
 
-  scene.addEventListener("click", function () { open(false); });
-  sealBtn.addEventListener("click", function (e) { e.stopPropagation(); open(false); });
-  document.getElementById("replay").addEventListener("click", function (e) { e.stopPropagation(); reset(); });
+  // ---- full-screen envelope cover (12 Dec): tap the red seal, the flap folds up, the envelope fades away and the
+  // page underneath is already open (photo cover, then the details). "Close the letter" brings the envelope back.
+  var cover = document.getElementById("cover"), cvSeal = document.getElementById("cv-seal");
+  var heroPh = document.getElementById("hero-ph"), heroVenue = document.getElementById("hero-venue");
+  var cardVenue = document.querySelector(".c-venue");
+  if (heroVenue && cardVenue) heroVenue.innerHTML = cardVenue.innerHTML;   // church-only or church + dinner, as on the card
+  // the photos from the card take turns filling the photo cover
+  var heroImgs = [];
+  Array.prototype.forEach.call(document.querySelectorAll(".stamp-photo .ph"), function (p, i) {
+    var im = document.createElement("img");
+    im.src = p.getAttribute("src"); im.alt = p.alt; im.style.objectPosition = p.style.objectPosition || "50% 50%";
+    im.decoding = "async"; if (i) im.loading = "lazy"; if (!i) im.className = "on";
+    heroPh.appendChild(im); heroImgs.push(im);
+  });
+  var heroN = 0;
+  setInterval(function () {
+    if (!B.contains("opened") || heroImgs.length < 2) return;
+    heroImgs[heroN].classList.remove("on"); heroN = (heroN + 1) % heroImgs.length; heroImgs[heroN].classList.add("on");
+  }, 4500);
+  var openPage = open;
+  open = function (instant) {
+    if (instant) { cover.hidden = true; cover.classList.add("gone"); }
+    openPage(true);
+  };
+  function openCover() {
+    if (cover.classList.contains("opening")) return;
+    window.scrollTo(0, 0);
+    openPage(true);                                   // the page behind is opened at once, hidden under the envelope
+    if (reduce) { cover.classList.add("gone"); setTimeout(function () { cover.hidden = true; }, 50); return; }
+    cover.classList.add("opening");                   // seal lifts away, flap folds up
+    later(function () { cover.classList.add("gone"); }, 900, false);    // envelope fades to the photo
+    later(function () { cover.hidden = true; }, 1850, false);
+  }
+  function closeCover() {
+    timers.forEach(clearTimeout); timers = [];
+    cover.hidden = false; cover.classList.remove("opening");
+    cover.getBoundingClientRect();
+    cover.classList.remove("gone");                   // envelope fades back in over the page
+    later(function () {
+      window.scrollTo(0, 0);
+      B.remove("opened", "scroll-on");
+      after.classList.remove("show"); after.hidden = true;
+      scene.classList.remove("opening", "sliding", "done");
+      opened = false;
+    }, 950, false);
+  }
+  cvSeal.addEventListener("click", function (e) { e.stopPropagation(); openCover(); });
+  cover.addEventListener("click", function (e) { if (e.target === cover) openCover(); });
+  document.getElementById("replay").addEventListener("click", function (e) { e.stopPropagation(); closeCover(); });
 
   if (location.hash === "#open") { scene.classList.add("instant"); after.classList.add("instant"); open(true); }
 
@@ -1144,7 +1334,7 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
     if (p && p.catch) p.catch(function () { started = false; });
     setTimeout(function () { if (!audio.paused && !audio.error) { btn.hidden = false; setUi(); } }, 700);
   }
-  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#seal, .tube, main")) start(); }, true);   // the tap on the seal or the rolled scroll
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#seal, #cv-seal, .tube, main")) start(); }, true);   // the tap on the seal or the rolled scroll
   btn.addEventListener("click", function () {
     if (audio.paused) { wantOn = true; audio.play().then(function () { fadeTo(.55, 800); setUi(); }).catch(function () {}); }
     else { wantOn = false; audio.pause(); setUi(); }
