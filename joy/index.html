@@ -547,6 +547,46 @@ html, body { overflow-x: clip; }
 main { will-change: transform; }
 main::after { display: none !important; }
 main::before { filter: none !important; box-shadow: 0 22px 40px -10px rgba(0, 0, 0, .55); }
+/* ================= letter (11 Dec): the red scroll is now a cream letter that comes out of the envelope =================
+   Same unfolding reveal (top to bottom), but ivory paper with a fine double gold border, no wooden rods,
+   and the details written in dark ink, burgundy and old gold. The red Save the Date card sits on the letter. */
+main::before {
+  inset: 0 -6px; padding: 0; border-radius: 6px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FDF8EE 55%, #F9F1E2 100%);
+  background-clip: border-box;
+  box-shadow:
+    inset 0 0 0 12px #FFFDF8, inset 0 0 0 13px rgba(184, 146, 58, .75),
+    inset 0 0 0 17px #FFFDF8, inset 0 0 0 18px rgba(184, 146, 58, .4),
+    0 24px 44px -14px rgba(60, 50, 30, .4), 0 2px 6px rgba(60, 50, 30, .12);
+}
+.rod-bottom { display: none !important; }
+body.opened .done .card { box-shadow: 0 16px 30px -14px rgba(90, 30, 40, .45); }
+.btn-solid { background: #7A1C28; border-color: #7A1C28; color: #F6E9D2; }
+.btn-ghost { color: #7A1C28; border-color: rgba(122, 28, 40, .5); }
+.sec-eye { color: #8A6420; }
+.sec h2 { color: #5A1520; }
+.cd div { background: rgba(250, 240, 222, .6); border-color: rgba(140, 100, 40, .45); }
+.cd b { color: #2B1A10; }
+.cd span { color: #8A6420; }
+.verse { background: rgba(250, 240, 222, .5); border-color: rgba(140, 100, 40, .45); }
+.verse p, .verse .verse-zh { color: #2B1F18; }
+.verse .verse-zh { border-top-color: rgba(140, 100, 40, .3); }
+.verse cite { color: #8A6420; }
+.story p, .story .story-zh { color: #2B1F18; }
+.story b { color: #8A2030; }
+.story .story-zh-first { border-top-color: rgba(140, 100, 40, .3); }
+.play-txt { color: #2B1F18; }
+.play-txt span { color: #3A2A20; }
+.faq { background: rgba(250, 240, 222, .5); border-color: rgba(140, 100, 40, .45); }
+.faq details { border-bottom-color: rgba(140, 100, 40, .3); }
+.faq summary { color: #2B1F18; }
+.faq summary::after { color: #8A6420; }
+.faq details p { color: #3A2A20; }
+.park-map img { border-color: rgba(140, 100, 40, .45); }
+.love p, .love .love-zh { color: #2B1F18; }
+.love .love-sig { color: #8A6420; }
+.love .love-sig span { color: #5A1520; }
+.replay { color: #8A2030; }
 .rod-bottom { position: absolute; left: -12px; right: -12px; top: calc(100% - 18px); height: 18px; z-index: -1; pointer-events: none;
   will-change: transform; opacity: 0; transition: opacity .45s var(--ease);
   background:
