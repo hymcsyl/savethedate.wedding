@@ -587,6 +587,55 @@ body.opened .done .card { box-shadow: 0 16px 30px -14px rgba(90, 30, 40, .45); }
 .love .love-sig { color: #8A6420; }
 .love .love-sig span { color: #5A1520; }
 .replay { color: #8A2030; }
+/* ================= retro film card (11 Dec): replaces the red card =================
+   Warm grainy cream print, dark film-strip edges with sprocket holes top and bottom, the photos in a rectangular
+   film frame with a slightly faded vintage tone and an orange camera date stamp, text in warm browns and rust. */
+.card {
+  background-color: #F4EADA;
+  background-image:
+    radial-gradient(rgba(90, 60, 30, .07) .7px, transparent 1.2px),
+    radial-gradient(120% 90% at 50% 40%, rgba(255, 250, 240, .7) 0%, rgba(255, 250, 240, 0) 70%),
+    linear-gradient(180deg, #F6EDDF, #EFE2CC);
+  background-size: 5px 5px, 100% 100%, 100% 100%;
+}
+.card::before, .card::after, body.opened .card::before, body.opened .card::after {
+  display: block; content: ""; position: absolute; left: 0; right: 0; height: calc(var(--w) * .075); border-radius: 0; z-index: 2; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--w) * .03), #F4EADA calc(var(--w) * .03) calc(var(--w) * .06), transparent calc(var(--w) * .06) calc(var(--w) * .09)) center / 100% 38% no-repeat,
+    #221B17;
+  box-shadow: none;
+}
+.card::before { top: 0; }
+.card::after { bottom: 0; }
+.card-in { inset: calc(var(--w) * .088) calc(var(--w) * .04); padding: calc(var(--w) * .02) calc(var(--w) * .03);
+  gap: calc(var(--w) * .008); border-color: rgba(70, 50, 35, .45); outline-color: rgba(70, 50, 35, .18); }
+.card-in .c-venue { font-size: calc(var(--w) * .033); line-height: 1.4; }
+.stamp-wrap { margin-block: 0; }
+.stamp {
+  transform: rotate(-1.5deg); width: calc(var(--w) * .58); height: calc(var(--w) * .41);
+  padding: calc(var(--w) * .02); border-radius: 3px;
+  background: #FBF7EF;
+  box-shadow: 0 6px 14px -6px rgba(40, 25, 15, .45), 0 0 0 1px rgba(70, 50, 35, .15);
+}
+.stamp-photo { border-radius: 2px; box-shadow: inset 0 0 30px rgba(40, 20, 0, .35); }
+.stamp-photo .ph { border-radius: 2px; filter: sepia(.22) saturate(1.08) contrast(1.04) brightness(1.03); }
+.stamp-photo::after {
+  content: "'27  5  1"; position: absolute; right: 7%; bottom: 7%; z-index: 2; pointer-events: none;
+  font: 700 calc(var(--w) * .042) / 1 "Courier New", ui-monospace, monospace; letter-spacing: .04em;
+  color: #FF9A3C; text-shadow: 0 0 4px rgba(255, 120, 30, .8), 0 0 1px #FF7A1A;
+}
+.stamp-dots i { background: rgba(70, 50, 35, .3); }
+.stamp-dots i.on { background: #A5432A; }
+.c-eyebrow { color: #A5432A; }
+.c-names { color: #4A2A20; }
+.c-zh { color: #4A2A20; }
+.c-rule { color: #A5432A; }
+.c-date { color: #2B1F18; }
+.c-day { color: #4A3A30; }
+.c-venue { color: #4A3A30; }
+.c-venue em { color: #A5432A; }
+.c-follow { color: #A5432A; }
+body.opened .done .card { box-shadow: 0 16px 30px -14px rgba(60, 40, 25, .45); }
 .rod-bottom { position: absolute; left: -12px; right: -12px; top: calc(100% - 18px); height: 18px; z-index: -1; pointer-events: none;
   will-change: transform; opacity: 0; transition: opacity .45s var(--ease);
   background:
