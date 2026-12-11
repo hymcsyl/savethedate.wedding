@@ -520,190 +520,27 @@ body {
 .hint small { color: #8A6420; }
 .env-back { box-shadow: 0 22px 38px -16px rgba(110, 40, 50, .35); }
 main::before { filter: drop-shadow(0 18px 30px rgba(90, 25, 35, .35)); }
-/* ---------- brown leather page (21 Nov): a small seamless leather image (cheap to draw), warm light in the middle, darker edges, stitched border ---------- */
-html { background: #6A4329 url("leather.png") repeat; background-size: 320px 320px; }
+/* ---------- garden page (11 Dec; the leather page is in backups\scroll-case-2026-12-11) ----------
+   garden.svg = sky, tree lines, hedges and lawn; garden-left/right.svg = climbing roses and flowering bushes pinned
+   to the screen edges (made by tools\render-garden.ps1) */
+html { background: #FBF3E8; }
 body { background: transparent !important; }
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
   background:
-    radial-gradient(100% 75% at 50% 40%, rgba(190, 130, 80, .30) 0%, rgba(120, 75, 40, 0) 60%),
-    radial-gradient(140% 120% at 50% 50%, rgba(0, 0, 0, 0) 50%, rgba(25, 12, 5, .6) 100%); }/* stitching around the edge of the leather */
-body::after { content: ""; position: fixed; inset: 12px; border: 2px dashed rgba(232, 200, 150, .45); border-radius: 14px; pointer-events: none; z-index: 0;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, .35), inset 0 1px 0 rgba(0, 0, 0, .35); }
-.hint { color: #F4E6CE; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
-.hint small { color: #E3C98A; }
-.env-back { box-shadow: 0 24px 40px -14px rgba(0, 0, 0, .6); }
-main::before { filter: drop-shadow(0 20px 34px rgba(0, 0, 0, .55)); }
-/* ================= rolled scroll start (21 Nov): no envelope ================= */
-.env-part { display: none !important; }
-body.rolled { overflow: hidden; }
-main { transform-origin: 50% 40px; transition: transform 1s cubic-bezier(.3, 1.15, .4, 1); }
-/* rolled: the two rods (46px) sit in the middle of the screen, a little smaller; tapping brings it forward to full size at the top */
-body.rolled main { transform: translateY(var(--rollY, 40vh)) scale(.82); }
-body.instant main, body.instant #seal, body.instant .hint { transition: none !important; }
-/* the Y C seal tied over the rolled scroll with a red ribbon */
-#seal.seal { position: fixed; left: 50%; top: var(--midY, 50%); width: 84px; height: 84px; margin: -42px 0 0 -42px; z-index: 30;
-  transition: opacity .45s var(--ease), transform .5s var(--ease); }
-#seal.seal::before { content: ""; position: absolute; left: 50%; top: -30px; bottom: -30px; width: 16px; margin-left: -8px; z-index: -1; border-radius: 2px;
-  background: linear-gradient(90deg, #8E1B29, #C8384E 45%, #A12536); box-shadow: 0 3px 6px rgba(0, 0, 0, .4); }
-body.rolled #seal.seal:hover { transform: scale(1.06); }
-body:not(.rolled) #seal.seal { opacity: 0; transform: scale(.6); pointer-events: none; }
-.hint { position: fixed; left: 0; right: 0; top: calc(var(--midY, 50%) + 78px); z-index: 30; transition: opacity .4s var(--ease); }
-body:not(.rolled) .hint { opacity: 0; pointer-events: none; }
-body.rolled main { cursor: pointer; }
-/* rolled paper between the rods looks round, like a cylinder */
-body.rolled main::before { background:
-    linear-gradient(90deg, #D4AE5A 0 20px, #8A6A2A 20px 23px, transparent 23px calc(100% - 23px), #8A6A2A calc(100% - 23px) calc(100% - 20px), #D4AE5A calc(100% - 20px)) top / 100% 18px no-repeat,
-    linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F) top / 100% 18px no-repeat,
-    linear-gradient(180deg, rgba(0,0,0,.45), rgba(255,220,200,.22) 38%, rgba(0,0,0,.05) 60%, rgba(0,0,0,.5)) 0 18px / 100% 44px no-repeat,
-    linear-gradient(180deg, #7A1C29, #6A1824 50%, #5A121D);
-  background-clip: border-box, border-box, content-box, content-box; }
-/* ================= scroll case (21 Nov): the rolled scroll starts inside a lacquered case ================= */
-/* the case: a dark red lacquer tube lying across the middle, gold bands, closed end on the left, cap on the right */
-.tube { position: fixed; left: 50%; top: var(--midY, 50%); width: var(--tubeW, 360px); height: 66px; margin: -33px 0 0 calc(var(--tubeW, 360px) / -2);
-  z-index: 5; border-radius: 14px; cursor: pointer;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(255,235,220,.28) 26%, rgba(255,255,255,.06) 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%),
-    linear-gradient(90deg, transparent 9%, #B8923A 9%, #F0D38A 10%, #B8923A 11.5%, transparent 11.5% 88.5%, #B8923A 88.5%, #F0D38A 90%, #B8923A 91%, transparent 91%),
-    linear-gradient(90deg, transparent 47%, rgba(184,146,58,.75) 47% 47.5%, transparent 47.5% 52.5%, rgba(184,146,58,.75) 52.5% 53%, transparent 53%),
-    #6E1522;
-  box-shadow: 0 18px 30px -8px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .35);
-  transition: transform .9s cubic-bezier(.45, 0, .2, 1), opacity .5s var(--ease); }
-/* closed end (left) and the removable cap (right): slightly bigger gold-rimmed lacquer discs */
-.tube-end, .tube-cap { position: absolute; top: -5px; bottom: -5px; width: 26px; border-radius: 10px;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,.5), rgba(255,235,220,.25) 26%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55)),
-    linear-gradient(90deg, #B8923A, #F0D38A 40%, #B8923A 60%, #8A6A2A);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, .45); }
-.tube-end { left: -8px; }
-.tube-cap { right: -8px; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .5s var(--ease); }
-/* the rolled scroll sits hidden inside the case (case is above it) */
-body.rolled.sliding-out main { transform: translateX(var(--outX, 200px)) translateY(var(--rollY, 40vh)) scale(.82); transition: transform .9s cubic-bezier(.45, 0, .2, 1); }
-body.sliding-out .tube { transform: translateX(calc(-1 * var(--tubeOut, 180px))); }
-body.out .tube-cap { transform: translateX(60px) translateY(-20px) rotate(24deg); opacity: 0; }
-body.tube-gone .tube { opacity: 0; transform: translateX(calc(-1 * var(--tubeOut, 180px))) translateY(40px); pointer-events: none; }
-body.out #seal.seal, body.out .hint { opacity: 0; transform: scale(.6); pointer-events: none; }
-body.out .hint { transform: none; }
-body.instant .tube, body.instant .tube-cap { transition: none !important; }
-/* ================= scroll case v2 (21 Nov): bigger, real-looking oxblood leather case with brass ends ================= */
-body { --tubeH: clamp(96px, 15vw, 128px); }
-#seal.seal::before { content: none; }                       /* no ribbon */
-#seal.seal { width: calc(var(--tubeH) * .66); height: calc(var(--tubeH) * .66); margin: calc(var(--tubeH) * -.33) 0 0 calc(var(--tubeH) * -.33);
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45)) drop-shadow(0 1px 1px rgba(0, 0, 0, .3)); }
-.hint { top: calc(var(--midY, 50%) + var(--tubeH) / 2 + 26px); }
-.tube {
-  height: var(--tubeH); margin-top: calc(var(--tubeH) / -2); border-radius: 5px;
-  background:
-    /* round shading: dark top edge, narrow highlight, soft lower reflection, dark underside */
-    linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.18) 10%, rgba(255,220,210,.10) 20%, rgba(255,236,228,.34) 26%, rgba(255,220,210,.10) 32%, rgba(0,0,0,0) 46%, rgba(0,0,0,.16) 68%, rgba(255,200,190,.07) 80%, rgba(0,0,0,.35) 90%, rgba(0,0,0,.65) 100%),
-    /* antique brass ferrules near each end */
-    linear-gradient(90deg, transparent 6.5%, #6E5222 6.5%, #C4A05A 7.2%, #8C6C30 8.2%, #5A4219 8.6%, transparent 8.6% 91.4%, #5A4219 91.4%, #8C6C30 91.8%, #C4A05A 92.8%, #6E5222 93.5%, transparent 93.5%),
-    /* leather grain */
-    url("leather.png") 0 0 / 180px 180px,
-    #7A1C28;
-  background-blend-mode: normal, normal, soft-light, normal;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .4);
+    url("garden-left.svg") left bottom / auto 100% no-repeat,
+    url("garden-right.svg") right bottom / auto 100% no-repeat,
+    url("garden.svg") center bottom / cover no-repeat,
+    #FBF3E8; }
+@media (max-width: 520px) {
+  body::before { background-size: auto 82%, auto 82%, cover, auto; }
 }
-/* stitching along the top and bottom of the leather */
-.tube::before { content: ""; position: absolute; left: 9.5%; right: 9.5%; top: 11%; bottom: 11%; pointer-events: none;
-  border-top: 1.5px dashed rgba(232, 196, 170, .5); border-bottom: 1.5px dashed rgba(232, 196, 170, .38); }
-/* soft shadow on the leather underneath */
-.tube::after { content: ""; position: absolute; left: 3%; right: 3%; bottom: calc(var(--tubeH) * -.2); height: calc(var(--tubeH) * .28); z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 70%); }
-/* brass end caps: rounded metal with a bright highlight line, a dark band and a groove */
-.tube-end, .tube-cap { top: -5px; bottom: -5px; width: calc(var(--tubeH) * .32); border-radius: 6px;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.4) 0 2px, transparent 2px calc(100% - 2px), rgba(0,0,0,.4) calc(100% - 2px)),
-    linear-gradient(90deg, transparent 46%, rgba(0,0,0,.35) 46% 50%, rgba(255,240,200,.3) 50% 54%, transparent 54%),
-    linear-gradient(180deg, #24180A 0%, #5E4620 9%, #B8944E 22%, #F2DC9E 27%, #C7A35E 33%, #8A6A30 52%, #6A4F22 70%, #A38448 84%, #5A4219 93%, #1E1408 100%);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, .45); }
-.tube-end { left: calc(var(--tubeH) * -.12); }
-.tube-cap { right: calc(var(--tubeH) * -.12); }
-/* keep the card clear of the thicker rolled part (ROLL = 80px) */
-body.opened main { padding-top: 86px; }
-/* ================= scroll case v3 (21 Nov): copper-and-brass case like the reference photo =================
-   Dark aged copper body, brass bands with a floral vine and beaded edges, embossed brass rosettes,
-   a domed brass cap with a turquoise stone, hanging on a small chain when opened. (No script or religious symbols.) */
-.tube {
-  border-radius: 4px;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.2) 10%, rgba(255,210,180,.08) 20%, rgba(255,226,200,.28) 26%, rgba(255,210,180,.08) 32%, rgba(0,0,0,0) 46%, rgba(0,0,0,.18) 68%, rgba(255,190,160,.06) 80%, rgba(0,0,0,.38) 90%, rgba(0,0,0,.68) 100%),
-    url("leather.png") 0 0 / 140px 140px,
-    linear-gradient(90deg, rgba(0,0,0,.18), rgba(0,0,0,0) 18% 82%, rgba(0,0,0,.18)),
-    #5C2B1B;
-  background-blend-mode: normal, soft-light, normal, normal;
-}
-.tube::before { content: none; }
-/* brass bands: beaded edges + a raised floral vine */
-.tube .band { position: absolute; top: 0; bottom: 0; width: 6.5%; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.15) 10%, rgba(255,240,200,.15) 20%, rgba(255,246,220,.45) 26%, rgba(255,240,200,.12) 32%, rgba(0,0,0,0) 46%, rgba(0,0,0,.2) 68%, rgba(0,0,0,.4) 90%, rgba(0,0,0,.65) 100%),
-    radial-gradient(circle, #F2DC9E 1.2px, #5A4219 1.9px, transparent 2.3px) left top / 6px 6px repeat-y,
-    radial-gradient(circle, #F2DC9E 1.2px, #5A4219 1.9px, transparent 2.3px) right top / 6px 6px repeat-y,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='40' viewBox='0 0 20 40'%3E%3Cpath d='M10 0 C17 6 17 14 10 20 C3 26 3 34 10 40' fill='none' stroke='%235A4219' stroke-width='2.6'/%3E%3Cpath d='M10 0 C17 6 17 14 10 20 C3 26 3 34 10 40' fill='none' stroke='%23EBD08A' stroke-width='1.3'/%3E%3Cellipse cx='15.5' cy='9' rx='2.2' ry='4' transform='rotate(25 15.5 9)' fill='%23D9B868' stroke='%235A4219' stroke-width='.6'/%3E%3Cellipse cx='4.5' cy='31' rx='2.2' ry='4' transform='rotate(-25 4.5 31)' fill='%23D9B868' stroke='%235A4219' stroke-width='.6'/%3E%3Ccircle cx='10' cy='20' r='2.4' fill='%23F2DC9E' stroke='%235A4219' stroke-width='.6'/%3E%3C/svg%3E") center top / 62% auto repeat-y,
-    linear-gradient(90deg, #6E5222, #A8843E 20%, #8C6C30 80%, #5A4219);
-  box-shadow: 1px 0 1px rgba(0,0,0,.45), -1px 0 1px rgba(0,0,0,.45); }
-.tube .b1 { left: 4.5%; } .tube .b2 { left: 22.5%; } .tube .b3 { left: 46.75%; } .tube .b4 { left: 71%; } .tube .b5 { left: 89%; }
-/* embossed brass rosettes on the copper */
-.tube .rose { position: absolute; top: 50%; width: calc(var(--tubeH) * .5); height: calc(var(--tubeH) * .5); transform: translate(-50%, -50%); pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23C4A05A' stroke='%235A4219' stroke-width='1.1'%3E%3Cellipse cx='32' cy='16' rx='6' ry='12'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='12' transform='rotate(45 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='12' transform='rotate(90 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='12' transform='rotate(135 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='12' transform='rotate(180 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='12' transform='rotate(225 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='12' transform='rotate(270 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='12' transform='rotate(315 32 32)'/%3E%3C/g%3E%3Cg fill='%23EBD08A' stroke='%235A4219' stroke-width='.8'%3E%3Cellipse cx='32' cy='21' rx='3' ry='6'/%3E%3Cellipse cx='32' cy='21' rx='3' ry='6' transform='rotate(90 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='3' ry='6' transform='rotate(180 32 32)'/%3E%3Cellipse cx='32' cy='21' rx='3' ry='6' transform='rotate(270 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23F2DC9E' stroke='%235A4219' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='2.4' fill='%238C6C30'/%3E%3C/svg%3E") center / contain no-repeat;
-  filter: drop-shadow(0 -1px 0 rgba(255, 236, 190, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .55)); }
-.tube .r1 { left: 14.5%; } .tube .r2 { left: 34.5%; } .tube .r3 { left: 65.5%; } .tube .r4 { left: 85.5%; }
-/* closed end: a flat brass base with a beaded rim */
-.tube-end { width: calc(var(--tubeH) * .2); left: calc(var(--tubeH) * -.08); border-radius: 5px;
-  background:
-    radial-gradient(circle, #F2DC9E 1.3px, #5A4219 2px, transparent 2.4px) right top / 7px 7px repeat-y,
-    linear-gradient(180deg, #24180A 0%, #5E4620 9%, #B8944E 22%, #F2DC9E 27%, #C7A35E 33%, #8A6A30 52%, #6A4F22 70%, #A38448 84%, #5A4219 93%, #1E1408 100%); }
-/* domed cap with a beaded ring and a turquoise stone at the tip */
-.tube-cap { width: calc(var(--tubeH) * .42); right: calc(var(--tubeH) * -.34); top: -4%; bottom: -4%; z-index: 3;
-  border-radius: 5px 48% 48% 5px / 5px 50% 50% 5px; transform-origin: 8% 12%;
-  background:
-    radial-gradient(circle, #F2DC9E 1.3px, #5A4219 2px, transparent 2.4px) 3px top / 7px 7px repeat-y,
-    linear-gradient(90deg, rgba(0,0,0,.35) 0 2px, transparent 2px 13px, rgba(0,0,0,.35) 13px 15px, transparent 15px),
-    linear-gradient(180deg, #24180A 0%, #5E4620 9%, #B8944E 22%, #F2DC9E 27%, #C7A35E 33%, #8A6A30 52%, #6A4F22 70%, #A38448 84%, #5A4219 93%, #1E1408 100%);
-  transition: transform .75s cubic-bezier(.35, 1.35, .5, 1), opacity .5s var(--ease); }
-.tube-cap::after { content: ""; position: absolute; right: -5%; top: 36%; width: 22%; height: 28%; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #BFF3EC, #3FB4A6 45%, #1D6E66 85%); box-shadow: 0 0 0 2px #8A6A30, 0 1px 2px rgba(0,0,0,.6); }
-/* little chain linking the cap to the case (hidden behind the cap until it opens) */
-.tube .chain { position: absolute; right: calc(var(--tubeH) * -.02); top: 14%; width: 6px; height: calc(var(--tubeH) * .2); z-index: 2; pointer-events: none;
-  background: repeating-linear-gradient(180deg, #E3C47E 0 3px, #6E5222 3px 4px, transparent 4px 6px, #B8944E 6px 8px, transparent 8px 10px);
-  border-radius: 3px; transition: height .75s cubic-bezier(.35, 1.35, .5, 1); }
-/* opening: the cap swings off and hangs below the open end on its chain; the case itself stays still */
-body.out .tube-cap { opacity: 1; transform: translate(calc(var(--tubeH) * .02), calc(var(--tubeH) * .78)) rotate(78deg); }
-body.out .tube .chain { height: calc(var(--tubeH) * .95); }
-body.sliding-out .tube { transform: none; }
-body.tube-gone .tube { opacity: 0; transform: translateY(30px); pointer-events: none; }
-/* ================= scroll case v4 (21 Nov): rendered images (lit like a real metal object) =================
-   case-body.png repeats along the case; case-base.png and case-cap.png are the brass ends (made by tools\render-scroll-case.ps1). */
-.tube { background: url("case-body.png") 0 0 / auto 100%; background-repeat: round no-repeat; border-radius: 0; box-shadow: none; }
-.tube .band, .tube .rose, .tube .chain { display: none; }
-.tube-end, .tube-cap { top: -5%; bottom: auto; height: 110%; border-radius: 0; box-shadow: none; background: none; }
-.tube-end { width: calc(var(--tubeH) * 1.1 * .30); left: calc(var(--tubeH) * 1.1 * -.30 + 4px); background: url("case-base.png") center / 100% 100% no-repeat; }
-.tube-cap { width: calc(var(--tubeH) * 1.1 * .55); right: calc(var(--tubeH) * 1.1 * -.55 + 4px); background: url("case-cap.png") center / 100% 100% no-repeat;
-  transform-origin: 20% 50%; }
-.tube-cap::after { content: none; }
-.tube-end, .tube-cap { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .35)); }
-/* the cap pulls off the end and fades; then the scroll slides out while the case slides left */
-body.out .tube-cap { transform: translateX(calc(var(--tubeH) * .7)) rotate(10deg); opacity: 0; }
-body.sliding-out .tube { transform: translateX(calc(-1 * var(--tubeOut, 180px))); }
-body.tube-gone .tube { opacity: 0; transform: translateX(calc(-1 * var(--tubeOut, 180px))) translateY(30px); }
-/* rolled scroll size follows the screen (set by the script) */
-body.rolled main { transform: translateY(var(--rollY, 40vh)) scale(var(--rollS, .82)); }
-body.rolled.sliding-out main { transform: translateX(var(--outX, 200px)) translateY(var(--rollY, 40vh)) scale(var(--rollS, .82)); }
-/* ================= scroll case v5 (21 Nov, design B): dark stitched leather with antique brass caps =================
-   Images made by tools\render-scroll-case-options.ps1 (argument "leather"). The body stretches along the case. */
-.tube { background: url("case-body.png") center / 100% 100% no-repeat; }
-.tube-end, .tube-cap { top: -8%; height: 116%; }
-.tube-end { width: calc(var(--tubeH) * .42); left: calc(var(--tubeH) * -.42 + var(--tubeH) * .16); }
-.tube-cap { width: calc(var(--tubeH) * .62); right: calc(var(--tubeH) * -.62 + var(--tubeH) * .14); }
-/* (1 Dec) nothing may make the page wider than the screen: when the scroll slid out past the right edge,
+body::after { content: none; }
+.hint { color: #3E4A2C; text-shadow: 0 1px 0 rgba(255, 255, 255, .75); }
+.hint small { color: #7A5A1E; }
+.env-back { box-shadow: 0 24px 40px -18px rgba(50, 70, 35, .45); }/* (1 Dec) nothing may make the page wider than the screen: when the scroll slid out past the right edge,
    phones widened the page and everything jumped/zoomed for a moment */
 html { overflow-x: hidden; }
 html, body { overflow-x: clip; }
-/* (1 Dec) the empty case slides away off the left edge instead of fading out:
-   fading it on phones showed a see-through rectangle over the rising scroll */
-body.tube-gone .tube { opacity: 1; visibility: hidden; pointer-events: none;
-  transform: translateX(calc(-50vw - var(--tubeW, 360px) - var(--tubeH)));
-  transition: transform .6s cubic-bezier(.55, 0, .8, .2), visibility 0s linear .6s; }
 /* ================= smoother unroll (22 Nov) =================
    The bottom rod is a real element (.rod-bottom) moved with a GPU transform; the old main::after rod is off.
    The big blurred filter shadow under the whole scroll is replaced by a cheap box-shadow, and <main> gets its own layer. */
@@ -861,7 +698,7 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
       <p class="love-zh">敬请期待，婚期临近时我们会再与您分享更多详情。</p>
       <p class="love-sig">With love,<br><span>Yoong Ming &amp; Cassey</span><small class="sig-zh">何勇明 · 苏泳霖 敬上</small></p>
     </div>
-    <button class="replay" id="replay" type="button">Roll up the scroll · 卷起卷轴</button>
+    <button class="replay" id="replay" type="button">Close the letter · 合上信封</button>
   </div>
 </main>
 
@@ -981,80 +818,69 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   }
   function unrollMs(dist) { return Math.max(1600, Math.min(3200, dist * 1.5)); }
 
-  // ---- start: the scroll is inside a lacquered scroll case (21 Nov) ----
-  // The card and all the details are already laid out on the big scroll; <main> is clipped to just the
-  // rolled part (ROLL px), shrunk, and hidden inside the case in the middle of the screen.
-  // Tap the seal: the end cap pops off, the rolled scroll slides out of the case, the case fades away,
-  // the scroll comes forward to full size, then unrolls downward with everything on it.
-  var ROLL = 80;
-  var sealBtn = document.getElementById("seal"), hintEl = scene.querySelector(".hint");
-  document.body.appendChild(sealBtn); if (hintEl) document.body.appendChild(hintEl);
-  var tube = document.createElement("div");
-  tube.className = "tube"; tube.setAttribute("aria-hidden", "true");
-  tube.innerHTML = '<span class="tube-end"></span>' +
-    '<i class="band b1"></i><i class="band b2"></i><i class="band b3"></i><i class="band b4"></i><i class="band b5"></i>' +
-    '<i class="rose r1"></i><i class="rose r2"></i><i class="rose r3"></i><i class="rose r4"></i>' +
-    '<span class="chain"></span><span class="tube-cap"></span>';
-  document.body.appendChild(tube);
-  document.body.classList.add("instant");
-  scene.classList.add("instant", "opening", "sliding", "done");
-  after.hidden = false; showDetailsNow();
-  document.body.classList.add("opened", "scroll-on", "rolled");
-  setU(ROLL);
-  // centre the rolled scroll on the case (middle of the screen) and size the case to fit it
-  function placeRoll() {
-    var bs = document.body.style, mid = Math.round((document.documentElement.clientHeight || window.innerHeight) / 2);
-    bs.setProperty("--midY", mid + "px");
-    mainEl.style.setProperty("--rollY", Math.round(mid - mainEl.offsetTop - ROLL / 2) + "px");
-    // case height as set in CSS, its brass ends add about 0.94 x height; the rolled scroll shrinks so the whole case fits on screen
-    var th = parseFloat(getComputedStyle(tube).height) || 110, ends = th * 1.04, vw = document.documentElement.clientWidth || window.innerWidth;
-    var rs = Math.min(.82, (vw - 28 - ends - 24) / (mainEl.offsetWidth + 24));
-    mainEl.style.setProperty("--rollS", rs.toFixed(3));
-    var tw = Math.round((mainEl.offsetWidth + 24) * rs + 24);
-    bs.setProperty("--tubeW", tw + "px");
-    bs.setProperty("--outX", Math.round(tw * .55) + "px");     // how far the scroll slides out to the right
-    bs.setProperty("--tubeOut", Math.round(tw * .5) + "px");   // how far the case moves back to the left
-  }
-  placeRoll(); window.addEventListener("resize", placeRoll);
-  requestAnimationFrame(function () { requestAnimationFrame(function () { scene.classList.remove("instant"); document.body.classList.remove("instant"); }); });
-
+  // ---- start: the envelope (11 Dec; the scroll-case start is kept in backups\scroll-case-2026-12-11) ----
+  // Tap the seal: the flap lifts, the card rises out and the envelope drops away, the card glides to the top,
+  // the red scroll appears behind it and unrolls downward with every detail on it.
+  var sealBtn = document.getElementById("seal");
   var B = document.body.classList;
   function open(instant) {
     if (opened) return;
     opened = true;
     window.scrollTo(0, 0);
     var fast = instant || reduce;
-    if (fast) { B.add("out", "tube-gone"); B.remove("rolled", "sliding-out"); clearU(); return; }
-    B.add("out");                                            // seal fades, the cap comes off
-    later(function () { B.add("sliding-out"); }, 650, false); // the scroll slides out to the right as the case slides left
-    later(function () { B.add("tube-gone"); B.remove("rolled", "sliding-out"); }, 1650, false); // case fades; scroll comes forward and grows
+    scene.classList.add("opening");
+    later(function () { scene.classList.add("sliding"); }, 750, fast);
+    later(function () { scene.classList.add("done"); }, 1900, fast);
     later(function () {
-      var to = mainEl.offsetHeight;
-      animU(ROLL, to, unrollMs(to - ROLL), clearU, easeOut); // unroll with everything on it (starts while it is still rising, so no pause)
-    }, 2200, false);
+      if (fast) { B.add("opened", "scroll-on"); after.hidden = false; showDetailsNow(); clearU(); return; }
+      glide(function () { B.add("opened"); after.hidden = false; }, 850);
+      later(function () {
+        var from = rolledU();
+        setU(from);
+        showDetailsNow();
+        B.add("scroll-on");                                   // the red scroll fades in behind the card
+        later(function () {
+          var to = mainEl.offsetHeight;
+          animU(from, to, unrollMs(to - from), clearU, easeOut);
+        }, 450, false);
+      }, 880, false);
+    }, 2550, fast);
   }
 
-  // Roll up: the scroll rolls back up, slides back into the case, the cap goes back on and the seal returns.
+  // Close: roll the scroll back up to the card, fade it, glide the card back, then the envelope closes around it.
   function reset() {
     timers.forEach(clearTimeout); timers = [];
     cancelAnimationFrame(raf);
+    scene.classList.remove("instant"); after.classList.remove("instant");
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    if (reduce) { setU(ROLL); B.add("rolled"); B.remove("out", "tube-gone", "sliding-out"); opened = false; return; }
-    var from = mainEl.offsetHeight;
-    setU(from);
-    animU(from, ROLL, Math.max(1100, Math.min(2200, (from - ROLL) * .9)), function () {
-      B.add("rolled", "sliding-out");                        // shrinks back to the middle, beside the case
-      later(function () { B.remove("tube-gone"); }, 300, false);           // case comes back
-      later(function () { B.remove("sliding-out"); }, 1200, false);        // scroll slides back in
-      later(function () { B.remove("out"); opened = false; }, 2150, false); // cap back on, seal returns
-    });
+    var t = 0;
+    if (!reduce && B.contains("opened")) {
+      var to = rolledU(), from = mainEl.offsetHeight, ms = Math.max(1000, Math.min(2000, (from - to) * .8));
+      setU(from);
+      animU(from, to, ms);
+      t = ms;
+      later(function () { B.remove("scroll-on"); }, t, false);
+      t += 450;
+    } else {
+      B.remove("scroll-on");
+    }
+    later(function () {
+      clearU();
+      after.classList.add("instant"); after.classList.remove("show");
+      glide(function () { after.hidden = true; B.remove("opened"); }, 750);
+      requestAnimationFrame(function () { after.classList.remove("instant"); });
+    }, t, reduce);
+    t += reduce ? 0 : 800;
+    later(function () { scene.classList.remove("done"); }, t, reduce);
+    later(function () { scene.classList.remove("sliding"); }, t + 1000, reduce);
+    later(function () { scene.classList.remove("opening"); opened = false; }, t + 2100, reduce);
   }
 
+  scene.addEventListener("click", function () { open(false); });
   sealBtn.addEventListener("click", function (e) { e.stopPropagation(); open(false); });
-  tube.addEventListener("click", function () { open(false); });
   document.getElementById("replay").addEventListener("click", function (e) { e.stopPropagation(); reset(); });
 
-  if (location.hash === "#open") { document.body.classList.add("instant"); open(true); requestAnimationFrame(function () { document.body.classList.remove("instant"); }); }
+  if (location.hash === "#open") { scene.classList.add("instant"); after.classList.add("instant"); open(true); }
 
   // Coming back from the little game page when it was opened on its own (the game normally opens on top of
   // the letter instead, see "Little game" below): show the letter already open, at the game section.
@@ -1242,14 +1068,14 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
     else if (resumeOnShow && wantOn) { audio.play().then(setUi).catch(function () {}); }
   });
 })();
-// Hearts raining down over the black night (21 Nov: replaced the maple leaves). They sway a little and turn as they fall.
-// Still hearts for reduced motion.
+// Feathers drifting down over the garden (11 Dec: replaced the hearts). They fall slowly and rock side to side
+// like a real feather. Still feathers for reduced motion.
 (function () {
   var cv = document.getElementById("petals");
   if (!cv || !cv.getContext) return;
   var ctx = cv.getContext("2d");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var colors = ["#E8798B"];   // one soft rose that shows on the leather
+  var colors = ["#FFFFFF", "#FFFDF8", "#FBF1EC", "#F8E8E4"];   // white, cream and a hint of blush
   var W, H, dpr, hearts = [];
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1259,29 +1085,37 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
   }
   function make(anyY) {
     return {
-      x: Math.random() * W, y: anyY ? Math.random() * H : -20 - Math.random() * 60,
-      s: 5 + Math.random() * 9, rot: (Math.random() - .5) * .6, vr: (Math.random() - .5) * .01,
-      vy: .7 + Math.random() * 1.1, sway: Math.random() * Math.PI * 2, vs: .01 + Math.random() * .015,
-      flip: Math.random() * Math.PI * 2, vf: .02 + Math.random() * .02,
-      c: colors[(Math.random() * colors.length) | 0], a: .35 + Math.random() * .45
+      x: Math.random() * W, y: anyY ? Math.random() * H : -40 - Math.random() * 80,
+      s: 9 + Math.random() * 11, rot: 0, base: (Math.random() - .5) * 1.2, vr: 0,
+      vy: .35 + Math.random() * .55, sway: Math.random() * Math.PI * 2, vs: .012 + Math.random() * .012,
+      flip: Math.random() * Math.PI * 2, vf: .015 + Math.random() * .015, curve: (Math.random() - .5) * .5,
+      c: colors[(Math.random() * colors.length) | 0], a: .7 + Math.random() * .3
     };
   }
   function drawHeart(p) {
     var s = p.s;
     ctx.save();
     ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-    ctx.scale(.45 + .55 * Math.abs(Math.cos(p.flip)), 1);
-    ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
-    // (no canvas glow: it is slow to draw every frame while the scroll animates)
+    ctx.scale(.55 + .45 * Math.abs(Math.cos(p.flip)), 1);
+    ctx.globalAlpha = p.a;
+    var c = p.curve * s;
+    // the vane: a soft, slightly curved leaf shape, wider on one side, with a few splits in the edge
     ctx.beginPath();
-    ctx.moveTo(0, s * .35);
-    ctx.bezierCurveTo(-s * .1, s * .25, -s, -s * .15, -s * .55, -s * .6);
-    ctx.bezierCurveTo(-s * .25, -s * .9, 0, -s * .65, 0, -s * .42);
-    ctx.bezierCurveTo(0, -s * .65, s * .25, -s * .9, s * .55, -s * .6);
-    ctx.bezierCurveTo(s, -s * .15, s * .1, s * .25, 0, s * .35);
-    ctx.closePath(); ctx.fill();
-    ctx.shadowBlur = 0; ctx.globalAlpha = p.a * .45; ctx.fillStyle = "#FFFFFF";
-    ctx.beginPath(); ctx.ellipse(-s * .45, -s * .48, s * .14, s * .09, -.6, 0, Math.PI * 2); ctx.fill();
+    ctx.moveTo(0, -s * 1.15);
+    ctx.bezierCurveTo(s * .55 + c, -s * .7, s * .5 + c, s * .25, s * .12, s * .75);
+    ctx.lineTo(s * .02, s * .8);
+    ctx.bezierCurveTo(-s * .38 + c, s * .3, -s * .42 + c, -s * .55, 0, -s * 1.15);
+    ctx.closePath();
+    ctx.fillStyle = p.c; ctx.fill();
+    ctx.lineWidth = .8; ctx.strokeStyle = "rgba(140, 110, 100, .35)"; ctx.stroke();
+    // barbs and splits
+    ctx.strokeStyle = "rgba(140, 110, 100, .22)"; ctx.lineWidth = .6;
+    ctx.beginPath();
+    for (var k = -2; k <= 3; k++) { var yy = k * s * .25; ctx.moveTo(0, yy); ctx.lineTo(s * .42 + c * .6, yy - s * .22); ctx.moveTo(0, yy + s * .08); ctx.lineTo(-s * .32 + c * .6, yy - s * .12); }
+    ctx.stroke();
+    // the shaft (quill)
+    ctx.beginPath(); ctx.moveTo(0, -s * 1.1); ctx.quadraticCurveTo(c * .4, 0, 0, s * 1.25);
+    ctx.strokeStyle = "rgba(150, 120, 105, .6)"; ctx.lineWidth = 1; ctx.stroke();
     ctx.restore();
   }
   function frame() {
@@ -1289,16 +1123,18 @@ body.opened.scroll-on .rod-bottom { opacity: 1; }
     for (var i = 0; i < hearts.length; i++) {
       var p = hearts[i];
       if (!still) {
-        p.sway += p.vs; p.flip += p.vf; p.rot += p.vr;
-        p.y += p.vy; p.x += Math.sin(p.sway) * .5;
-        if (p.y > H + 20) hearts[i] = make(false);
+        // rocking fall: drifts sideways and tilts with the swing, sinks a little faster at the bottom of each swing
+        p.sway += p.vs; p.flip += p.vf;
+        p.rot = p.base + Math.sin(p.sway) * .7;
+        p.y += p.vy * (.6 + .6 * Math.abs(Math.cos(p.sway))); p.x += Math.cos(p.sway) * .9;
+        if (p.y > H + 40) hearts[i] = make(false);
       }
       drawHeart(p);
     }
     if (!still) requestAnimationFrame(frame);
   }
   size();
-  var n = Math.round(Math.min(60, Math.max(28, W * H / 22000)));
+  var n = Math.round(Math.min(30, Math.max(14, W * H / 40000)));
   for (var i = 0; i < n; i++) hearts.push(make(true));
   window.addEventListener("resize", function () { size(); if (still) frame(); });
   frame();
