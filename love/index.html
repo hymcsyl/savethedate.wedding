@@ -14,925 +14,222 @@
 <meta property="og:image:height" content="1120">
 <meta property="og:url" content="https://savethedate.yoongmingandcassey.com/love/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23A0566B'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23D5B172' stroke-width='1.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23F8ECF4'%3EY%26amp;C%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="/fonts/great-vibes-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,800;1,6..96,500;1,6..96,700&family=Great+Vibes&family=Zhi+Mang+Xing&family=Jost:wght@400;500&family=Noto+Serif+SC:wght@600&family=Noto+Sans+SC:wght@500&display=swap">
+<meta name="theme-color" content="#FAF6EE">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23B8706A'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23FAF6EE'%3EY%26amp;C%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../c/envelope.png" as="image">
 <style>
-/* One envelope on washi paper: tap the Y&C seal, the flap lifts, the card rises out and the envelope drops away.
-   Single deliberate light look, like printed stationery. All geometry is in units of --w, the envelope width. */
+/* Save-the-date built from the couple's own Canva design (13 Dec 2026): a watercolour envelope that opens to the
+   names page, then one long page to scroll. Fonts are free look-alikes of the Canva ones (Canva fonts can't be
+   used outside Canva): Pinyon Script (titles), Great Vibes (names), Marcellus (text), Playfair Display (date).
+   Previous versions are in backups\ (invitation-style-2026-12-12, garden-letter-2026-12-11, scroll-case-2026-12-11). */
+@font-face { font-family: "YC Title"; src: url("/fonts/title-script.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "YC Names"; src: url("/fonts/great-vibes-latin.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "YC Body"; src: url("/fonts/body-marcellus.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "YC Serif"; src: url("/fonts/text-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
 :root {
-  color-scheme: light;
-  --bg: #FBF8F3;
-  --paper: #FFFFFF;
-  --ink: #2B2826;
-  --text2: #5A544F;
-  --plum: #A0566B;
-  --gold: #B8923A;
-  --deepgold: #8C6A22;
-  --soft: #F5E9EC;
-  --env-back: #E8D6D3;
-  --env-front: #F8F0ED;
-  --env-side: #F2E7E3;
-  --env-flap: #F5ECE9;
-  --env-flap-in: #E2CEC9;
-  --display: "Bodoni Moda", "Didot", "Times New Roman", serif;
-  --body: "Jost", "Segoe UI", system-ui, sans-serif;
-  --zh: "Noto Serif SC", "Microsoft YaHei", serif;
-  --w: min(78vw, 400px, 56vh);
-  --ease: cubic-bezier(.65, 0, .35, 1);
+  --cream: #FAF6EE; --ink: #222222; --brown: #60311B; --green: #2F4A30; --rose: #B8706A;
+  --title: "YC Title", "Pinyon Script", "Segoe Script", cursive;
+  --names: "YC Names", "Great Vibes", "Segoe Script", cursive;
+  --body: "YC Body", "Marcellus", Georgia, serif;
+  --serif: "YC Serif", "Playfair Display", Georgia, serif;
+  --zh: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
 }
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html, body { height: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--body);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  overflow-x: hidden;
-  /* washi white with fine paper grain, a breath of sakura pink at the top and matcha green at the bottom (colours from the kimono photos) */
-  background-color: var(--bg);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 55% at 50% 0%, #FCEDF0 0%, rgba(252,237,240,0) 62%),
-    radial-gradient(90% 45% at 12% 100%, #E6F0E2 0%, rgba(230,240,226,0) 70%),
-    radial-gradient(80% 45% at 92% 96%, #F7E6EA 0%, rgba(247,230,234,0) 70%),
-    linear-gradient(180deg, #FCF9F5 0%, #FBF7F2 55%, #F7F1EC 100%);
-  background-attachment: fixed;
-}
-#petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-main { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding-block: 28px; }
-
-/* ---------- scene ---------- */
-.scene { position: relative; width: var(--w); height: calc(var(--w) * 1.5); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.scene.done { cursor: default; }
-.env-part { position: absolute; left: 0; width: var(--w); top: calc(var(--w) * .8); transition: transform .9s var(--ease), opacity .9s var(--ease); }
-
-.env-back { height: calc(var(--w) * .62); background: var(--env-back); z-index: 1; border-radius: 3px; box-shadow: 0 18px 30px -18px rgba(60,45,40,.25); }
-
-/* the card rides inside a "pocket" so nothing shows below the envelope's bottom edge */
-.instant, .instant * { transition: none !important; }
-.pocket { position: absolute; left: -40px; right: -40px; top: -400px; height: calc(400px + var(--w) * 1.405); overflow: hidden; z-index: 2; pointer-events: none; }
-.card {
-  position: absolute; left: 40px; top: 400px; width: var(--w); height: calc(var(--w) * 1.4);
-  background: var(--paper); transform-origin: 50% 0;
-  transform: translateY(calc(var(--w) * .9)) scale(.9);
-  transition: transform 1.1s var(--ease), box-shadow 1.1s;
-  box-shadow: 0 0 0 rgba(0,0,0,0);
-  pointer-events: auto;
-}
-.card-in {
-  position: absolute; inset: calc(var(--w) * .03);
-  border: 1px solid var(--gold); outline: 1px solid rgba(169,130,63,.45); outline-offset: calc(var(--w) * -.014);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--w) * .014);
-  text-align: center; padding: calc(var(--w) * .04);
-}
-.c-eyebrow { margin: 0; font-family: var(--display); font-weight: 600; letter-spacing: .3em; font-size: calc(var(--w) * .042); color: #6B4F1A; padding-left: .3em; }
-/* Postage stamp: mint stamp paper (the obi colour), perforations punched in the card's own white, a postmark inked over the corner */
-.stamp-wrap { position: relative; flex: none; margin-block: calc(var(--w) * .008); }
-.stamp {
-  --r: calc(var(--w) * .011);
-  position: relative; width: calc(var(--w) * .46); height: calc(var(--w) * .54);
-  padding: calc(var(--w) * .028) calc(var(--w) * .028) calc(var(--w) * .062);
-  background: #DCEBD7;
-  transform: rotate(-2deg);
-}
-.stamp::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 0, var(--paper) var(--r), transparent calc(var(--r) + .7px)) top / calc(var(--r) * 2.7) var(--r) round no-repeat,
-    radial-gradient(circle at 50% 100%, var(--paper) var(--r), transparent calc(var(--r) + .7px)) bottom / calc(var(--r) * 2.7) var(--r) round no-repeat,
-    radial-gradient(circle at 0 50%, var(--paper) var(--r), transparent calc(var(--r) + .7px)) left / var(--r) calc(var(--r) * 2.7) no-repeat round,
-    radial-gradient(circle at 100% 50%, var(--paper) var(--r), transparent calc(var(--r) + .7px)) right / var(--r) calc(var(--r) * 2.7) no-repeat round;
-}
-.stamp-photo { position: relative; width: 100%; height: 100%; overflow: hidden; outline: 1px solid var(--gold); outline-offset: 2px; }
-.stamp-label { position: absolute; left: 0; right: calc(var(--w) * .03); bottom: calc(var(--w) * .02); margin: 0; text-align: right;
-  font-family: var(--body); font-weight: 500; font-size: calc(var(--w) * .024); letter-spacing: .2em; color: var(--plum); }
-.postmark { position: absolute; width: calc(var(--w) * .42); right: calc(var(--w) * -.2); bottom: calc(var(--w) * .05); transform: rotate(-12deg); pointer-events: none; }
-.postmark circle { fill: rgba(255, 255, 255, .55); stroke: rgba(160, 86, 107, .8); stroke-width: 2; }
-.postmark .pm-wave { fill: none; stroke: rgba(160, 86, 107, .75); stroke-width: 2; }
-.postmark .pm-ring { font: 600 6.6px var(--body); letter-spacing: .9px; fill: rgba(160, 86, 107, .9); }
-.postmark .pm-mid { font: 600 11px var(--display); fill: rgba(160, 86, 107, .95); }
-.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1.2s ease-in-out; }
-.ph.on { opacity: 1; }
-.mono { font-family: var(--display); font-style: italic; font-size: calc(var(--w) * .13); color: var(--plum); line-height: 1; }
-.c-names { margin: 0; font-family: var(--display); font-weight: 500; font-style: italic; font-size: calc(var(--w) * .085); line-height: 1.05; color: #7E3B50; }
-.c-names span { color: inherit; }
-.c-zh { margin: 0; font-family: var(--zh); font-weight: 600; font-size: calc(var(--w) * .052); letter-spacing: .12em; color: var(--ink); }
-.c-rule { display: flex; align-items: center; gap: calc(var(--w) * .03); color: var(--gold); width: calc(var(--w) * .42); }
-.c-rule::before, .c-rule::after { content: ""; flex: 1; height: 1.4px; background: currentColor; }
-.c-rule i { width: calc(var(--w) * .022); height: calc(var(--w) * .022); background: currentColor; transform: rotate(45deg); }
-.c-date { margin: 0; font-family: var(--display); font-weight: 800; font-size: calc(var(--w) * .088); letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.1; }
-.c-day { margin: 0; font-family: var(--display); font-style: italic; font-size: calc(var(--w) * .048); color: var(--text2); }
-.c-venue { margin: 0; font-size: calc(var(--w) * .037); font-weight: 500; color: var(--text2); line-height: 1.5; }
-.c-venue em { font-family: var(--display); font-style: italic; font-weight: 600; color: #7E3B50; }
-.c-follow { margin: 0; font-family: var(--display); font-style: italic; font-weight: 600; font-size: calc(var(--w) * .042); color: var(--deepgold); }
-
-.env-front { height: calc(var(--w) * .62); z-index: 3; background: var(--env-front); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
-.env-front::before, .env-front::after { content: ""; position: absolute; inset: 0; background: var(--env-side); }
-.env-front::before { clip-path: polygon(0 0, 48% 60%, 0 100%); }
-.env-front::after { clip-path: polygon(100% 0, 52% 60%, 100% 100%); }
-.env-front .lines { position: absolute; inset: 0; }
-
-.env-flap {
-  height: calc(var(--w) * .37); z-index: 4; background: var(--env-flap);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: 50% 0; transform: perspective(900px) rotateX(0deg);
-  transition: transform .75s var(--ease), background 0s linear .37s, z-index 0s linear .37s, opacity .9s var(--ease);
-}
-
-.seal {
-  position: absolute; z-index: 5; left: 50%; top: calc(var(--w) * (.8 + .37) - 31px);
-  width: 62px; height: 62px; margin-left: -31px; border-radius: 50%; border: 0; padding: 0;
-  background: transparent; cursor: pointer;
-  filter: drop-shadow(0 2px 2px rgba(42, 35, 48, .22)) drop-shadow(0 1px 1px rgba(42, 35, 48, .18));
-  transition: transform .4s var(--ease), opacity .4s var(--ease);
-}
-.seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.seal .mono-letters text { font-family: var(--display); font-style: italic; font-weight: 600; }
-.seal:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-
-.hint { position: absolute; left: 0; right: 0; top: calc(var(--w) * 1.47); margin: 0; text-align: center; z-index: 6;
-  font-family: var(--display); font-style: italic; font-size: 16px; color: var(--text2); transition: opacity .3s; }
-.hint small { display: block; font-family: var(--zh); font-style: normal; font-weight: 600; font-size: 13px; color: var(--deepgold); margin-top: 2px; letter-spacing: .1em; }
-
-/* ---------- states ---------- */
-.scene:not(.opening):hover .seal { transform: scale(1.06); }
-.opening .seal { opacity: 0; transform: scale(.6); pointer-events: none; }
-.opening .hint { opacity: 0; }
-.opening .env-flap { transform: perspective(900px) rotateX(180deg); background: var(--env-flap-in); z-index: 0; }
-.sliding .card { transform: translateY(calc(var(--w) * .1)) scale(.9); }
-.done .card { transform: translateY(0) scale(1); box-shadow: 0 22px 40px -22px rgba(60,45,40,.38); }
-.done .env-part { opacity: 0; transform: translateY(calc(var(--w) * .9)); pointer-events: none; visibility: hidden; transition: transform .9s var(--ease), opacity .9s var(--ease), visibility 0s linear .9s; }
-.done .seal { visibility: hidden; }
-.after { position: relative; z-index: 10; }
-.done .env-flap { transform: perspective(900px) translateY(calc(var(--w) * .9)) rotateX(180deg); }
-
-/* ---------- after opening ---------- */
-.after { display: flex; flex-direction: column; align-items: center; gap: 12px; width: var(--w); }
-/* details arrive one after another (opening) and leave together (closing) */
-.after .st { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: 0s; }
-.after.show .st { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 110ms); }
-.after:not(.show) .st { transition-duration: .4s; }
-.btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px;
-  font: 500 14px/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; border: 1px solid var(--plum); text-align: center; }
-.btn-solid { background: var(--plum); color: #FFFFFF; }
-.btn-ghost { background: transparent; color: var(--plum); }
-.btn[aria-disabled="true"] { border-style: dashed; color: var(--text2); border-color: #CDBFB8; background: transparent; cursor: default; }
-.btn:focus-visible, .replay:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.love { margin-top: 6px; text-align: center; display: flex; flex-direction: column; gap: 6px; max-width: 34ch; }
-.love p { margin: 0; font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.45; color: var(--ink); }
-.love .love-zh { font-family: var(--zh); font-style: normal; font-weight: 600; font-size: 13px; color: var(--text2); letter-spacing: .04em; }
-.love .love-sig { margin-top: 8px; font-size: 16px; color: var(--text2); }
-.love .love-sig span { display: inline-block; margin-top: 2px; font-size: 22px; color: #7E3B50; }
-.replay { background: none; border: 0; font: italic 15px var(--display); color: var(--plum); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 6px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .card, .env-part, .env-flap, .seal, .after { transition-duration: .01s !important; transition-delay: 0s !important; }
-}
-
-/* ---------- sections after the card: countdown, scripture, story, FAQ ---------- */
+html { background: var(--cream); overflow-x: hidden; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 16px/1.6 var(--body); -webkit-tap-highlight-color: transparent; }
+body.closed { overflow: hidden; height: 100vh; height: 100dvh; }
+img { display: block; max-width: 100%; }
 .v-church { display: none; }
-[data-version="church"] .v-church { display: inline; }
-[data-version="church"] .v-both { display: none; }
-.extra { width: 100%; display: flex; flex-direction: column; gap: 44px; margin-top: 30px; }
-.sec { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-.sec-eye { margin: 0; font: 600 11px var(--body); letter-spacing: .24em; text-transform: uppercase; color: #6B4F1A; }
-.sec h2 { margin: 0 0 6px; font-family: var(--display); font-style: italic; font-weight: 500; font-size: 28px; color: #7E3B50; }
-.cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
-.cd div { background: var(--paper); border: 1px solid rgba(184, 146, 58, .45); padding: 10px 4px 8px; display: flex; flex-direction: column; gap: 2px; }
-.cd b { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); }
-.cd span { font: 500 10px var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--text2); }
-.verse { margin: 0; padding: 18px 18px 16px; background: var(--paper); border: 1px solid rgba(184, 146, 58, .45); position: relative; }
-.verse p { margin: 0; font-family: var(--display); font-style: italic; font-size: 16px; line-height: 1.6; color: var(--ink); }
-.verse cite { display: block; margin: 8px 0 0; font: 600 12px var(--body); letter-spacing: .12em; color: #6B4F1A; font-style: normal; }
-.verse .verse-zh { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(184, 146, 58, .3); font-family: var(--zh); font-style: normal; font-weight: 600; font-size: 14px; line-height: 1.8; color: var(--text2); }
-.story { display: flex; flex-direction: column; gap: 10px; max-width: 34ch; }
-.story p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--ink); }
-.story b { font-weight: 500; color: #7E3B50; }
-.story .story-zh { font-family: var(--zh); font-weight: 600; font-size: 14px; color: var(--text2); line-height: 1.8; }
-.story .story-zh-first { margin-top: 10px; padding-top: 16px; border-top: 1px solid rgba(214, 178, 106, .35); }
-.faq { width: 100%; text-align: left; background: var(--paper); border: 1px solid rgba(184, 146, 58, .45); padding: 2px 16px; }
-.faq details { border-bottom: 1px solid #EFE4DE; }
-.faq details:last-child { border-bottom: 0; }
-.faq summary { list-style: none; cursor: pointer; padding: 14px 0; display: flex; justify-content: space-between; gap: 12px; font-family: var(--display); font-size: 17px; color: var(--ink); }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-family: var(--body); color: var(--gold); font-size: 20px; line-height: 1; flex: none; }
-.faq details[open] summary::after { content: "\2013"; }
-.faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.faq details p { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--text2); }
-.faq details p b { font-weight: 600; }
-/* Chinese lines under English headings, questions and answers (30 Nov) */
-.h-zh { display: block; margin-top: 4px; font-family: var(--zh); font-style: normal; font-weight: 600; font-size: .62em; letter-spacing: .12em; }
-.q-zh { display: block; margin-top: 3px; font-family: var(--zh); font-weight: 500; font-size: 14px; opacity: .85; }
-.faq details p.a-zh { font-family: var(--zh); font-size: 14.5px; line-height: 1.75; }
-.gamebox { position: fixed; inset: 0; z-index: 80; background: #3A2418; }
-.gamebox iframe { display: block; width: 100%; height: 100%; border: 0; }
-.gamebox-close { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
-  width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: #7E3B50; font-size: 26px; line-height: 42px; cursor: pointer; }
-.gamebox-close:focus-visible { outline: 2px solid #D6B26A; outline-offset: 2px; }
-.play-txt { margin: 0; max-width: 34ch; font-size: 16px; line-height: 1.6; color: #F6E9D2; }
-.play-txt span { display: block; margin-top: 6px; font-family: var(--zh); font-weight: 600; font-size: 14px; color: #F1E2CB; }
-.c-follow-zh { display: block; font-family: var(--zh); font-style: normal; font-size: .85em; letter-spacing: .12em; }
-.sig-zh { display: block; margin-top: 6px; font-family: var(--zh); font-style: normal; font-size: 13px; letter-spacing: .1em; }
-.park-map { display: block; margin: 0 0 14px; }
-.park-map img { display: block; width: 100%; height: auto; border: 1px solid rgba(184, 146, 58, .45); }
+[data-version="church"] .v-church { display: block; }
+[data-version="church"] .v-both { display: none !important; }
 
-/* ---------- laptops and wide screens: card on the left (stays in view), everything else on the right ---------- */
-@media (min-width: 99999px) { /* two-column layout switched off 21 Nov: everything sits in one big scroll */
-  :root { --w: min(440px, 60vh); }
-  body.opened main { flex-direction: row; align-items: flex-start; justify-content: center; gap: clamp(40px, 6vw, 110px); padding-block: 56px; }
-  body.opened .scene { position: sticky; top: 56px; flex: none; height: calc(var(--w) * 1.4); }
-  body.opened .after { width: min(520px, 42vw); align-items: stretch; padding-top: 8px; }
-  body.opened .after .btn { width: auto; align-self: flex-start; padding-inline: 28px; }
-  body.opened .extra { margin-top: 36px; gap: 52px; }
-  body.opened .sec { align-items: flex-start; text-align: left; }
-  body.opened .story { max-width: none; }
-  body.opened .cd { max-width: 420px; }
-  body.opened .cd div { text-align: center; }
-  body.opened .love { align-self: flex-start; text-align: left; max-width: none; }
-  body.opened .replay { align-self: flex-start; padding-left: 0; }
-}
-/* ---------- tap a photo to see it large ---------- */
-.done .stamp-photo { cursor: zoom-in; }
-.zoom-hint { position: absolute; z-index: 2; left: 6px; top: 6px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.88);
-  display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .5s; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
-.zoom-hint svg { width: 14px; height: 14px; }
-.zoom-hint svg * { fill: none; stroke: #7E3B50; stroke-width: 2; stroke-linecap: round; }
-.done .zoom-hint { opacity: 1; }
-.lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px;
-  background: rgba(32, 24, 22, .9); opacity: 0; transition: opacity .35s var(--ease); padding: 16px; touch-action: pan-y; }
-.lightbox.show { opacity: 1; }
-.lb-img { max-width: min(92vw, 900px); max-height: 80vh; max-height: 80dvh; object-fit: contain; border: 6px solid #fff; box-shadow: 0 20px 50px rgba(0,0,0,.45);
-  transform: scale(.96); transition: transform .35s var(--ease), opacity .25s; }
-.lightbox.show .lb-img { transform: none; }
-.lb-img.swap { opacity: 0; }
-.lb-btn { position: absolute; border: 0; border-radius: 50%; width: 46px; height: 46px; background: rgba(255,255,255,.92); color: #7E3B50; cursor: pointer;
-  font: 400 30px/1 var(--display); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
-.lb-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.lb-close { top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); font-size: 26px; }
-.lb-prev { left: max(12px, env(safe-area-inset-left, 0px)); top: 50%; margin-top: -23px; }
-.lb-next { right: max(12px, env(safe-area-inset-right, 0px)); top: 50%; margin-top: -23px; }
-.lb-count { margin: 0; color: rgba(255,255,255,.85); font: 500 13px var(--body); letter-spacing: .18em; }
-@media (max-width: 600px) { .lb-prev, .lb-next { top: auto; bottom: max(16px, env(safe-area-inset-bottom, 0px)); margin-top: 0; } .lb-prev { left: 22%; } .lb-next { right: 22%; } .lb-count { position: absolute; bottom: max(30px, env(safe-area-inset-bottom, 0px)); } }
-body.lb-open { overflow: hidden; }
-.lightbox.single .lb-prev, .lightbox.single .lb-next, .lightbox.single .lb-count { display: none; }
-@media (max-width: 700px) {
-  .lightbox.single { display: block; overflow: auto; -webkit-overflow-scrolling: touch; padding: 76px 12px 24px; text-align: center; }
-  .lightbox.single .lb-img { max-width: none; max-height: none; width: auto; height: min(72vh, 620px); height: min(72dvh, 620px); }
-  .lightbox.single .lb-close { position: fixed; }
-}/* ---------- swipe through the stamp photos ---------- */
-.stamp-photo { touch-action: pan-y; }
-.ph { -webkit-user-drag: none; user-select: none; }
-.stamp-dots { position: absolute; left: calc(var(--w) * .032); bottom: calc(var(--w) * .024); display: flex; gap: 4px; }
-.stamp-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(160, 86, 107, .28); transition: background .3s, transform .3s; }
-.stamp-dots i.on { background: #A0566B; transform: scale(1.3); }
-/* ---------- background music (starts when the seal is tapped) ---------- */
-.music { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
-  width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(184, 146, 58, .5); background: rgba(255, 255, 255, .92); cursor: pointer;
-  display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(90, 50, 45, .18); padding: 0; }
-.music svg { width: 20px; height: 20px; }
-.music svg * { fill: none; stroke: #7E3B50; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* ---------- page 1: the envelope ---------- */
+.env { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: var(--cream); padding: 24px 16px; transition: opacity .9s ease .5s, visibility 0s linear 1.4s; }
+.env-btn { position: relative; width: min(94vw, 470px); padding: 0; border: 0; background: none; cursor: pointer;
+  transition: transform 1s cubic-bezier(.55, 0, .3, 1), opacity .8s ease .2s; animation: envFloat 4s ease-in-out infinite; }
+.env-btn img { width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(90, 60, 30, .18)); }
+.env-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 6px; border-radius: 12px; }
+@keyframes envFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.env-hint { margin: 0; text-align: center; font: 400 15px var(--body); letter-spacing: .08em; color: var(--brown); animation: envPulse 2.4s ease-in-out infinite; }
+.env-hint span { display: block; margin-top: 2px; font: 500 14px var(--zh); letter-spacing: .14em; }
+@keyframes envPulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+body.opening .env-btn { animation: none; transform: translateY(14vh) scale(.82); opacity: 0; }
+body.opening .env-hint { opacity: 0; animation: none; transition: opacity .3s; }
+body.opening .env, body.open .env { opacity: 0; visibility: hidden; pointer-events: none; }
+body.open .env { display: none; }
+
+/* ---------- page 2: names in the flower frame (comes out of the envelope) ---------- */
+.page { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 0 22px; }
+body.closed .page { visibility: hidden; }
+.names { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 0; }
+body.opening .names, body.open .names { animation: namesOut 1.3s cubic-bezier(.2, .7, .2, 1) .35s both; }
+@keyframes namesOut { from { opacity: 0; transform: translateY(18vh) scale(.6); } to { opacity: 1; transform: none; } }
+.frame { position: relative; width: 100%; padding: 64px 24px 56px; }
+.frame i { position: absolute; width: 34%; aspect-ratio: 743 / 800; background: url("../c/floral-corner.png") center / contain no-repeat; pointer-events: none; }
+.frame .tl { left: -14px; top: -14px; transform: scale(-1, -1); }
+.frame .tr { right: -14px; top: -14px; transform: scaleY(-1); }
+.frame .bl { left: -14px; bottom: -14px; transform: scaleX(-1); }
+.frame .br { right: -14px; bottom: -14px; }
+.n-names { position: relative; margin: 0; font: 400 clamp(48px, 15vw, 76px) / 1.05 var(--names); color: var(--brown); }
+.n-names span { display: block; }
+.n-names .amp { font-size: .8em; line-height: .9; }
+.n-zh { margin: 10px 0 0; font: 600 18px var(--zh); letter-spacing: .22em; color: var(--brown); }
+.n-save { margin: 18px 0 0; font: 400 17px var(--body); letter-spacing: .06em; color: var(--green); }
+.n-date { margin: 2px 0 0; font: italic 700 20px var(--serif); color: var(--green); }
+.n-scroll { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; font: 400 12px var(--body); letter-spacing: .16em; color: var(--green); opacity: .8; }
+.n-scroll span { display: block; font-size: 18px; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* ---------- the long page ---------- */
+.ph { width: 100%; object-fit: cover; margin: 0 auto; }
+.ph-deer { aspect-ratio: 33 / 21; }
+.ph-proposal { aspect-ratio: 33 / 28; object-position: 50% 30%; }
+.ph-selfie { aspect-ratio: 33 / 33; }
+.ph-lake { aspect-ratio: 33 / 23; object-position: 50% 58%; }
+.ph-kimono { width: 86%; aspect-ratio: 3 / 4; }
+.sec { margin: 0; padding: 88px 0 0; text-align: center; }
+.title { margin: 0; font: 400 clamp(54px, 15vw, 76px) / 1.05 var(--title); color: var(--ink); }
+.title.big { font-size: clamp(86px, 26vw, 128px); line-height: .95; }
+.title.big span { display: block; }
+.title.big span + span { margin-left: 18%; }
+.rule { width: 110px; height: 7px; margin: 14px auto 18px; background:
+  radial-gradient(circle, var(--ink) 1.6px, transparent 2px) center / 7px 7px no-repeat,
+  linear-gradient(var(--ink), var(--ink)) left center / 44% 1px no-repeat,
+  linear-gradient(var(--ink), var(--ink)) right center / 44% 1px no-repeat; opacity: .55; }
+.txt { margin: 14px 0 0; text-align: justify; text-align-last: left; }
+.txt + .txt { margin-top: 18px; }
+.ctr { text-align: center; text-align-last: center; }
+.story .title { text-align: left; }
+.photos2 { display: grid; gap: 18px; margin-top: 70px; }
+.flowers { position: relative; height: 230px; margin-top: 60px; }
+.flowers .tulips { position: absolute; left: 16%; top: 0; width: 42%; }
+.flowers .blossom { position: absolute; right: -10px; top: -30px; width: 22%; }
+.lead { margin: 0; font-size: 20px; line-height: 1.45; }
+.verse { margin-top: 10px; font-size: 17px; line-height: 1.55; }
+.verse sup { font-size: .7em; }
+.ref { margin: 6px 0 0; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.contact { margin-top: 26px; display: grid; grid-template-columns: 38% 62%; row-gap: 16px; text-align: left; font-size: 15px; }
+.contact a { color: inherit; text-decoration: none; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 10px; border: 1.5px solid var(--ink);
+  font: 400 15px/1.25 var(--body); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; text-align: center; color: var(--ink); background: transparent; cursor: pointer; }
+.btn.solid { background: var(--ink); color: #FBF7EE; }
+.btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.end-photo { margin-top: 40px; }
+.foot { padding: 34px 0 calc(48px + env(safe-area-inset-bottom, 0px)); text-align: center; font: 400 26px var(--names); color: var(--brown); }
+.foot span { display: block; font: 500 13px var(--zh); letter-spacing: .18em; }
+
+/* sections fade up gently as they come into view */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .env-btn, .env-hint, .n-scroll span { animation: none; } body.opening .names, body.open .names { animation: none; } }
+
+/* ---------- music button and the game pop-up ---------- */
+.music { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 30; width: 44px; height: 44px;
+  border-radius: 50%; border: 1px solid rgba(96, 49, 27, .25); background: rgba(250, 246, 238, .92); color: var(--brown); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.music svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .music .ico-off { display: none; }
 .music.off .ico-on { display: none; }
 .music.off .ico-off { display: block; }
-.music:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.music.playing .ico-on { animation: beat 1.6s ease-in-out infinite; }
-@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
-@media (prefers-reduced-motion: reduce) { .music.playing .ico-on { animation: none; } }
-/* seal monogram (signature style, chosen 21 Nov) */
-.seal { width: 72px; height: 72px; margin-left: -36px; top: calc(var(--w) * (.8 + .37) - 36px); }
-/* the seal's script font is kept on this site (not only Google Fonts), so the Y C monogram looks right
-   even where Google Fonts is blocked, e.g. some work networks (Great Vibes, SIL Open Font License) */
-@font-face { font-family: "YC Seal"; src: url("/fonts/great-vibes-latin.woff2") format("woff2"); font-display: block; }
-.seal .sig-mono text { font-family: "YC Seal", "Great Vibes", "Segoe Script", cursive; font-style: normal; font-weight: 400; }
-/* ---------- readability (21 Nov): thin italic Bodoni only for names and headings; longer text in clear Jost, Chinese in Noto Sans SC, darker greys ---------- */
-:root { --text2: #47413D; --zhb: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
-.c-day { font-family: var(--body); font-style: normal; font-weight: 500; letter-spacing: .04em; font-size: calc(var(--w) * .043); color: var(--ink); }
-.c-venue { color: var(--ink); }
-.hint { font-family: var(--body); font-style: normal; font-weight: 500; font-size: 16px; letter-spacing: .04em; color: var(--ink); }
-.hint small { font-family: var(--zhb); font-weight: 500; font-size: 14px; color: #7A5A1E; }
-.verse p { font-family: var(--body); font-style: normal; font-size: 16.5px; line-height: 1.75; }
-.verse .verse-zh, .story .story-zh, .love .love-zh { font-family: var(--zhb); font-weight: 500; font-size: 15px; color: var(--ink); }
-.faq summary { font-family: var(--body); font-weight: 500; font-size: 16px; }
-.faq details p { color: var(--ink); }
-.love p { font-family: var(--body); font-style: normal; font-size: 16.5px; line-height: 1.6; }
-.love .love-sig { font-family: var(--body); color: var(--text2); }
-.love .love-sig span { font-family: var(--display); font-style: italic; font-weight: 600; }
-.replay { font: 500 15px var(--body); }
-.cd span { color: var(--ink); font-weight: 600; }
-.sec h2 { font-weight: 600; }
-/* ---------- card as a dark red hanging scroll; photo pressed into a gold wax seal (21 Nov) ----------
-   Colours: burgundy brocade #6E1824, antique gold #C9A24B / #E3C98A, ivory text #F6E9D2. */
-.card {
-  background-color: #6E1824;
-  background-image:
-    radial-gradient(rgba(214, 178, 106, .18) .8px, transparent 1.3px),
-    linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.16));
-  background-size: 8px 8px, 100% 100%;
-}
-/* wooden rods with gold caps at the top and bottom of the card-scroll */
-.card::before, .card::after {
-  content: ""; position: absolute; left: -5%; right: -5%; height: calc(var(--w) * .034); border-radius: 99px; z-index: 2; pointer-events: none;
-  background:
-    linear-gradient(90deg, #D4AE5A 0 4%, #8A6A2A 4% 4.8%, transparent 4.8% 95.2%, #8A6A2A 95.2% 96%, #D4AE5A 96%),
-    linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F);
-  box-shadow: 0 3px 6px rgba(40, 15, 10, .4);
-}
-.card::before { top: calc(var(--w) * -.017); }
-.card::after { bottom: calc(var(--w) * -.017); }
-.pocket { height: calc(400px + var(--w) * 1.42); }
-.card-in { border-color: #C9A24B; outline-color: rgba(214, 178, 106, .45); }
-
-/* text on the red scroll */
-.c-eyebrow { color: #E3C98A; }
-.c-names { color: #F6E9D2; }
-.c-zh { color: #F6E9D2; }
-.c-rule { color: #C9A24B; }
-.c-date { color: #FFF8EC; }
-.c-day { color: #F1E2CB; }
-.c-venue { color: #F1E2CB; }
-.c-venue em { color: #E3C98A; }
-.c-follow { color: #E3C98A; }
-
-/* photo in a round gold wax seal */
-.stamp-wrap { margin-block: calc(var(--w) * .012); }
-.stamp {
-  transform: rotate(-3deg); width: calc(var(--w) * .5); height: calc(var(--w) * .5);
-  padding: calc(var(--w) * .045);
-  border-radius: 49% 51% 47% 53% / 52% 47% 53% 48%;
-  background: radial-gradient(circle at 35% 30%, #F3D894 0%, #D8B262 38%, #B48A3A 70%, #8C6726 100%);
-  box-shadow: 0 8px 16px -6px rgba(30, 5, 10, .6), inset 0 2px 3px rgba(255, 245, 210, .6), inset 0 -3px 5px rgba(90, 60, 20, .45);
-}
-.stamp::before { content: none; }
-.stamp::after { content: none; }
-.stamp-wrap::before { content: none; }
-.stamp-photo { border-radius: 50%; outline: 0; box-shadow: inset 0 0 0 2px rgba(120, 85, 30, .55), 0 0 0 3px rgba(255, 240, 200, .35); }
-.stamp-photo .ph { border-radius: 50%; }
-.stamp-label, .postmark { display: none; }
-.zoom-hint { left: 50%; margin-left: -13px; top: 8px; }
-.stamp-dots { left: 0; right: 0; justify-content: center; bottom: calc(var(--w) * .012); }
-.stamp-dots i { background: rgba(90, 60, 20, .35); }
-.stamp-dots i.on { background: #6E1824; }
-/* names on the card: bold, dark red to match the scroll (21 Nov) */
-.c-names { font-weight: 700; color: #F6E9D2; letter-spacing: 0; white-space: nowrap; font-size: calc(var(--w) * .074); }
-/* "Save the Date" in bold italic, like the names (21 Nov) */
-.c-eyebrow { font-style: italic; font-weight: 700; letter-spacing: .02em; padding-left: 0; font-size: calc(var(--w) * .072); color: #E8CB86; line-height: 1.1; }
-/* sakura pink page (21 Nov, darker) with falling maple leaves */
-body {
-  background-color: #E8A9B9;
-  background-image:
-    radial-gradient(120% 60% at 50% 0%, #DE93A6 0%, rgba(222,147,166,0) 65%),
-    radial-gradient(90% 50% at 10% 100%, #EFBCC8 0%, rgba(239,188,200,0) 70%),
-    linear-gradient(180deg, #E39FB0 0%, #EAAFBE 55%, #EEBDC9 100%);
-  background-attachment: fixed;
-}
-.env-back { box-shadow: 0 20px 34px -16px rgba(120, 50, 65, .3); }
-.env-front { filter: drop-shadow(0 1px 0 rgba(255,255,255,.4)); }
-/* ================= one big scroll on a black night with falling hearts (21 Nov) =================
-   After opening, the card and every detail sit together inside one large dark red hanging scroll in the middle. */
-body {
-  background-color: #0A0809;
-  background-image: radial-gradient(90% 70% at 50% 35%, #1E0D12 0%, rgba(30,13,18,0) 70%), linear-gradient(#0A0809, #0A0809);
-  background-attachment: fixed;
-}
-.hint { color: #F6E9D2; }
-.hint small { color: #E3C98A; }
-.env-back { box-shadow: 0 24px 44px -18px rgba(0, 0, 0, .8); }
-
-/* the big scroll: painted on main's pseudo-elements, faded in once the envelope is open */
-main { --pad: max(20px, calc(var(--w) * .075)); }
-main::before, main::after { content: ""; position: absolute; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease); z-index: -1; }
-main::before {
-  inset: 0 -12px; padding: 18px 12px;
-  background:
-    linear-gradient(90deg, #D4AE5A 0 20px, #8A6A2A 20px 23px, transparent 23px calc(100% - 23px), #8A6A2A calc(100% - 23px) calc(100% - 20px), #D4AE5A calc(100% - 20px)) top / 100% 18px no-repeat,
-    linear-gradient(90deg, #D4AE5A 0 20px, #8A6A2A 20px 23px, transparent 23px calc(100% - 23px), #8A6A2A calc(100% - 23px) calc(100% - 20px), #D4AE5A calc(100% - 20px)) bottom / 100% 18px no-repeat,
-    linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F) top / 100% 18px no-repeat,
-    linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F) bottom / 100% 18px no-repeat,
-    radial-gradient(rgba(214, 178, 106, .16) .8px, transparent 1.3px) 0 0 / 8px 8px,
-    linear-gradient(180deg, #7A1C29, #6A1824 50%, #5A121D);
-  background-clip: border-box, border-box, border-box, border-box, content-box, content-box;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .7));
-}
-/* thin gold frame inside the scroll */
-main::after { inset: 30px 10px; border: 1px solid rgba(214, 178, 106, .55); outline: 1px solid rgba(214, 178, 106, .25); outline-offset: -6px; z-index: 0; }
-body.opened main { width: min(calc(100vw - 32px), max(calc(var(--w) + var(--pad) * 2), 660px)); min-height: 0; margin: 40px auto 56px; padding: 58px var(--pad) 64px; gap: 26px; }
-body.opened main::before, body.opened main::after { opacity: 1; }
-/* the card becomes the top panel of the big scroll: no rods or shadow of its own */
-body.opened .card::before, body.opened .card::after { display: none; }
-body.opened .done .card { box-shadow: none; }
-body.opened .after { width: 100%; max-width: 540px; }
-
-/* details on the red scroll: ivory text, gold accents, see-through boxes with gold lines */
-.after { color: #F6E9D2; }
-.btn-solid { background: #D4AE5A; border-color: #D4AE5A; color: #4A0F18; font-weight: 600; }
-.sec-eye { color: #E3C98A; }
-.sec h2 { color: #F6E9D2; }
-.cd div { background: rgba(0, 0, 0, .16); border-color: rgba(214, 178, 106, .55); }
-.cd b { color: #FFF8EC; }
-.cd span { color: #E3C98A; }
-.verse { background: rgba(0, 0, 0, .14); border-color: rgba(214, 178, 106, .55); }
-.verse p, .verse .verse-zh { color: #F6E9D2; }
-.verse .verse-zh { border-top-color: rgba(214, 178, 106, .35); }
-.verse cite { color: #E3C98A; }
-.story p, .story .story-zh { color: #F6E9D2; }
-.story b { color: #F3C3A0; }
-.faq { background: rgba(0, 0, 0, .14); border-color: rgba(214, 178, 106, .55); }
-.faq details { border-bottom-color: rgba(214, 178, 106, .3); }
-.faq summary { color: #F6E9D2; }
-.faq details p { color: #F1E2CB; }
-.love p, .love .love-zh { color: #F6E9D2; }
-.love .love-sig { color: #E3C98A; }
-.love .love-sig span { color: #F6E9D2; }
-.replay { color: #E3C98A; }
-/* ================= scroll opening: grows first, then unrolls downward (21 Nov) =================
-   main::before = top rod + red brocade (revealed from the top down), main::after = bottom rod that travels down as it unrolls. */
-main::before {
-  inset: 0 -12px; padding: 18px 12px 18px;
-  background:
-    linear-gradient(90deg, #D4AE5A 0 20px, #8A6A2A 20px 23px, transparent 23px calc(100% - 23px), #8A6A2A calc(100% - 23px) calc(100% - 20px), #D4AE5A calc(100% - 20px)) top / 100% 18px no-repeat,
-    linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F) top / 100% 18px no-repeat,
-    radial-gradient(rgba(214, 178, 106, .16) .8px, transparent 1.3px) 0 0 / 8px 8px,
-    linear-gradient(180deg, #7A1C29, #6A1824 50%, #5A121D);
-  background-clip: border-box, border-box, content-box, content-box;
-  transform-origin: 50% 0; transform: scale(.45);
-  clip-path: inset(0 0 calc(100% - 18px) 0);
-  transition: opacity .35s var(--ease), transform .4s var(--ease), clip-path .6s var(--ease);
-}
-main::after {
-  inset: auto; left: -12px; right: -12px; top: 0; height: 18px; border: 0; outline: 0; z-index: -1;
-  background:
-    linear-gradient(90deg, #D4AE5A 0 20px, #8A6A2A 20px 23px, transparent 23px calc(100% - 23px), #8A6A2A calc(100% - 23px) calc(100% - 20px), #D4AE5A calc(100% - 20px)),
-    linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, .5);
-  transform-origin: 50% 0; transform: scale(.45);
-  transition: opacity .35s var(--ease), transform .4s var(--ease), top .6s var(--ease);
-}
-/* opening: fade in and grow (0.6s), then unroll from top to bottom (1.4s) */
-body.opened main::before {
-  opacity: 1; transform: none; clip-path: inset(0 0 0 0);
-  transition: opacity .3s var(--ease), transform .6s cubic-bezier(.3, 1.3, .5, 1) .05s, clip-path 1.4s cubic-bezier(.45, 0, .2, 1) .7s;
-}
-body.opened main::after {
-  opacity: 1; transform: none; top: calc(100% - 18px);
-  transition: opacity .3s var(--ease), transform .6s cubic-bezier(.3, 1.3, .5, 1) .05s, top 1.4s cubic-bezier(.45, 0, .2, 1) .7s;
-}
-@media (prefers-reduced-motion: reduce) { main::before, main::after { transition: none !important; } }
-
-/* background: deep wine velvet with soft gold and rose glows, instead of flat black */
-body {
-  background-color: #16060B;
-  background-image:
-    radial-gradient(circle at 14% 20%, rgba(232, 190, 110, .16), rgba(232, 190, 110, 0) 90px),
-    radial-gradient(circle at 86% 26%, rgba(244, 150, 170, .13), rgba(244, 150, 170, 0) 120px),
-    radial-gradient(circle at 78% 80%, rgba(232, 190, 110, .12), rgba(232, 190, 110, 0) 100px),
-    radial-gradient(circle at 20% 82%, rgba(244, 150, 170, .10), rgba(244, 150, 170, 0) 140px),
-    radial-gradient(circle at 50% 6%, rgba(232, 190, 110, .10), rgba(232, 190, 110, 0) 160px),
-    radial-gradient(90% 75% at 50% 42%, #44111D 0%, #2A0A12 50%, #12040A 100%);
-  background-attachment: fixed;
-}
-/* ================= unroll v2 (21 Nov): the scroll and everything on it unroll together =================
-   JS clips <main> from the top down and moves the bottom rod with the clip edge (--u), so the red scroll,
-   the button, countdown, scripture, story and questions are all revealed by the same moving rod. */
-main::before, main::after { clip-path: none !important; transform: none !important; }
-main::before { transition: opacity .45s var(--ease) !important; }
-main::after { top: calc(var(--u, 100%) - 18px) !important; transition: opacity .45s var(--ease) !important; }
-body.opened main::before, body.opened main::after { opacity: 0; }
-body.opened.scroll-on main::before, body.opened.scroll-on main::after { opacity: 1; }
-
-/* lighter page: champagne blush with soft gold and rose glows */
-body {
-  background-color: #F5E4E2;
-  background-image:
-    radial-gradient(circle at 14% 18%, rgba(214, 178, 106, .22), rgba(214, 178, 106, 0) 120px),
-    radial-gradient(circle at 86% 24%, rgba(226, 140, 155, .20), rgba(226, 140, 155, 0) 150px),
-    radial-gradient(circle at 80% 82%, rgba(214, 178, 106, .18), rgba(214, 178, 106, 0) 130px),
-    radial-gradient(circle at 18% 84%, rgba(226, 140, 155, .16), rgba(226, 140, 155, 0) 160px),
-    radial-gradient(90% 70% at 50% 40%, #FBF1EE 0%, #F5E2E1 55%, #ECD0D1 100%);
-  background-attachment: fixed;
-}
-.hint { color: #5A2630; }
-.hint small { color: #8A6420; }
-.env-back { box-shadow: 0 22px 38px -16px rgba(110, 40, 50, .35); }
-main::before { filter: drop-shadow(0 18px 30px rgba(90, 25, 35, .35)); }
-/* ---------- garden page (11 Dec; the leather page is in backups\scroll-case-2026-12-11) ----------
-   garden.svg = sky, tree lines, hedges and lawn; garden-left/right.svg = climbing roses and flowering bushes pinned
-   to the screen edges (made by tools\render-garden.ps1) */
-html { background: #FBF3E8; }
-body { background: transparent !important; }
-body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background:
-    url("../garden-left.svg") left bottom / auto 100% no-repeat,
-    url("../garden-right.svg") right bottom / auto 100% no-repeat,
-    url("../garden.svg") center bottom / cover no-repeat,
-    #FBF3E8; }
-@media (max-width: 520px) {
-  body::before { background-size: auto 82%, auto 82%, cover, auto; }
-}
-body::after { content: none; }
-.hint { color: #3E4A2C; text-shadow: 0 1px 0 rgba(255, 255, 255, .75); }
-.hint small { color: #7A5A1E; }
-.env-back { box-shadow: 0 24px 40px -18px rgba(50, 70, 35, .45); }/* (1 Dec) nothing may make the page wider than the screen: when the scroll slid out past the right edge,
-   phones widened the page and everything jumped/zoomed for a moment */
-html { overflow-x: hidden; }
-html, body { overflow-x: clip; }
-/* ================= smoother unroll (22 Nov) =================
-   The bottom rod is a real element (.rod-bottom) moved with a GPU transform; the old main::after rod is off.
-   The big blurred filter shadow under the whole scroll is replaced by a cheap box-shadow, and <main> gets its own layer. */
-main { will-change: transform; }
-main::after { display: none !important; }
-main::before { filter: none !important; box-shadow: 0 22px 40px -10px rgba(0, 0, 0, .55); }
-/* ================= letter (11 Dec): the red scroll is now a cream letter that comes out of the envelope =================
-   Same unfolding reveal (top to bottom), but ivory paper with a fine double gold border, no wooden rods,
-   and the details written in dark ink, burgundy and old gold. The red Save the Date card sits on the letter. */
-main::before {
-  inset: 0 -6px; padding: 0; border-radius: 6px;
-  background: linear-gradient(180deg, #FFFDF8 0%, #FDF8EE 55%, #F9F1E2 100%);
-  background-clip: border-box;
-  box-shadow:
-    inset 0 0 0 12px #FFFDF8, inset 0 0 0 13px rgba(184, 146, 58, .75),
-    inset 0 0 0 17px #FFFDF8, inset 0 0 0 18px rgba(184, 146, 58, .4),
-    0 24px 44px -14px rgba(60, 50, 30, .4), 0 2px 6px rgba(60, 50, 30, .12);
-}
-.rod-bottom { display: none !important; }
-body.opened .done .card { box-shadow: 0 16px 30px -14px rgba(90, 30, 40, .45); }
-.btn-solid { background: #7A1C28; border-color: #7A1C28; color: #F6E9D2; }
-.btn-ghost { color: #7A1C28; border-color: rgba(122, 28, 40, .5); }
-.sec-eye { color: #8A6420; }
-.sec h2 { color: #5A1520; }
-.cd div { background: rgba(250, 240, 222, .6); border-color: rgba(140, 100, 40, .45); }
-.cd b { color: #2B1A10; }
-.cd span { color: #8A6420; }
-.verse { background: rgba(250, 240, 222, .5); border-color: rgba(140, 100, 40, .45); }
-.verse p, .verse .verse-zh { color: #2B1F18; }
-.verse .verse-zh { border-top-color: rgba(140, 100, 40, .3); }
-.verse cite { color: #8A6420; }
-.story p, .story .story-zh { color: #2B1F18; }
-.story b { color: #8A2030; }
-.story .story-zh-first { border-top-color: rgba(140, 100, 40, .3); }
-.play-txt { color: #2B1F18; }
-.play-txt span { color: #3A2A20; }
-.faq { background: rgba(250, 240, 222, .5); border-color: rgba(140, 100, 40, .45); }
-.faq details { border-bottom-color: rgba(140, 100, 40, .3); }
-.faq summary { color: #2B1F18; }
-.faq summary::after { color: #8A6420; }
-.faq details p { color: #3A2A20; }
-.park-map img { border-color: rgba(140, 100, 40, .45); }
-.love p, .love .love-zh { color: #2B1F18; }
-.love .love-sig { color: #8A6420; }
-.love .love-sig span { color: #5A1520; }
-.replay { color: #8A2030; }
-/* ================= retro film card (11 Dec): replaces the red card =================
-   Warm grainy cream print, dark film-strip edges with sprocket holes top and bottom, the photos in a rectangular
-   film frame with a slightly faded vintage tone and an orange camera date stamp, text in warm browns and rust. */
-.card {
-  background-color: #F4EADA;
-  background-image:
-    radial-gradient(rgba(90, 60, 30, .07) .7px, transparent 1.2px),
-    radial-gradient(120% 90% at 50% 40%, rgba(255, 250, 240, .7) 0%, rgba(255, 250, 240, 0) 70%),
-    linear-gradient(180deg, #F6EDDF, #EFE2CC);
-  background-size: 5px 5px, 100% 100%, 100% 100%;
-}
-.card::before, .card::after, body.opened .card::before, body.opened .card::after {
-  display: block; content: ""; position: absolute; left: 0; right: 0; height: calc(var(--w) * .075); border-radius: 0; z-index: 2; pointer-events: none;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 calc(var(--w) * .03), #F4EADA calc(var(--w) * .03) calc(var(--w) * .06), transparent calc(var(--w) * .06) calc(var(--w) * .09)) center / 100% 38% no-repeat,
-    #221B17;
-  box-shadow: none;
-}
-.card::before { top: 0; }
-.card::after { bottom: 0; }
-.card-in { inset: calc(var(--w) * .088) calc(var(--w) * .04); padding: calc(var(--w) * .02) calc(var(--w) * .03);
-  gap: calc(var(--w) * .008); border-color: rgba(70, 50, 35, .45); outline-color: rgba(70, 50, 35, .18); }
-.card-in .c-venue { font-size: calc(var(--w) * .033); line-height: 1.4; }
-.stamp-wrap { margin-block: 0; }
-.stamp {
-  transform: rotate(-1.5deg); width: calc(var(--w) * .58); height: calc(var(--w) * .41);
-  padding: calc(var(--w) * .02); border-radius: 3px;
-  background: #FBF7EF;
-  box-shadow: 0 6px 14px -6px rgba(40, 25, 15, .45), 0 0 0 1px rgba(70, 50, 35, .15);
-}
-.stamp-photo { border-radius: 2px; box-shadow: inset 0 0 30px rgba(40, 20, 0, .35); }
-.stamp-photo .ph { border-radius: 2px; filter: sepia(.22) saturate(1.08) contrast(1.04) brightness(1.03); }
-.stamp-photo::after {
-  content: "'27  5  1"; position: absolute; right: 7%; bottom: 7%; z-index: 2; pointer-events: none;
-  font: 700 calc(var(--w) * .042) / 1 "Courier New", ui-monospace, monospace; letter-spacing: .04em;
-  color: #FF9A3C; text-shadow: 0 0 4px rgba(255, 120, 30, .8), 0 0 1px #FF7A1A;
-}
-.stamp-dots i { background: rgba(70, 50, 35, .3); }
-.stamp-dots i.on { background: #A5432A; }
-.c-eyebrow { color: #A5432A; }
-.c-names { color: #4A2A20; }
-.c-zh { color: #4A2A20; }
-.c-rule { color: #A5432A; }
-.c-date { color: #2B1F18; }
-.c-day { color: #4A3A30; }
-.c-venue { color: #4A3A30; }
-.c-venue em { color: #A5432A; }
-.c-follow { color: #A5432A; }
-body.opened .done .card { box-shadow: 0 16px 30px -14px rgba(60, 40, 25, .45); }
-.rod-bottom { position: absolute; left: -12px; right: -12px; top: calc(100% - 18px); height: 18px; z-index: -1; pointer-events: none;
-  will-change: transform; opacity: 0; transition: opacity .45s var(--ease);
-  background:
-    linear-gradient(90deg, #D4AE5A 0 20px, #8A6A2A 20px 23px, transparent 23px calc(100% - 23px), #8A6A2A calc(100% - 23px) calc(100% - 20px), #D4AE5A calc(100% - 20px)),
-    linear-gradient(180deg, #6B4630, #3E2618 55%, #2A190F);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, .5); }
-body.opened.scroll-on .rod-bottom { opacity: 1; }
-/* ================= invitation style (12 Dec), modelled on the reference video the user liked =================
-   Full-screen olive embossed envelope with a red wax YC seal and "You're invited" (#cover); tapping the seal folds
-   the flap up and fades the envelope away to a full-screen photo cover (.hero), then the details on handmade paper
-   (paper.jpg, the user's texture). Brush script (Mr Dafoe, close to "Brightwall") for headings,
-   Zhi Mang Xing handwriting for Chinese headings. Previous version: backups\garden-letter-2026-12-11 */
-@font-face { font-family: "YC Brush"; src: url("/fonts/title-brush.woff2") format("woff2"); font-display: swap; }
-:root { --brush: "YC Brush", "Mr Dafoe", "Segoe Script", cursive; --zhhand: "Zhi Mang Xing", var(--zh); --wine: #9E1B32; --olive: #6E6A44; --forest: #2F3A2A; }
-html { background: #EEE9DF; }
-body::before { background: url("../paper.jpg") center top / cover no-repeat, #EEE9DF !important; }
-@media (max-width: 520px) { body::before { background-size: cover, auto !important; } }
-#petals { z-index: 45; }
-
-/* ---- the envelope cover ---- */
-.cover { position: fixed; inset: 0; z-index: 40; overflow: hidden; display: block;
-  background: #8B8662 url("../emboss.svg") 0 0 / 260px 260px;
-  box-shadow: inset 0 0 140px rgba(35, 30, 10, .5);
-  transition: opacity .9s ease; -webkit-tap-highlight-color: transparent; }
-.cover::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(120% 80% at 50% 45%, rgba(255, 250, 225, .14), rgba(0, 0, 0, 0) 60%); }
-.cv-flapwrap { position: absolute; left: -3%; right: -3%; top: 0; height: 47%; z-index: 2;
-  filter: drop-shadow(0 10px 12px rgba(30, 25, 8, .5)); transform-origin: 50% 0; perspective: 900px; }
-.cv-flap { position: absolute; inset: 0; transform-origin: 50% 0;
-  background: #96916B url("../emboss.svg") 40px 20px / 260px 260px;
-  clip-path: polygon(0 0, 100% 0, 100% 34%, 50% 100%, 0 34%);
-  transition: transform 1s cubic-bezier(.55, 0, .3, 1), opacity .6s ease .5s; }
-.cv-seal { position: absolute; left: 50%; top: 47%; z-index: 3; width: min(36vw, 150px); height: min(36vw, 150px);
-  margin: calc(min(36vw, 150px) / -2) 0 0 calc(min(36vw, 150px) / -2); padding: 0; border: 0; background: none; cursor: pointer;
-  filter: drop-shadow(0 6px 8px rgba(40, 5, 8, .45)); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .45s ease; }
-.cv-seal svg { display: block; width: 100%; height: 100%; }
-.cv-seal .cv-mono text { font-family: "YC Seal", "Great Vibes", "Segoe Script", cursive; }
-.cv-seal:hover { transform: scale(1.05); }
-.cv-seal:focus-visible { outline: 2px solid #F4E6C0; outline-offset: 6px; border-radius: 50%; }
-.cv-invited { position: absolute; left: 0; right: 0; top: 64%; z-index: 1; margin: 0; text-align: center;
-  font: 400 clamp(46px, 13vw, 84px) / 1 var(--brush); color: #4F4A2A;
-  text-shadow: -1px -1px 0 rgba(20, 15, 0, .35), 1px 1px 0 rgba(255, 248, 215, .35); transition: opacity .5s ease; }
-.cv-invited span { display: block; margin-top: 12px; font: 400 clamp(22px, 6vw, 30px) / 1.2 var(--zhhand); letter-spacing: .12em; }
-.cv-hint { position: absolute; left: 0; right: 0; bottom: max(28px, 6vh); z-index: 1; margin: 0; text-align: center;
-  font: 500 14px var(--body); letter-spacing: .08em; color: #F2EBCF; text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
-  animation: cvPulse 2.4s ease-in-out infinite; }
-@keyframes cvPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-.cover.opening .cv-seal { transform: scale(1.12); opacity: 0; pointer-events: none; }
-.cover.opening .cv-flap { transform: rotateX(178deg); opacity: 0; }
-.cover.opening .cv-invited, .cover.opening .cv-hint { opacity: 0; animation: none; }
-.cover.gone { opacity: 0; pointer-events: none; }
-.cover[hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) { .cover, .cv-flap, .cv-seal { transition-duration: .01s !important; } .cv-hint { animation: none; } }
-
-/* ---- the photo cover after opening ---- */
-.hero { display: none; }
-body.opened .hero { display: block; position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
-.hero-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; filter: saturate(.95); }
-.hero-ph img.on { opacity: 1; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(20, 15, 10, .45) 0%, rgba(20, 15, 10, 0) 30%, rgba(238, 233, 223, 0) 48%, rgba(238, 233, 223, .85) 70%, #EEE9DF 92%); }
-.hero-top { position: absolute; left: 0; right: 0; top: max(40px, 7vh); z-index: 2; text-align: center; color: #FFFFFF; }
-.hero-title { margin: 0; font: 400 clamp(56px, 16vw, 112px) / 1 var(--brush); text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
-.hero-title-zh { margin: 6px 0 0; font: 400 clamp(22px, 6vw, 30px) / 1.2 var(--zhhand); letter-spacing: .2em; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
-.hero-bottom { position: absolute; left: 16px; right: 16px; bottom: max(64px, 9vh); z-index: 2; text-align: center; color: #2B1F18; }
-.hero-bottom p { margin: 0; }
-.hero-names { font: 400 clamp(42px, 11.5vw, 70px) / 1.05 var(--brush); color: var(--wine); }
-.hero-names-zh { margin-top: 4px !important; font: 400 clamp(24px, 6.4vw, 32px) / 1.2 var(--zhhand); letter-spacing: .14em; color: #3A2A20; }
-.hero-date { margin-top: 10px !important; font: 700 clamp(26px, 7vw, 36px) / 1.1 var(--display); letter-spacing: .06em; color: #2B1F18; }
-.hero-day { margin-top: 4px !important; font: 500 15px var(--body); color: #4A3A30; }
-.hero-venue { margin-top: 6px !important; font: 500 13.5px / 1.55 var(--body); color: #4A3A30; }
-.hero-venue em { font-family: var(--display); font-style: italic; font-weight: 600; color: var(--wine); }
-.hero-follow { margin-top: 8px !important; font: italic 600 15px var(--display); color: var(--wine); }
-.hero-follow span { display: block; font: 400 17px var(--zhhand); letter-spacing: .12em; font-style: normal; }
-.hero-scroll { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; margin: 0; text-align: center; font: 500 12px var(--body); letter-spacing: .14em; color: #6E6A44; }
-.hero-scroll span { display: block; font-size: 20px; line-height: .8; animation: cvBob 1.8s ease-in-out infinite; }
-@keyframes cvBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-
-/* ---- the details on handmade paper ---- */
-body.opened .scene { display: none; }
-body.opened main { margin-top: 0; padding-top: 28px; }
-main::before { background: none !important; box-shadow: none !important; }
-.sec h2 { font: 400 clamp(44px, 12vw, 64px) / 1.05 var(--brush); color: var(--wine); letter-spacing: 0; }
-.h-zh { font-family: var(--zhhand); font-weight: 400; font-size: 24px; letter-spacing: .1em; color: #3A2A20; margin-top: 6px; }
-.sec-eye { color: var(--olive); }
-.btn-solid { background: var(--wine); border-color: var(--wine); color: #FBF4E8; }
-.cd div { background: var(--forest); border-color: var(--forest); }
-.cd b { color: #F4EEDD; }
-.cd span { color: #CFC8A8; }
-.verse { background: var(--forest); border-color: var(--forest); }
-.verse p, .verse .verse-zh { color: #F1EBDA; }
-.verse .verse-zh { border-top-color: rgba(241, 235, 218, .25); }
-.verse cite { color: #D7C48F; }
-.story b { color: var(--wine); }
-.faq { background: rgba(255, 253, 248, .45); }
-.love .love-sig span { font: 400 clamp(34px, 9vw, 46px) / 1.1 var(--brush); color: var(--wine); }
-.sig-zh { font-family: var(--zhhand); font-size: 18px; }
-.replay { color: var(--wine); }
-/* ---- fonts (12 Dec): titles = Brightwall look (stand-in: Mr Dafoe, fonts/title-brush.woff2);
-   normal text = Coral Lovers look (stand-in: Playfair Display, fonts/text-regular.woff2 + text-italic.woff2).
-   To use the real Brightwall / Coral Lovers, replace those three files with the licensed web fonts. ---- */
-@font-face { font-family: "YC Text"; src: url("/fonts/text-regular.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "YC Text"; src: url("/fonts/text-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
-:root { --body: "YC Text", "Playfair Display", Georgia, serif; --display: "YC Text", "Playfair Display", Georgia, serif; }
-/* photo cover: keep the photo clear in the top part and put the names below it on paper, not over faces */
-body.opened .hero::before { background: linear-gradient(180deg, rgba(20, 15, 10, .45) 0%, rgba(20, 15, 10, 0) 26%, rgba(238, 233, 223, 0) 50%, rgba(238, 233, 223, .92) 63%, #EEE9DF 72%); }
-.hero-ph img { height: 72%; }
-.hero-bottom { bottom: max(46px, 6vh); }
-.hero-names { font-size: clamp(38px, 10vw, 66px); white-space: nowrap; }
-.hero-bottom { bottom: max(62px, 7.5vh); }
-.hero-venue { font-size: 13px; }
-.hero-scroll { bottom: 8px; font-size: 11px; }
-.sec h2 { font-size: clamp(38px, 10.5vw, 58px); text-wrap: balance; }
+.music[hidden] { display: none; }
+.gamebox { position: fixed; inset: 0; z-index: 80; background: #3A2418; }
+.gamebox iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gamebox-close { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); width: 42px; height: 42px;
+  border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: var(--brown); font-size: 26px; line-height: 42px; cursor: pointer; }
+body.lb-open { overflow: hidden; }
 </style>
 </head>
-<body data-version="church">
-<canvas id="petals" aria-hidden="true"></canvas>
-<!-- full-screen olive envelope with a red wax seal (12 Dec); tapping the seal opens it -->
-<div class="cover" id="cover">
-  <div class="cv-flapwrap" aria-hidden="true"><div class="cv-flap"></div></div>
-  <button class="cv-seal" id="cv-seal" type="button" aria-label="Open your invitation">
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      <defs><radialGradient id="wax" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#E25A62"/><stop offset=".5" stop-color="#B9242F"/><stop offset="1" stop-color="#7A1118"/></radialGradient></defs>
-      <path d="M60 5 C77 3 95 13 106 29 C117 45 117 69 108 86 C99 104 81 116 60 115 C41 116 22 106 12 89 C2 72 3 48 12 32 C22 15 41 6 60 5 Z" fill="url(#wax)"/>
-      <path d="M60 5 C77 3 95 13 106 29 C117 45 117 69 108 86 C99 104 81 116 60 115 C41 116 22 106 12 89 C2 72 3 48 12 32 C22 15 41 6 60 5 Z" fill="none" stroke="#5E0C12" stroke-opacity=".35" stroke-width="1.5"/>
-      <circle cx="60" cy="60" r="39" fill="none" stroke="#6E1018" stroke-opacity=".5" stroke-width="3"/>
-      <circle cx="59" cy="59" r="39" fill="none" stroke="#F49AA0" stroke-opacity=".35" stroke-width="1"/>
-      <g class="cv-mono">
-        <text x="49" y="72" text-anchor="middle" font-size="44" fill="#F8B2B6" fill-opacity=".35" transform="translate(-1 -1)">Y</text>
-        <text x="72" y="77" text-anchor="middle" font-size="44" fill="#F8B2B6" fill-opacity=".35" transform="translate(-1 -1)">C</text>
-        <text x="49" y="72" text-anchor="middle" font-size="44" fill="#7A1118">Y</text>
-        <text x="72" y="77" text-anchor="middle" font-size="44" fill="#7A1118">C</text>
-      </g>
-    </svg>
+<body class="closed" data-version="church">
+
+<!-- page 1: the envelope -->
+<div class="env" id="env">
+  <button class="env-btn" id="env-btn" type="button" aria-label="Open the envelope">
+    <img src="../c/envelope.png" width="771" height="800" alt="A watercolour envelope with flowers and a wax seal">
   </button>
-  <p class="cv-invited">You're invited<span>诚挚邀请您</span></p>
-  <p class="cv-hint">Tap the seal to open · 点击打开</p>
+  <p class="env-hint">Tap the envelope to open<span>点击信封打开</span></p>
 </div>
-<!-- after opening: a full-screen photo cover (12 Dec) -->
-<section class="hero" id="hero" aria-label="Save the date, Yoong Ming and Cassey, 1 May 2027">
-  <div class="hero-ph" id="hero-ph"></div>
-  <div class="hero-top">
-    <p class="hero-title">Save the Date</p>
-    <p class="hero-title-zh">婚期预告</p>
-  </div>
-  <div class="hero-bottom">
-    <p class="hero-names">Yoong Ming &amp; Cassey</p>
-    <p class="hero-names-zh">何勇明 · 苏泳霖</p>
-    <p class="hero-date">01 · 05 · 2027</p>
-    <p class="hero-day">Saturday, 1 May 2027 · 星期六</p>
-    <p class="hero-venue" id="hero-venue"></p>
-    <p class="hero-follow">Formal invitation to follow<span>正式请柬随后奉上</span></p>
-  </div>
-  <p class="hero-scroll" aria-hidden="true">Scroll · 向下滑<span>⌄</span></p>
-</section>
-<main>
-  <div class="scene" id="scene" aria-label="Envelope. Tap to open your save the date.">
-    <div class="env-part env-back"></div>
-    <div class="pocket">
-      <div class="card" id="card">
-        <div class="card-in">
-          <p class="c-eyebrow">Save the Date</p>
-          <div class="stamp-wrap">
-            <div class="stamp">
-              <div class="stamp-photo">
-                <img class="ph on" draggable="false" src="../photo-walk.jpg" style="object-position: 55% 48%" alt="Yoong Ming and Cassey walking along a garden path in kimono">
-                <img class="ph" draggable="false" src="../photo-kamikochi.jpg" style="object-position: 47% 55%" alt="Yoong Ming and Cassey sitting back to back by a mountain river">
-                <img class="ph" draggable="false" src="../photo-kimono.jpg" style="object-position: 50% 38%" alt="Yoong Ming and Cassey in kimono">
-                <img class="ph" draggable="false" src="../photo-shirakawa.jpg" style="object-position: 46% 50%" alt="Yoong Ming and Cassey in front of rice fields and a thatched farmhouse">
-                <img class="ph" draggable="false" src="../photo-shrine.jpg" style="object-position: 55% 55%" alt="Yoong Ming and Cassey at a shrine in kimono">
-                <img class="ph" draggable="false" src="../photo-bench.jpg" style="object-position: 50% 52%" alt="Yoong Ming and Cassey sitting together in kimono by a wooden wall">
-              <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span>
-              </div>
-              <p class="stamp-label">MALAYSIA</p>
-            </div>
-            <svg class="postmark" viewBox="0 0 200 120" aria-hidden="true">
-              <defs><path id="pm-arc" d="M 40 60 m -31 0 a 31 31 0 1 1 62 0 a 31 31 0 1 1 -62 0"/></defs>
-              <circle cx="40" cy="60" r="38"/>
-              <circle cx="40" cy="60" r="24"/>
-              <text class="pm-ring"><textPath href="#pm-arc" startOffset="0">PETALING JAYA · SELANGOR ·</textPath></text>
-              <text class="pm-mid" x="40" y="57" text-anchor="middle">01 MAY</text>
-              <text class="pm-mid" x="40" y="71" text-anchor="middle">2027</text>
-              <path class="pm-wave" d="M 84 38 q 14 -8 28 0 t 28 0 t 28 0 t 28 0"/>
-              <path class="pm-wave" d="M 84 52 q 14 -8 28 0 t 28 0 t 28 0 t 28 0"/>
-              <path class="pm-wave" d="M 84 66 q 14 -8 28 0 t 28 0 t 28 0 t 28 0"/>
-              <path class="pm-wave" d="M 84 80 q 14 -8 28 0 t 28 0 t 28 0 t 28 0"/>
-            </svg>
-          </div>
-          <h1 class="c-names">Yoong Ming <span>&amp;</span> Cassey</h1>
-          <p class="c-zh">何勇明 · 苏泳霖</p>
-          <div class="c-rule"><i></i></div>
-          <p class="c-date">01 · 05 · 2027</p>
-          <p class="c-day">Saturday, 1 May 2027 · 星期六</p>
-          <p class="c-venue"><em>Morning</em> 上午 · Church 教堂 · PJEFC, Petaling Jaya<br>Refreshments after the service · 礼拜后备有茶点</p>
-          <p class="c-follow">Formal invitation to follow<span class="c-follow-zh">正式请柬随后奉上</span></p>
-        </div>
-      </div>
+
+<main class="page">
+  <!-- page 2: names (comes out of the envelope) -->
+  <section class="names" aria-label="Yoong Ming and Cassey, save the date, 1 May 2027">
+    <div class="frame">
+      <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+      <h1 class="n-names"><span>Yoong Ming</span><span class="amp">&amp;</span><span>Cassey</span></h1>
+      <p class="n-zh">何勇明 · 苏泳霖</p>
+      <p class="n-save">SAVE THE DATE:</p>
+      <p class="n-date">May 01, 2027</p>
     </div>
-    <div class="env-part env-front"></div>
-    <div class="env-part env-flap"></div>
-    <button class="seal" id="seal" type="button" aria-label="Open the envelope">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <radialGradient id="sealCream" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".7" stop-color="#F6EDDD"/><stop offset="1" stop-color="#E9DCC4"/></radialGradient>
-        </defs>
-        <circle cx="50" cy="50" r="48" fill="#C9A961"/>
-        <circle cx="50" cy="50" r="45" fill="url(#sealCream)"/>
-        <circle cx="50" cy="50" r="40" fill="none" stroke="#C9A961" stroke-width=".8"/>
-        <!-- signature monogram: script Y (plum) interlocked with a gold C -->
-        <g class="sig-mono">
-          <text x="38" y="60" text-anchor="middle" font-size="42" fill="#7A3646">Y</text>
-          <text x="63" y="64" text-anchor="middle" font-size="42" fill="#B08A3E" fill-opacity=".9">C</text>
-        </g>
-      </svg>
-    </button>
-    <p class="hint">Tap the seal to open<small>点击打开</small></p>
+    <p class="n-scroll" aria-hidden="true">Scroll · 向下滑<span>⌄</span></p>
+  </section>
+
+  <img class="ph ph-deer rv" src="../c/ph-deer.jpg" alt="Yoong Ming and Cassey with two deer, holding a sign: 好久不见，婚礼见，2027.05.01" loading="lazy">
+
+  <section class="sec story rv" aria-labelledby="st-h">
+    <h2 class="title big" id="st-h"><span>Our</span><span>Story</span></h2>
+    <p class="txt">We met at church, and our very first conversation was about… how good the curry tom yam was. 🍲</p>
+    <p class="txt">Our first date was a walk in the park, just walking and talking. That one conversation turned into many more, and many more good meals together.</p>
+    <p class="txt">Then came the proposal. Cassey thought she was going on a girls' trip, until Yoong Ming suddenly appeared to surprise her. 💍</p>
+    <p class="txt"><span class="together-days">1,396</span> days together and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
+  </section>
+
+  <div class="photos2">
+    <img class="ph ph-proposal rv" src="../c/ph-proposal.jpg" alt="Yoong Ming and Cassey at the proposal, with flowers and balloons" loading="lazy">
+    <img class="ph ph-selfie rv" src="../c/ph-selfie.jpg" alt="Yoong Ming and Cassey taking a selfie at night, Cassey holding a bouquet" loading="lazy">
   </div>
 
-  <div class="after" id="after" hidden>
-    <a class="btn btn-solid" id="cal" target="_blank" rel="noopener">Add to Google Calendar · 加入谷歌日历</a>
-    <a class="btn btn-ghost" id="site" target="_blank" rel="noopener">View our wedding website · 浏览婚礼网站</a>
-    <div class="extra">
-      <section class="sec" aria-labelledby="cd-h">
-        <p class="sec-eye">Counting down · 倒数计时</p>
-        <h2 id="cd-h">Until we say "I do"<span class="h-zh">直到我们说"我愿意"</span></h2>
-        <div class="cd" role="timer" aria-live="off">
-          <div><b id="cd-d">–</b><span>Days 天</span></div>
-          <div><b id="cd-h2">–</b><span>Hours 时</span></div>
-          <div><b id="cd-m">–</b><span>Mins 分</span></div>
-          <div><b id="cd-s">–</b><span>Secs 秒</span></div>
-        </div>
-      </section>
-
-      <section class="sec" aria-label="Scripture for our marriage">
-        <p class="sec-eye">Scripture for our marriage · 婚姻经文</p>
-        <blockquote class="verse">
-          <p>Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking, it is not easily angered, it keeps no record of wrongs. Love does not delight in evil but rejoices with the truth. It always protects, always trusts, always hopes, always perseveres.</p>
-          <cite>1 Corinthians 13:4–7 (NIV)</cite>
-          <p class="verse-zh">爱是恒久忍耐，又有恩慈；爱是不嫉妒；爱是不自夸，不张狂，不作害羞的事，不求自己的益处，不轻易发怒，不计算人的恶，不喜欢不义，只喜欢真理；凡事包容，凡事相信，凡事盼望，凡事忍耐。</p>
-          <cite>哥林多前书 13:4–7（和合本）</cite>
-        </blockquote>
-      </section>
-
-      <section class="sec" aria-labelledby="st-h">
-        <p class="sec-eye">How it started · 缘起</p>
-        <h2 id="st-h">Our Story<span class="h-zh">我们的故事</span></h2>
-        <div class="story">
-          <p>We met at church, and our very first conversation was about… how good the <b>curry tom yam</b> was. 🍲</p>
-          <p>Our first date was a walk in the park, just walking and talking. That one conversation turned into many more, and many more good meals together.</p>
-          <p>We love exploring hidden gems together, near home and far away, and every outing turns into a little adventure.</p>
-          <p>Then came the proposal. Cassey thought she was going on a girls' trip, until Yoong Ming suddenly appeared to surprise her. 💍</p>
-          <p><b><span class="together-days">1,372</span> days together</b> and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
-          <p class="story-zh story-zh-first">我们在教会相识，第一次聊天的话题竟然是——咖喱冬炎汤有多好吃！🍲</p>
-          <p class="story-zh">第一次约会，我们去公园散步聊天。从那以后，我们越聊越多，也一起吃了很多好吃的。</p>
-          <p class="story-zh">我们喜欢一起去发掘隐藏的好地方，无论是在附近还是远方，每一次出游都是一场小小的冒险。</p>
-          <p class="story-zh">求婚那天，泳霖以为自己要和姐妹们去旅行，没想到勇明突然出现，给了她一个大惊喜。💍</p>
-          <p class="story-zh">在一起 <b class="together-days">1,372</b> 天了。一路走来，感谢神的带领。现在我们要结婚了，诚挚期待您与我们一同庆祝。</p>
-        </div>
-      </section>
-
-      <section class="sec" aria-labelledby="pl-h">
-        <p class="sec-eye">While you wait · 等待的时候</p>
-        <h2 id="pl-h">A little game<span class="h-zh">小游戏</span></h2>
-        <p class="play-txt">Help Yoong Ming run to his bride, collecting hearts on the way.<span>帮勇明赶到新娘身边，沿路收集爱心！</span></p>
-        <a class="btn btn-solid" href="/play/">Play · 开始游戏</a>
-      </section>
-
-      <section class="sec" aria-labelledby="fq-h">
-        <p class="sec-eye">Good to know · 温馨提示</p>
-        <h2 id="fq-h">Questions<span class="h-zh">常见问题</span></h2>
-        <div class="faq">
-          <details><summary><span>When will we get the full details?<span class="q-zh">什么时候会收到详细资料？</span></span></summary>
-            <p>Your formal invitation will come around February to March 2027, with the times and a link to RSVP.</p>
-            <p class="a-zh">正式请柬将于2027年2月至3月左右发出，届时会附上详细时间和回复出席（RSVP）的链接。</p></details>
-          <details><summary><span>Can I bring a guest?<span class="q-zh">可以携伴出席吗？</span></span></summary>
-            <p>We'd love to celebrate with everyone, but space is limited. If you'd like to bring a plus one, please message us first and we'll do our best to make room.</p>
-            <p class="a-zh">我们很希望与大家一同庆祝，但场地有限。如想携伴出席，请先联系我们，我们会尽量安排。</p></details>
-          <details><summary><span>Where can I park?<span class="q-zh">哪里可以停车？</span></span></summary>
-            <p><b>Morning · Church (PJEFC)</b><br>Parking is available on the premises, and there are some nearby options too. Tap the map below to see them.</p>
-            <p class="a-zh"><b>上午 · 教堂（PJEFC）</b><br>教会内设有停车位，附近也有其他停车选择。请点击下方地图查看。</p>
-            <a class="park-map" href="../parking.webp" target="_blank" rel="noopener" aria-label="Enlarge parking map"><img src="../parking.webp" alt="Map of parking near PJEFC: A PJEFC, B roadside on Jalan 13/6, C Konica Minolta, D Good Day Milk Factory, E Jaya One" loading="lazy" width="1395" height="825"></a>
-            <p class="v-both"><b>Evening · Dinner (Rama V)</b><br>Valet parking is available: just hand your key to the valet. Parking at the venue is limited, so please carpool if you can. If it's full, park along the roadside nearby.</p>
-            <p class="a-zh v-both"><b>晚上 · 婚宴（Rama V）</b><br>设有代客泊车服务，只需把车钥匙交给泊车员即可。场地停车位有限，建议尽量共乘。如车位已满，可停在附近路边。</p></details>
-          <details><summary><span>Travelling from overseas?<span class="q-zh">从海外过来？</span></span></summary>
-            <p>The nearest airport is Kuala Lumpur International Airport (KLIA), about 45 to 60 minutes by car to Petaling Jaya<span class="v-both"> and Kuala Lumpur</span>. All times are Malaysia time (GMT+8). Message us if you'd like hotel suggestions.</p>
-            <p class="a-zh">最近的机场是吉隆坡国际机场（KLIA），开车到八打灵再也<span class="v-both">和吉隆坡</span>约45至60分钟。所有时间均为马来西亚时间（GMT+8）。如需酒店推荐，欢迎联系我们。</p></details>
-        </div>
-      </section>
-    </div>
-
-    <div class="love">
-      <p>Stay tuned and we'll be in touch with more details closer to the date 🗓️✨</p>
-      <p class="love-zh">敬请期待，婚期临近时我们会再与您分享更多详情。</p>
-      <p class="love-sig">With love,<br><span>Yoong Ming &amp; Cassey</span><small class="sig-zh">何勇明 · 苏泳霖 敬上</small></p>
-    </div>
-    <button class="replay" id="replay" type="button">Close the letter · 合上信封</button>
+  <div class="flowers rv" aria-hidden="true">
+    <img class="tulips" src="../c/tulips.png" alt="" loading="lazy">
+    <img class="blossom" src="../c/blossom.png" alt="" loading="lazy">
   </div>
+
+  <section class="sec rv" aria-labelledby="sc-h" style="padding-top: 20px">
+    <h2 class="title" id="sc-h">Marriage Scripture</h2>
+    <div class="rule"></div>
+    <p class="lead">Submit to one another out of reverence for Christ.</p>
+    <p class="verse"><sup>22</sup> Wives, submit yourselves to your own husbands as you do to the Lord. <sup>23</sup> For the husband is the head of the wife as Christ is the head of the church, his body, of which he is the Savior. <sup>24</sup> Now as the church submits to Christ, so also wives should submit to their husbands in everything.</p>
+    <p class="verse"><sup>25</sup> Husbands, love your wives, just as Christ loved the church and gave himself up for her <sup>26</sup> to make her holy, cleansing her by the washing with water through the word, <sup>27</sup> and to present her to himself as a radiant church, without stain or wrinkle or any other blemish, but holy and blameless.</p>
+    <p class="ref">Ephesians 5:21–27</p>
+  </section>
+
+  <section class="sec rv" aria-labelledby="hm-h">
+    <h2 class="title" id="hm-h">Holy Matrimony</h2>
+    <p class="txt ctr">As a way of honouring God and placing Him at the heart of our marriage, we will be holding our Holy Matrimony ceremony at Petaling Jaya Evangelical Free Church (PJEFC). We would be honoured to have you join us as we celebrate this special and meaningful beginning of our journey together. Further details will be shared through our RSVP link.</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="sec rv v-both" aria-labelledby="dr-h" style="padding-top: 40px">
+    <h2 class="title" id="dr-h">Dinner Reception</h2>
+    <p class="txt ctr">Surrounded by our closest family and friends, we would love for you to join us as we celebrate the joy of our marriage at an intimate wedding dinner reception.</p>
+    <p class="txt ctr" style="margin-top: 4px">We look forward to sharing this special evening with you. Further details will be shared through our wedding RSVP website.</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="sec rv" aria-labelledby="dc-h" style="padding-top: 40px">
+    <h2 class="title" id="dc-h">Dress Code</h2>
+    <p class="txt ctr">We may be sharing specific dress code guidance with different groups of family and friends separately.</p>
+    <p class="txt ctr" style="margin-top: 4px">If you have not received any specific instructions, we kindly suggest smart casual attire.</p>
+    <p class="txt ctr" style="margin-top: 4px">We look forward to celebrating with you!</p>
+  </section>
+
+  <img class="ph ph-lake rv" src="../c/ph-lake.jpg" alt="Yoong Ming and Cassey sitting by a lake at dusk" loading="lazy" style="margin-top: 70px">
+
+  <section class="sec rv" aria-labelledby="ct-h">
+    <h2 class="title" id="ct-h">Contact Details</h2>
+    <div class="contact">
+      <span>Yoong Ming</span><span><a href="tel:+60109889156">(60) 10-988 9156</a><br><a href="mailto:hoyoongming@hotmail.com">hoyoongming@hotmail.com</a></span>
+      <span>Cassey</span><span><a href="tel:+60182668263">(60) 18-266 8263</a><br><a href="mailto:cassey.sou@gmail.com">cassey.sou@gmail.com</a></span>
+    </div>
+    <div class="btns">
+      <a class="btn solid" id="cal" target="_blank" rel="noopener">Add the date to Google Calendar</a>
+      <a class="btn" href="/play/">Play a mini game</a>
+    </div>
+  </section>
+
+  <img class="ph ph-kimono end-photo rv" src="../c/ph-kimono.jpg" alt="Yoong Ming and Cassey in kimono beside rows of capsule machines" loading="lazy">
+
+  <p class="foot rv">Yoong Ming &amp; Cassey<span>何勇明 · 苏泳霖 · 2027.05.01</span></p>
 </main>
 
 <audio id="bgm" src="../song.mp3" preload="none"></audio>
@@ -940,483 +237,104 @@ body.opened .hero::before { background: linear-gradient(180deg, rgba(20, 15, 10,
   <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
   <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
 </button>
-<div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close photo">&times;</button>
-  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
-  <img class="lb-img" id="lb-img" alt="">
-  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
-  <p class="lb-count" id="lb-count"></p>
-</div>
+
 <script>
 (function () {
-  // Stage 1 (now): SITE_READY = false  -> button says the website is in development.
-  // Stage 2: SITE_READY = true          -> button opens the wedding website.
-  // Stage 3: REDIRECT = true            -> this page sends everyone straight to the wedding website.
-  var SITE_READY = false;
-  var REDIRECT = false;
-  var SITE_URL = "https://yoongmingandcassey.com";
-  if (REDIRECT) { location.replace(SITE_URL); return; }
-  // Always start at the top with the case closed: browsers otherwise jump back to where the guest was
-  // last time, or bring back the page as it was left (half-open) when they return to the tab.
+  "use strict";
+  var B = document.body.classList;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // always start at the top with the envelope closed (browsers otherwise jump back or restore a half-open page)
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.scrollTo(0, 0);
   window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
 
-  var scene = document.getElementById("scene");
-  var after = document.getElementById("after");
-  var site = document.getElementById("site");
-  var opened = false, timers = [];
-
+  // calendar: church + dinner (the church-only page swaps these two values)
+  var CAL_DATES = "20270501T020000Z/20270501T053000Z";
+  var CAL_DETAILS = "Church ceremony at PJEFC, Petaling Jaya (guests arrive 10:00 am), with light refreshments after the service.\nFormal invitation to follow.";
   document.getElementById("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent("Yoong Ming & Cassey's Wedding")
-    + "&dates=20270501T020000Z/20270501T053000Z"
-    + "&details=" + encodeURIComponent("Church ceremony at PJEFC, Petaling Jaya (guests arrive 10:00 am), with light refreshments after the service.\nFormal invitation to follow.")
+    + "&dates=" + CAL_DATES + "&details=" + encodeURIComponent(CAL_DETAILS)
     + "&location=" + encodeURIComponent("PJEFC, Petaling Jaya");
 
-  if (SITE_READY) {
-    site.href = SITE_URL;
-  } else {
-    site.hidden = true; // shown again once the wedding website is ready
-  }
+  // days together, counted from 27 Feb 2023
+  var together = Math.floor((Date.now() - Date.UTC(2023, 1, 26, 16)) / 86400000);
+  document.querySelectorAll(".together-days").forEach(function (el) { el.textContent = together.toLocaleString("en-US"); });
 
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function later(fn, ms, instant) { timers.push(setTimeout(fn, instant ? 0 : ms)); }
-
-  // Wide screens put the card on the left and the details on the right.
-  var wide = window.matchMedia("(min-width: 960px)");
-
-  // Give each detail block its turn: button, then countdown, scripture, story, FAQ, message, close link.
-  var staged = [document.getElementById("cal"), document.getElementById("site")]
-    .concat(Array.prototype.slice.call(after.querySelectorAll(".extra > .sec")))
-    .concat([after.querySelector(".love"), document.getElementById("replay")]);
-  var n = 0;
-  staged.forEach(function (el) { if (el) { el.classList.add("st"); if (!el.hidden) el.style.setProperty("--i", n++); } });
-
-  // Change the layout, then glide the card from where it was to where it now is (no jump), on phones and laptops.
-  function glide(change, ms) {
-    var before = scene.getBoundingClientRect();
-    change();
-    if (reduce) return;
-    var now = scene.getBoundingClientRect();
-    var dx = before.left - now.left, dy = before.top - now.top;
-    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-    scene.style.transition = "none";
-    scene.style.transform = "translate(" + dx + "px," + dy + "px)";
-    scene.getBoundingClientRect();
-    scene.style.transition = "transform " + ms + "ms cubic-bezier(.65,0,.35,1)";
-    scene.style.transform = "";
-    later(function () { scene.style.transition = ""; }, ms + 60, false);
-  }
-
-  function showDetails() { after.getBoundingClientRect(); after.classList.add("show"); }
-  // details appear at once (no stagger): they are revealed by the unrolling scroll instead
-  function showDetailsNow() {
-    after.classList.add("instant"); after.classList.add("show"); after.getBoundingClientRect();
-    requestAnimationFrame(function () { after.classList.remove("instant"); });
-  }
-
-  // ---- the big scroll: clip <main> from the top down and move the bottom rod with the edge ----
-  var mainEl = document.querySelector("main");
-  var raf = 0;
-  // the bottom rod is a real element moved with a transform (cheap for the browser), not a pseudo-element moved with a CSS variable
-  var rodB = document.createElement("div");
-  rodB.className = "rod-bottom"; rodB.setAttribute("aria-hidden", "true");
-  mainEl.appendChild(rodB);
-  function setU(u) {
-    // bottom edge as "100% minus u", so the visible part stays u px tall even when fonts or photos load later and the scroll grows
-    mainEl.style.clipPath = "inset(-80px -80px calc(100% - " + Math.round(u) + "px) -80px)";
-    rodB.style.top = "0px";
-    rodB.style.transform = "translate3d(0," + (u - 18) + "px,0)";
-  }
-  function clearU() { cancelAnimationFrame(raf); mainEl.style.clipPath = ""; rodB.style.top = ""; rodB.style.transform = ""; }
-  function ease(k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
-  // gentle start that gets going at once (no slow "wait" at the beginning), easing out at the end
-  function easeOut(k) { return 1 - Math.pow(1 - k, 2.4); }
-  function animU(from, to, ms, done, ez) {
-    cancelAnimationFrame(raf);
-    var t0 = performance.now(), f = ez || ease;
-    setU.H = mainEl.offsetHeight;
-    function step(now) {
-      var k = Math.min(1, (now - t0) / ms);
-      setU(from + (to - from) * f(k));
-      if (k < 1) raf = requestAnimationFrame(step); else { setU.H = 0; if (done) done(); }
-    }
-    raf = requestAnimationFrame(step);
-  }
-  // rolled-up height: the top rod, the card and a little red below it
-  function rolledU() {
-    var m = mainEl.getBoundingClientRect(), s = scene.getBoundingClientRect();
-    return Math.round(s.bottom - m.top + 28);
-  }
-  function unrollMs(dist) { return Math.max(1600, Math.min(3200, dist * 1.5)); }
-
-  // ---- start: the envelope (11 Dec; the scroll-case start is kept in backups\scroll-case-2026-12-11) ----
-  // Tap the seal: the flap lifts, the card rises out and the envelope drops away, the card glides to the top,
-  // the red scroll appears behind it and unrolls downward with every detail on it.
-  var sealBtn = document.getElementById("seal");
-  var B = document.body.classList;
+  // open the envelope: it sinks and fades while the names page comes up out of it, then the page scrolls freely
+  var opened = false;
   function open(instant) {
-    if (opened) return;
-    opened = true;
+    if (opened) return; opened = true;
     window.scrollTo(0, 0);
-    var fast = instant || reduce;
-    scene.classList.add("opening");
-    later(function () { scene.classList.add("sliding"); }, 750, fast);
-    later(function () { scene.classList.add("done"); }, 1900, fast);
-    later(function () {
-      if (fast) { B.add("opened", "scroll-on"); after.hidden = false; showDetailsNow(); clearU(); return; }
-      glide(function () { B.add("opened"); after.hidden = false; }, 850);
-      later(function () {
-        var from = rolledU();
-        setU(from);
-        showDetailsNow();
-        B.add("scroll-on");                                   // the red scroll fades in behind the card
-        later(function () {
-          var to = mainEl.offsetHeight;
-          animU(from, to, unrollMs(to - from), clearU, easeOut);
-        }, 450, false);
-      }, 880, false);
-    }, 2550, fast);
+    if (instant || reduce) { B.remove("closed"); B.add("open"); reveal(); return; }
+    B.add("opening");
+    setTimeout(function () { B.remove("closed"); reveal(); }, 700);
+    setTimeout(function () { B.remove("opening"); B.add("open"); }, 1500);
+  }
+  document.getElementById("env-btn").addEventListener("click", open);
+  document.getElementById("env").addEventListener("click", function (e) { if (e.target.id === "env") open(); });
+
+  // sections fade in as they scroll into view
+  var rv = Array.prototype.slice.call(document.querySelectorAll(".rv"));
+  function reveal() {
+    if (!("IntersectionObserver" in window)) { rv.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    rv.forEach(function (el) { io.observe(el); });
   }
 
-  // Close: roll the scroll back up to the card, fade it, glide the card back, then the envelope closes around it.
-  function reset() {
-    timers.forEach(clearTimeout); timers = [];
-    cancelAnimationFrame(raf);
-    scene.classList.remove("instant"); after.classList.remove("instant");
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    var t = 0;
-    if (!reduce && B.contains("opened")) {
-      var to = rolledU(), from = mainEl.offsetHeight, ms = Math.max(1000, Math.min(2000, (from - to) * .8));
-      setU(from);
-      animU(from, to, ms);
-      t = ms;
-      later(function () { B.remove("scroll-on"); }, t, false);
-      t += 450;
-    } else {
-      B.remove("scroll-on");
-    }
-    later(function () {
-      clearU();
-      after.classList.add("instant"); after.classList.remove("show");
-      glide(function () { after.hidden = true; B.remove("opened"); }, 750);
-      requestAnimationFrame(function () { after.classList.remove("instant"); });
-    }, t, reduce);
-    t += reduce ? 0 : 800;
-    later(function () { scene.classList.remove("done"); }, t, reduce);
-    later(function () { scene.classList.remove("sliding"); }, t + 1000, reduce);
-    later(function () { scene.classList.remove("opening"); opened = false; }, t + 2100, reduce);
+  // ---- background music: starts softly when the envelope is opened (browsers only allow sound after a tap) ----
+  var audio = document.getElementById("bgm"), mbtn = document.getElementById("music"), wantOn = true, resumeOnShow = false, fadeTimer = null;
+  audio.addEventListener("ended", function () { audio.currentTime = 0; audio.play().catch(function () {}); });
+  function fadeTo(target, ms) {
+    clearInterval(fadeTimer); var start = audio.volume, t0 = Date.now();
+    fadeTimer = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / ms); audio.volume = Math.max(0, Math.min(1, start + (target - start) * k)); if (k >= 1) clearInterval(fadeTimer); }, 50);
   }
-
-  // ---- full-screen envelope cover (12 Dec): tap the red seal, the flap folds up, the envelope fades away and the
-  // page underneath is already open (photo cover, then the details). "Close the letter" brings the envelope back.
-  var cover = document.getElementById("cover"), cvSeal = document.getElementById("cv-seal");
-  var heroPh = document.getElementById("hero-ph"), heroVenue = document.getElementById("hero-venue");
-  var cardVenue = document.querySelector(".c-venue");
-  if (heroVenue && cardVenue) heroVenue.innerHTML = cardVenue.innerHTML;   // church-only or church + dinner, as on the card
-  // the photos from the card take turns filling the photo cover
-  var heroImgs = [];
-  Array.prototype.forEach.call(document.querySelectorAll(".stamp-photo .ph"), function (p, i) {
-    var im = document.createElement("img");
-    im.src = p.getAttribute("src"); im.alt = p.alt; im.style.objectPosition = p.style.objectPosition || "50% 50%";
-    im.decoding = "async"; if (i) im.loading = "lazy"; if (!i) im.className = "on";
-    heroPh.appendChild(im); heroImgs.push(im);
+  function setUi() { var on = !audio.paused; mbtn.classList.toggle("off", !on); mbtn.setAttribute("aria-label", on ? "Mute music" : "Play music"); }
+  function startMusic() {
+    audio.volume = 0; var p = audio.play(); fadeTo(.55, 2500);
+    if (p && p.catch) p.catch(function () {});
+  }
+  document.getElementById("env-btn").addEventListener("click", startMusic);
+  mbtn.addEventListener("click", function () {
+    if (audio.paused) { wantOn = true; audio.play().then(function () { fadeTo(.55, 800); setUi(); }).catch(function () {}); }
+    else { wantOn = false; audio.pause(); setUi(); }
   });
-  var heroN = 0;
-  setInterval(function () {
-    if (!B.contains("opened") || heroImgs.length < 2) return;
-    heroImgs[heroN].classList.remove("on"); heroN = (heroN + 1) % heroImgs.length; heroImgs[heroN].classList.add("on");
-  }, 4500);
-  var openPage = open;
-  open = function (instant) {
-    if (instant) { cover.hidden = true; cover.classList.add("gone"); }
-    openPage(true);
-  };
-  function openCover() {
-    if (cover.classList.contains("opening")) return;
-    window.scrollTo(0, 0);
-    openPage(true);                                   // the page behind is opened at once, hidden under the envelope
-    if (reduce) { cover.classList.add("gone"); setTimeout(function () { cover.hidden = true; }, 50); return; }
-    cover.classList.add("opening");                   // seal lifts away, flap folds up
-    later(function () { cover.classList.add("gone"); }, 900, false);    // envelope fades to the photo
-    later(function () { cover.hidden = true; }, 1850, false);
-  }
-  function closeCover() {
-    timers.forEach(clearTimeout); timers = [];
-    cover.hidden = false; cover.classList.remove("opening");
-    cover.getBoundingClientRect();
-    cover.classList.remove("gone");                   // envelope fades back in over the page
-    later(function () {
-      window.scrollTo(0, 0);
-      B.remove("opened", "scroll-on");
-      after.classList.remove("show"); after.hidden = true;
-      scene.classList.remove("opening", "sliding", "done");
-      opened = false;
-    }, 950, false);
-  }
-  cvSeal.addEventListener("click", function (e) { e.stopPropagation(); openCover(); });
-  cover.addEventListener("click", function (e) { if (e.target === cover) openCover(); });
-  document.getElementById("replay").addEventListener("click", function (e) { e.stopPropagation(); closeCover(); });
-
-  if (location.hash === "#open") { scene.classList.add("instant"); after.classList.add("instant"); open(true); }
-
-  // Coming back from the little game page when it was opened on its own (the game normally opens on top of
-  // the letter instead, see "Little game" below): show the letter already open, at the game section.
-  var backFromGame = false;
-  try { backFromGame = sessionStorage.getItem("ymc-open") === "1"; sessionStorage.removeItem("ymc-open"); } catch (e) {}
-  if (backFromGame && !opened) {
-    document.body.classList.add("instant"); open(true);
-    setTimeout(function () {
-      document.body.classList.remove("instant");
-      var sec = document.getElementById("pl-h"); if (sec) sec.scrollIntoView({ block: "center" });
-    }, 60);
-  }
-
-  // Countdown to 1 May 2027, 10:00 am Malaysia time, ticking every second
-  var cdTarget = Date.UTC(2027, 4, 1, 2, 0, 0);
-  function cdTick() {
-    var s = Math.max(0, Math.floor((cdTarget - Date.now()) / 1000));
-    document.getElementById("cd-d").textContent = Math.floor(s / 86400);
-    // days together, counted from 27 Feb 2023 (1,372 days on 30 Nov 2026)
-    var together = Math.floor((Date.now() - Date.UTC(2023, 1, 26, 16)) / 86400000);
-    document.querySelectorAll(".together-days").forEach(function (el) { el.textContent = together.toLocaleString("en-US"); });
-    document.getElementById("cd-h2").textContent = Math.floor(s / 3600) % 24;
-    document.getElementById("cd-m").textContent = Math.floor(s / 60) % 60;
-    document.getElementById("cd-s").textContent = s % 60;
-  }
-  cdTick(); setInterval(cdTick, 1000);
-  // Photos in the stamp: they change by themselves, or guests swipe (phone) / drag (laptop) through them. Dots show which one.
-  var photos = document.querySelectorAll(".stamp-photo .ph"), shown = 0, pausedUntil = 0;
-  var dotsBox = document.createElement("div"); dotsBox.className = "stamp-dots"; dotsBox.setAttribute("aria-hidden", "true");
-  for (var d = 0; d < photos.length; d++) dotsBox.appendChild(document.createElement("i"));
-  document.querySelector(".stamp").appendChild(dotsBox);
-  if (dotsBox.children[0]) dotsBox.children[0].classList.add("on");
-  function goTo(i) {
-    photos[shown].classList.remove("on"); dotsBox.children[shown].classList.remove("on");
-    shown = (i + photos.length) % photos.length;
-    photos[shown].classList.add("on"); dotsBox.children[shown].classList.add("on");
-  }
-  if (!reduce && photos.length > 1) {
-    setInterval(function () {
-      if (!scene.classList.contains("done") || Date.now() < pausedUntil) return;
-      goTo(shown + 1);
-    }, 3800);
-  }
-  var stampBox = document.querySelector(".stamp-photo"), startX = null, justSwiped = false;
-  function swipe(dx) {
-    if (!scene.classList.contains("done") || Math.abs(dx) < 30) return;
-    justSwiped = true; goTo(shown + (dx < 0 ? 1 : -1)); pausedUntil = Date.now() + 10000;
-  }
-  stampBox.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; justSwiped = false; }, { passive: true });
-  stampBox.addEventListener("touchend", function (e) { if (startX === null) return; swipe(e.changedTouches[0].clientX - startX); startX = null; });
-  stampBox.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") { startX = e.clientX; justSwiped = false; } });
-  stampBox.addEventListener("pointerup", function (e) { if (e.pointerType === "mouse" && startX !== null) { swipe(e.clientX - startX); startX = null; } });
-  window.stampWasSwiped = function () { var s = justSwiped; justSwiped = false; return s; };
-})();
-
-// Tap a photo in the stamp to see it large; swipe or use the arrows to see the others.
-(function () {
-  var stampPhoto = document.querySelector(".stamp-photo");
-  var scene = document.getElementById("scene");
-  var lb = document.getElementById("lb"), img = document.getElementById("lb-img"), count = document.getElementById("lb-count");
-  var pics = Array.prototype.slice.call(document.querySelectorAll(".stamp-photo .ph"));
-  if (!stampPhoto || !lb || !pics.length) return;
-  var idx = 0, lastFocus = null, single = false;
-  // The parking map opens in the same viewer, on its own (no arrows; on phones it scrolls sideways).
-  var park = document.querySelector(".park-map");
-  if (park) park.addEventListener("click", function (e) {
-    e.preventDefault(); e.stopPropagation();
-    var p = park.querySelector("img");
-    single = true; lb.classList.add("single"); lastFocus = park;
-    img.src = park.getAttribute("href"); img.alt = p.alt;
-    lb.hidden = false; document.body.classList.add("lb-open");
-    lb.scrollLeft = 0; lb.scrollTop = 0;
-    lb.getBoundingClientRect(); lb.classList.add("show");
-    document.getElementById("lb-close").focus();
+  audio.addEventListener("playing", function () { mbtn.hidden = false; setUi(); });
+  audio.addEventListener("pause", setUi);
+  audio.addEventListener("error", function () { mbtn.hidden = true; });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { resumeOnShow = !audio.paused; if (resumeOnShow) audio.pause(); }
+    else if (resumeOnShow && wantOn) audio.play().catch(function () {});
   });
-  function show(i, animate) {
-    if (single) return;
-    idx = (i + pics.length) % pics.length;
-    var set = function () { img.src = pics[idx].src; img.alt = pics[idx].alt; count.textContent = (idx + 1) + " / " + pics.length; img.classList.remove("swap"); };
-    if (animate) { img.classList.add("swap"); setTimeout(set, 180); } else set();
-  }
-  function openBox() {
-    if (!scene.classList.contains("done")) return;
-    var cur = pics.findIndex ? pics.findIndex(function (p) { return p.classList.contains("on"); }) : 0;
-    lastFocus = document.activeElement;
-    show(cur < 0 ? 0 : cur, false);
-    lb.hidden = false; document.body.classList.add("lb-open");
-    lb.getBoundingClientRect(); lb.classList.add("show");
-    document.getElementById("lb-close").focus();
-  }
-  function closeBox() {
-    lb.classList.remove("show"); document.body.classList.remove("lb-open");
-    setTimeout(function () { lb.hidden = true; lb.classList.remove("single"); single = false; }, 350);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  stampPhoto.addEventListener("click", function (e) { if (!scene.classList.contains("done")) return; e.stopPropagation(); if (window.stampWasSwiped && window.stampWasSwiped()) return; openBox(); });
-  document.getElementById("lb-close").addEventListener("click", closeBox);
-  document.getElementById("lb-prev").addEventListener("click", function (e) { e.stopPropagation(); show(idx - 1, true); });
-  document.getElementById("lb-next").addEventListener("click", function (e) { e.stopPropagation(); show(idx + 1, true); });
-  lb.addEventListener("click", function (e) { if (e.target === lb) closeBox(); });
-  document.addEventListener("keydown", function (e) {
-    if (lb.hidden) return;
-    if (e.key === "Escape") closeBox();
-    else if (e.key === "ArrowRight") show(idx + 1, true);
-    else if (e.key === "ArrowLeft") show(idx - 1, true);
-  });
-  var x0 = null;
-  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", function (e) {
-    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1), true);
-  });
-})();
-// Little game: opens on top of the open letter (so the letter stays where it was), pauses the music while it plays
-// and carries the music on when the guest closes it (× button, the game's Back button, or Esc).
-(function () {
-  var audio = document.getElementById("bgm"), box = null, resumeMusic = false, lastFocus = null;
+
+  // ---- little game: opens on top of the page; music pauses and carries on when it is closed ----
+  var box = null, resumeMusic = false, lastFocus = null;
   function closeGame() {
     if (!box) return;
-    box.parentNode.removeChild(box); box = null;
-    document.body.classList.remove("lb-open");
-    if (resumeMusic && audio) audio.play().catch(function () {});
+    box.parentNode.removeChild(box); box = null; B.remove("lb-open");
+    if (resumeMusic) audio.play().catch(function () {});
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function openGame(e) {
-    e.preventDefault();
-    if (box) return;
+    e.preventDefault(); if (box) return;
     lastFocus = document.activeElement;
-    resumeMusic = !!(audio && !audio.paused); if (resumeMusic) audio.pause();
+    resumeMusic = !audio.paused; if (resumeMusic) audio.pause();
     box = document.createElement("div");
     box.className = "gamebox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Run to Cassey game");
     box.innerHTML = '<iframe src="/play/?embed=1" title="Run to Cassey game" allow="autoplay"></iframe>' +
       '<button type="button" class="gamebox-close" aria-label="Close the game">&times;</button>';
-    document.body.appendChild(box); document.body.classList.add("lb-open");
+    document.body.appendChild(box); B.add("lb-open");
     box.querySelector(".gamebox-close").addEventListener("click", closeGame);
     box.querySelector("iframe").focus();
   }
   document.querySelectorAll('a[href="/play/"]').forEach(function (a) { a.addEventListener("click", openGame); });
   window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data === "ymc-close-game") closeGame(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box) closeGame(); });
-})();
-// Background music: starts softly when a guest opens the envelope (browsers only allow sound after a tap), with a mute button.
-(function () {
-  var audio = document.getElementById("bgm"), btn = document.getElementById("music"), scene = document.getElementById("scene");
-  if (!audio || !btn) return;
-  // Play only part of the song, e.g. the chorus. Times in seconds from the start of song.mp3 (0 and 0 = whole song).
-  var SONG_START = 0, SONG_END = 0;
-  var started = false, wantOn = true, resumeOnShow = false;
-  audio.addEventListener("loadedmetadata", function () { if (SONG_START && audio.currentTime < SONG_START) audio.currentTime = SONG_START; });
-  audio.addEventListener("timeupdate", function () { if (SONG_END && audio.currentTime >= SONG_END) audio.currentTime = SONG_START; });
-  audio.addEventListener("ended", function () { audio.currentTime = SONG_START; audio.play().catch(function () {}); });
-  var fadeTimer = null;
-  function fadeTo(target, ms) {
-    clearInterval(fadeTimer);
-    var start = audio.volume, t0 = Date.now();
-    fadeTimer = setInterval(function () {
-      var k = Math.min(1, (Date.now() - t0) / ms);
-      audio.volume = Math.max(0, Math.min(1, start + (target - start) * k));
-      if (k >= 1) clearInterval(fadeTimer);
-    }, 50);
-  }
-  function setUi() {
-    var on = !audio.paused;
-    btn.classList.toggle("off", !on); btn.classList.toggle("playing", on);
-    btn.setAttribute("aria-label", on ? "Mute music" : "Play music");
-  }
-  function start() {
-    if (started) return; started = true;
-    audio.volume = 0;
-    var p = audio.play();
-    fadeTo(.55, 2500);
-    if (p && p.catch) p.catch(function () { started = false; });
-    setTimeout(function () { if (!audio.paused && !audio.error) { btn.hidden = false; setUi(); } }, 700);
-  }
-  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#seal, #cv-seal, .tube, main")) start(); }, true);   // the tap on the seal or the rolled scroll
-  btn.addEventListener("click", function () {
-    if (audio.paused) { wantOn = true; audio.play().then(function () { fadeTo(.55, 800); setUi(); }).catch(function () {}); }
-    else { wantOn = false; audio.pause(); setUi(); }
-  });
-  audio.addEventListener("playing", function () { btn.hidden = false; setUi(); });
-  audio.addEventListener("pause", setUi);
-  audio.addEventListener("error", function () { btn.hidden = true; });   // no song file yet: keep the button out of sight
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { resumeOnShow = !audio.paused; if (resumeOnShow) { audio.pause(); setUi(); } }
-    else if (resumeOnShow && wantOn) { audio.play().then(setUi).catch(function () {}); }
-  });
-})();
-// Feathers drifting down over the garden (11 Dec: replaced the hearts). They fall slowly and rock side to side
-// like a real feather. Still feathers for reduced motion.
-(function () {
-  var cv = document.getElementById("petals");
-  if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext("2d");
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var colors = ["#FFFFFF", "#FFFDF8", "#FBF1EC", "#F8E8E4"];   // white, cream and a hint of blush
-  var W, H, dpr, hearts = [];
-  function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function make(anyY) {
-    return {
-      x: Math.random() * W, y: anyY ? Math.random() * H : -40 - Math.random() * 80,
-      s: 9 + Math.random() * 11, rot: 0, base: (Math.random() - .5) * 1.2, vr: 0,
-      vy: .35 + Math.random() * .55, sway: Math.random() * Math.PI * 2, vs: .012 + Math.random() * .012,
-      flip: Math.random() * Math.PI * 2, vf: .015 + Math.random() * .015, curve: (Math.random() - .5) * .5,
-      c: colors[(Math.random() * colors.length) | 0], a: .7 + Math.random() * .3
-    };
-  }
-  function drawHeart(p) {
-    var s = p.s;
-    ctx.save();
-    ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-    ctx.scale(.55 + .45 * Math.abs(Math.cos(p.flip)), 1);
-    ctx.globalAlpha = p.a;
-    var c = p.curve * s;
-    // the vane: a soft, slightly curved leaf shape, wider on one side, with a few splits in the edge
-    ctx.beginPath();
-    ctx.moveTo(0, -s * 1.15);
-    ctx.bezierCurveTo(s * .55 + c, -s * .7, s * .5 + c, s * .25, s * .12, s * .75);
-    ctx.lineTo(s * .02, s * .8);
-    ctx.bezierCurveTo(-s * .38 + c, s * .3, -s * .42 + c, -s * .55, 0, -s * 1.15);
-    ctx.closePath();
-    ctx.fillStyle = p.c; ctx.fill();
-    ctx.lineWidth = .8; ctx.strokeStyle = "rgba(140, 110, 100, .35)"; ctx.stroke();
-    // barbs and splits
-    ctx.strokeStyle = "rgba(140, 110, 100, .22)"; ctx.lineWidth = .6;
-    ctx.beginPath();
-    for (var k = -2; k <= 3; k++) { var yy = k * s * .25; ctx.moveTo(0, yy); ctx.lineTo(s * .42 + c * .6, yy - s * .22); ctx.moveTo(0, yy + s * .08); ctx.lineTo(-s * .32 + c * .6, yy - s * .12); }
-    ctx.stroke();
-    // the shaft (quill)
-    ctx.beginPath(); ctx.moveTo(0, -s * 1.1); ctx.quadraticCurveTo(c * .4, 0, 0, s * 1.25);
-    ctx.strokeStyle = "rgba(150, 120, 105, .6)"; ctx.lineWidth = 1; ctx.stroke();
-    ctx.restore();
-  }
-  function frame() {
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < hearts.length; i++) {
-      var p = hearts[i];
-      if (!still) {
-        // rocking fall: drifts sideways and tilts with the swing, sinks a little faster at the bottom of each swing
-        p.sway += p.vs; p.flip += p.vf;
-        p.rot = p.base + Math.sin(p.sway) * .7;
-        p.y += p.vy * (.6 + .6 * Math.abs(Math.cos(p.sway))); p.x += Math.cos(p.sway) * .9;
-        if (p.y > H + 40) hearts[i] = make(false);
-      }
-      drawHeart(p);
-    }
-    if (!still) requestAnimationFrame(frame);
-  }
-  size();
-  var n = Math.round(Math.min(30, Math.max(14, W * H / 40000)));
-  for (var i = 0; i < n; i++) hearts.push(make(true));
-  window.addEventListener("resize", function () { size(); if (still) frame(); });
-  frame();
+
+  // "#open" at the end of the link skips the envelope (kept last, once everything above is set up)
+  if (location.hash === "#open") open(true);
 })();
 </script>
 </body>
