@@ -124,6 +124,14 @@ body.lb-open { overflow: hidden; }
 [data-version="church"] .evt-d { --h: 538 !important; }
 [data-version="church"] .dress-d { translate: 0 calc(var(--w) * -230 / var(--D)); }
 
+/* phone: the names page fills the whole screen (names centred), so the photos only come after scrolling */
+.hero { height: max(calc(var(--w) * 234 / var(--D)), 100vh); height: max(calc(var(--w) * 234 / var(--D)), 100svh); }
+.hero-in { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--w) * 234 / var(--D)); transform: translateY(-56%); }
+.scroll-cue { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: 14px; height: 14px; margin-left: -7px;
+  border-right: 1.5px solid var(--brown); border-bottom: 1.5px solid var(--brown); transform: rotate(45deg); opacity: .55; animation: cue 1.8s ease-in-out 1.6s infinite; }
+@keyframes cue { 0%, 100% { translate: 0 0; opacity: .25; } 50% { translate: 0 8px; opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
+
 /* our names at the very bottom (from the earlier version) */
 .foot { margin: 0; padding: 34px 0 calc(64px + env(safe-area-inset-bottom, 0px)); text-align: center;
   font: 400 clamp(26px, 3vw, 44px)/1.2 var(--names); color: var(--brown); }
@@ -144,7 +152,8 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
 
 <main class="pg pg-m">
   <!-- Canva section 2: names in the flower frame (234 px) -->
-  <section class="s" style="--h:234" aria-label="Yoong Ming and Cassey, save the date, 1 May 2027">
+  <section class="s hero" style="--h:234" aria-label="Yoong Ming and Cassey, save the date, 1 May 2027">
+   <div class="hero-in">
     <img class="a flip-xy" style="--x:15;--y:23;--ww:104" src="c/floral-corner.png" alt="">
     <img class="a flip-y" style="--x:257;--y:23;--ww:104" src="c/floral-corner.png" alt="">
     <img class="a flip-x" style="--x:15;--y:108;--ww:97" src="c/floral-corner.png" alt="">
@@ -154,6 +163,8 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
     <p class="a t names c" style="--x:95;--y:101;--ww:196;--fs:35;--lh:61">Cassey</p>
     <p class="a t caps green c" style="--x:58;--y:163;--ww:270;--fs:16;--lh:19.2">Save the Date:</p>
     <p class="a t date green c" style="--x:53;--y:186;--ww:270;--fs:17.8;--lh:21.4">May 01, 2027</p>
+   </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
   </section>
 
   <!-- Canva section 3: deer photo (380 px) -->
@@ -292,7 +303,7 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
 
 <p class="foot">Yoong Ming &amp; Cassey<span>何勇明 · 苏泳霖 · 2027.05.01</span></p>
 
-<audio id="bgm" src="song.mp3" preload="none"></audio>
+<audio id="bgm" src="song.m4a" preload="auto"></audio>
 <button class="music" id="music" type="button" aria-label="Mute music" hidden>
   <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
   <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -354,7 +365,8 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
   }
   function setUi() { var on = !audio.paused; mbtn.classList.toggle("off", !on); mbtn.setAttribute("aria-label", on ? "Mute music" : "Play music"); }
   function startMusic() {
-    audio.volume = 0; var p = audio.play(); fadeTo(.55, 2500);
+    // starts at once at full level (it used to fade in over 2.5 s, which felt like a delay)
+    clearInterval(fadeTimer); audio.volume = .55; var p = audio.play();
     if (p && p.catch) p.catch(function () {});
   }
   document.getElementById("env-btn").addEventListener("click", startMusic);
