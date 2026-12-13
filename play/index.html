@@ -60,6 +60,23 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
 .tip { margin: 0; font-size: 13px; color: #4A3A30; text-align: center; }
 .back { color: var(--brown); font-size: 14px; }
+/* scoreboard: save form on the end panel, top 10 under the game */
+.save[hidden] { display: none; }
+.save { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 2px 0; }
+.save label { font-size: 13px; color: #4A3A30; }
+.save-row { display: flex; gap: 8px; }
+.save input { width: 170px; padding: 9px 10px; border: 1px solid var(--ink); border-radius: 0; background: #FFFDF8; color: var(--ink); font: 400 15px var(--body); }
+.save input:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+.board { width: min(100%, 420px); padding: 12px 18px 14px; background: rgba(255, 253, 248, .9); border: 1px solid var(--line); }
+.board h2 { margin: 0 0 6px; font: 400 30px/1.1 var(--title); text-align: center; color: var(--ink); }
+.board ol { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+.board li { counter-increment: r; display: flex; gap: 10px; align-items: baseline; padding: 5px 2px; border-bottom: 1px dotted var(--line); font-size: 15px; }
+.board li:last-child { border-bottom: 0; }
+.board li::before { content: counter(r); width: 1.4em; text-align: right; color: var(--brown); font-size: 13px; }
+.board li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board li b { font-weight: 400; color: var(--brown); }
+.board li.me { background: rgba(96, 49, 27, .08); }
+.board-empty { margin: 4px 0 0; text-align: center; font-size: 13px; color: #4A3A30; }
 @media (max-width: 520px) { .hud { font-size: 12px; top: 12px; left: 12px; right: 12px; } .overlay { gap: 8px; padding: 8px; } .btn { padding: 9px 14px; font-size: 12px; } .overlay .small { font-size: 12px; } }
 </style>
 </head>
@@ -83,12 +100,26 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 <div class="overlay endpanel" id="end" hidden>
   <p class="big" id="end-title">You made it!</p>
   <p class="small" id="end-score"></p>
+  <form class="save" id="save" hidden>
+    <label for="pname">Put your name on the scoreboard</label>
+    <div class="save-row">
+      <input id="pname" name="name" maxlength="16" autocomplete="nickname" placeholder="Your name" required>
+      <button class="btn" id="save-btn" type="submit">Save</button>
+    </div>
+  </form>
+  <p class="small" id="save-msg" hidden></p>
   <p class="small">See you on Saturday, 1 May 2027 💍</p>
   <div class="row">
     <button class="btn" id="again" type="button">Play again</button>
     <a class="btn ghost" id="back2" href="/joy/">Back</a>
   </div>
 </div>
+
+<section class="board" id="board" hidden aria-labelledby="board-h">
+  <h2 id="board-h">Scoreboard</h2>
+  <ol id="top"></ol>
+  <p class="board-empty" id="board-empty" hidden>No scores yet. Reach Cassey to be the first!</p>
+</section>
 
 <p class="tip">Tap · Space · ↑ to jump</p>
 <a class="back" id="back" href="/joy/">← Back to main page</a>
@@ -516,6 +547,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
     document.getElementById("end-score").textContent = won
       ? "Hearts collected: " + st.hearts + (newBest ? "  (new best!)" : best ? "  ·  Best: " + best : "") + (st.bumps ? "" : "  ·  No bumps!")
       : "Cassey is still waiting under the arch. You got " + Math.round(Math.min(1, st.x / LEVEL) * 100) + "% of the way there.";
+    Board.offer(won ? { hearts: st.hearts, bumps: st.bumps } : null);
     document.getElementById("end").hidden = false;
     document.getElementById("end").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -530,6 +562,55 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   });
   document.getElementById("go").addEventListener("click", start);
   document.getElementById("again").addEventListener("click", start);
+
+  // ---------- scoreboard: top 10 hearts, kept in the "Game scores" tab of the RSVP sheet ----------
+  var Board = (function () {
+    var URL_ = "https://script.google.com/macros/s/AKfycbwXSOJmZdli3ocswMDVgi_JNOyZgGlSgbQ0cfc_VCRWqO7zB33xvcv7YidjxSD7jk_z/exec";
+    var box = document.getElementById("board"), list = document.getElementById("top"), empty = document.getElementById("board-empty");
+    var form = document.getElementById("save"), input = document.getElementById("pname"), btn = document.getElementById("save-btn");
+    var msg = document.getElementById("save-msg");
+    var top = [], run = null, mine = "";
+    try { input.value = localStorage.getItem("ymc-run-name") || ""; } catch (e) {}
+
+    function render() {
+      list.innerHTML = "";
+      top.forEach(function (s) {
+        var li = document.createElement("li"), n = document.createElement("span"), h = document.createElement("b");
+        n.textContent = s.name; h.textContent = "♥ " + s.hearts;
+        if (mine && s.name.toLowerCase() === mine.toLowerCase()) li.className = "me";
+        li.appendChild(n); li.appendChild(h); list.appendChild(li);
+      });
+      empty.hidden = top.length > 0; box.hidden = false;
+    }
+    function load() {
+      return fetch(URL_ + "?scores=1", { cache: "no-store" }).then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.top) { top = d.top; render(); } }).catch(function () {});
+    }
+    function offer(r) {
+      run = r; msg.hidden = true; btn.disabled = false;
+      form.hidden = !r;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = input.value.replace(/\s+/g, " ").trim().slice(0, 16);
+      if (!name || !run) return;
+      mine = name; btn.disabled = true;
+      try { localStorage.setItem("ymc-run-name", name); } catch (err) {}
+      var body = new URLSearchParams({ kind: "score", name: name, hearts: run.hearts, bumps: run.bumps });
+      // show it straight away; the sheet catches up a moment later
+      var at = top.findIndex(function (s) { return s.name.toLowerCase() === name.toLowerCase(); });
+      if (at < 0) top.push({ name: name, hearts: run.hearts }); else top[at].hearts = Math.max(top[at].hearts, run.hearts);
+      top.sort(function (a, b) { return b.hearts - a.hearts; }); top = top.slice(0, 10); render();
+      run = null; form.hidden = true;
+      msg.textContent = "Saved! Your best score counts on the board."; msg.hidden = false;
+      fetch(URL_, { method: "POST", mode: "no-cors", body: body })
+        .then(function () { setTimeout(load, 1500); })
+        .catch(function () { msg.textContent = "Couldn't reach the scoreboard. Check your connection and play again."; });
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    load();
+    return { offer: offer };
+  })();
 
   // first frame behind the start screen: the road with Cassey waiting far ahead
   fit(); reset(); st.x = 0; draw();
