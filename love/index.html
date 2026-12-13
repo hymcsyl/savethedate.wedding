@@ -45,13 +45,13 @@ body.closed { overflow: hidden; height: 100vh; height: 100dvh; }
 img { display: block; }
 [data-version="church"] .v-both { display: none !important; }
 /* church-only page: Dress Code moves up into the space the dinner part leaves */
-[data-version="church"] .evt { --h: 511 !important; }
+[data-version="church"] .evt { --h: 450 !important; }
 [data-version="church"] .dress { translate: 0 calc(var(--w) * -231 / var(--D)); }
 
 /* one Canva section = .s with its Canva height; one Canva element = .a placed with Canva x, y, width (and height) */
 .pg { position: relative; width: var(--w); margin: 0 auto; }
 .s { position: relative; height: calc(var(--w) * var(--h) / var(--D)); }
-.a { position: absolute; margin: 0; left: calc(var(--w) * var(--x) / var(--D)); top: calc(var(--w) * var(--y) / var(--D));
+.a { position: absolute; margin: 0; left: calc(var(--w) * var(--x) / var(--D)); top: calc(var(--w) * (var(--y) - var(--cut, 0)) / var(--D));
   width: calc(var(--w) * var(--ww) / var(--D)); }
 .a.hh { height: calc(var(--w) * var(--hh) / var(--D)); }
 .t { font-size: calc(var(--w) * var(--fs) / var(--D)); line-height: calc(var(--w) * var(--lh) / var(--D)); }
@@ -121,13 +121,12 @@ body.lb-open { overflow: hidden; }
   .env-hint { margin-top: calc(var(--wd, 100vw) * 14 / 1366); font-size: clamp(16px, 1.25vw, 24px); }
   .env-hint span { font-size: clamp(13px, 1vw, 19px); }
 }
-[data-version="church"] .evt-d { --h: 538 !important; }
+[data-version="church"] .evt-d { --h: 493 !important; }
 [data-version="church"] .dress-d { translate: 0 calc(var(--w) * -230 / var(--D)); }
 
 /* phone: the names page fills the whole screen (names centred), so the photos only come after scrolling */
 .hero { height: max(calc(var(--w) * 234 / var(--D)), 100vh); height: max(calc(var(--w) * 234 / var(--D)), 100svh); }
 .hero-in { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--w) * 234 / var(--D)); transform: translateY(-50%); }
-.hero + .s { margin-top: calc(var(--w) * -84 / var(--D)); }
 .scroll-cue { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: 14px; height: 14px; margin-left: -7px;
   border-right: 1.5px solid var(--brown); border-bottom: 1.5px solid var(--brown); transform: rotate(45deg); opacity: .55; animation: cue 1.8s ease-in-out 1.6s infinite; }
 @keyframes cue { 0%, 100% { translate: 0 0; opacity: .25; } 50% { translate: 0 8px; opacity: .7; } }
@@ -169,12 +168,12 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
   </section>
 
   <!-- Canva section 3: deer photo (380 px) -->
-  <section class="s" style="--h:380">
+  <section class="s" style="--h:278;--cut:62">
     <div class="a hh fr" style="--x:15;--y:92;--ww:346;--hh:218"><img src="../c/ph-deer.jpg" alt="Yoong Ming and Cassey with two deer, holding a sign: 好久不见，婚礼见，2027.05.01" style="object-position:50% 62%"></div>
   </section>
 
   <!-- Canva section 4: Our Story and two photos (1357 px) -->
-  <section class="s" style="--h:1357" aria-labelledby="st-h">
+  <section class="s" style="--h:1299;--cut:32" aria-labelledby="st-h">
     <h2 class="a t title" id="st-h" data-tw="99" style="--x:90;--y:58;--ww:244;--fs:105.6;--lh:105.3">Our</h2>
     <p class="a t title" data-tw="152" style="--x:90;--y:163;--ww:244;--fs:105.6;--lh:105.3" aria-hidden="true">Story</p>
     <p class="a t j" style="--x:42;--y:285;--ww:291;--fs:12.7;--lh:19">We met at church, and our very first conversation was about… how good the curry tom yam was. 🍲</p>
@@ -186,19 +185,19 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
   </section>
 
   <!-- Canva section 5: flowers and Marriage Scripture (831 px) -->
-  <section class="s" style="--h:831" aria-labelledby="sc-h">
-    <img class="a" style="--x:33;--y:70;--ww:238" src="../c/tulips.png" alt="" loading="lazy">
-    <img class="a" style="--x:314;--y:38;--ww:70" src="../c/blossom.png" alt="" loading="lazy">
-    <h2 class="a t title c" id="sc-h" data-tw="312" style="--x:-105;--y:335;--ww:586;--fs:63.3;--lh:88.7">Marriage Scripture</h2>
-    <div class="a rule" style="--x:134;--y:430;--ww:108"></div>
-    <p class="a t c" style="--x:15;--y:446;--ww:346;--fs:15.8;--lh:24.5">Submit to one another out of reverence for Christ.</p>
-    <p class="a t c" data-th="128" style="--x:15;--y:495;--ww:346;--fs:14.2;--lh:21.4"><sup>22</sup> Wives, submit yourselves to your own husbands as you do to the Lord. <sup>23</sup> For the husband is the head of the wife as Christ is the head of the church, his body, of which he is the Savior. <sup>24</sup> Now as the church submits to Christ, so also wives should submit to their husbands in everything.</p>
-    <p class="a t c" data-th="128" style="--x:15;--y:623;--ww:346;--fs:14.2;--lh:21.4"><sup>25</sup> Husbands, love your wives, just as Christ loved the church and gave himself up for her <sup>26</sup> to make her holy, cleansing her by the washing with water through the word, <sup>27</sup> and to present her to himself as a radiant church, without stain or wrinkle or any other blemish, but holy and blameless.</p>
-    <p class="a t c green ref" style="--x:15;--y:752;--ww:346;--fs:11.9;--lh:18.2">Ephesians 5:21–27</p>
+  <section class="s" style="--h:715" aria-labelledby="sc-h">
+    <img class="a" style="--x:62;--y:32;--ww:170" src="../c/tulips.png" alt="" loading="lazy">
+    <img class="a" style="--x:252;--y:44;--ww:86" src="../c/blossom.png" alt="" loading="lazy">
+    <h2 class="a t title c" id="sc-h" data-tw="312" style="--x:-105;--y:250;--ww:586;--fs:63.3;--lh:88.7">Marriage Scripture</h2>
+    <div class="a rule" style="--x:134;--y:345;--ww:108"></div>
+    <p class="a t c" style="--x:15;--y:361;--ww:346;--fs:15.8;--lh:24.5">Submit to one another out of reverence for Christ.</p>
+    <p class="a t c" data-th="128" style="--x:15;--y:410;--ww:346;--fs:14.2;--lh:21.4"><sup>22</sup> Wives, submit yourselves to your own husbands as you do to the Lord. <sup>23</sup> For the husband is the head of the wife as Christ is the head of the church, his body, of which he is the Savior. <sup>24</sup> Now as the church submits to Christ, so also wives should submit to their husbands in everything.</p>
+    <p class="a t c" data-th="128" style="--x:15;--y:538;--ww:346;--fs:14.2;--lh:21.4"><sup>25</sup> Husbands, love your wives, just as Christ loved the church and gave himself up for her <sup>26</sup> to make her holy, cleansing her by the washing with water through the word, <sup>27</sup> and to present her to himself as a radiant church, without stain or wrinkle or any other blemish, but holy and blameless.</p>
+    <p class="a t c green ref" style="--x:15;--y:667;--ww:346;--fs:11.9;--lh:18.2">Ephesians 5:21–27</p>
   </section>
 
   <!-- Canva section 6: Holy Matrimony, Dinner Reception, Dress Code (742 px) -->
-  <section class="s evt" style="--h:742">
+  <section class="s evt" style="--h:681;--cut:40">
     <h2 class="a t title c" data-tw="290" style="--x:-104;--y:56;--ww:585;--fs:63.3;--lh:88.6">Holy Matrimony</h2>
     <p class="a t c" style="--x:15;--y:148;--ww:346;--fs:12.7;--lh:17.4">As a way of honouring God and placing Him at the heart of our marriage, we will be holding our Holy Matrimony ceremony at Petaling Jaya Evangelical Free Church (PJEFC). We would be honoured to have you join us as we celebrate this special and meaningful beginning of our journey together. Further details will be shared through our RSVP link.</p>
     <div class="a rule" style="--x:134;--y:273;--ww:108"></div>
@@ -215,12 +214,12 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
   </section>
 
   <!-- Canva section 7: lake photo (380 px) -->
-  <section class="s" style="--h:380">
+  <section class="s" style="--h:278;--cut:62">
     <div class="a hh fr" style="--x:15;--y:92;--ww:346;--hh:218"><img src="../c/ph-lake.jpg" alt="Yoong Ming and Cassey sitting by a lake at dusk" loading="lazy" style="object-position:50% 84%"></div>
   </section>
 
   <!-- Canva section 8: Contact Details, buttons, kimono photo (878 px) -->
-  <section class="s ct" style="--h:878" aria-labelledby="ct-h">
+  <section class="s ct" style="--h:713;--cut:90" aria-labelledby="ct-h">
     <h2 class="a t title" id="ct-h" data-tw="295" style="--x:28;--y:123;--ww:330;--fs:84.3;--lh:65.6">Contact Details</h2>
     <p class="a t" style="--x:28;--y:218;--ww:118;--fs:13.7;--lh:19">Yoong Ming</p>
     <p class="a t" style="--x:184;--y:218;--ww:190;--fs:12.7;--lh:17.4"><a href="tel:+60109889156">(60) 10-988 9156</a><br><a href="mailto:hoyoongming@hotmail.com">hoyoongming@hotmail.com</a></p>
@@ -246,11 +245,11 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
     <p class="a t date green c" data-tw="356" style="--x:178;--y:640;--ww:1010;--fs:66.7;--lh:80">May 01, 2027</p>
   </section>
 
-  <section class="s" style="--h:768">
+  <section class="s" style="--h:656;--cut:70">
     <div class="a hh fr" style="--x:217;--y:117;--ww:893;--hh:564"><img src="../c/ph-deer.jpg" alt="Yoong Ming and Cassey with two deer, holding a sign: 好久不见，婚礼见，2027.05.01" style="object-position:50% 71%"></div>
   </section>
 
-  <section class="s" style="--h:768">
+  <section class="s" style="--h:718;--cut:20">
     <h2 class="a t title" data-tw="149" style="--x:114;--y:73;--ww:308;--fs:133.4;--lh:133">Our</h2>
     <p class="a t title" data-tw="192" style="--x:114;--y:206;--ww:308;--fs:133.4;--lh:133" aria-hidden="true">Story</p>
     <p class="a t j" style="--x:54;--y:359;--ww:368;--fs:16;--lh:24">We met at church, and our very first conversation was about… how good the curry tom yam was. 🍲</p>
@@ -261,16 +260,16 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
     <div class="a hh fr" style="--x:966;--y:222;--ww:344;--hh:358"><img src="../c/ph-selfie.jpg" alt="Yoong Ming and Cassey taking a selfie at night, Cassey holding a bouquet" loading="lazy"></div>
   </section>
 
-  <section class="s" style="--h:768">
-    <img class="a" style="--x:-32;--y:400;--ww:212" src="../c/tulips.png" alt="" loading="lazy">
+  <section class="s" style="--h:625;--cut:40">
+    <img class="a" style="--x:-32;--y:300;--ww:212" src="../c/tulips.png" alt="" loading="lazy">
     <img class="a" style="--x:1141;--y:58;--ww:182" src="../c/blossom.png" alt="" loading="lazy">
     <h2 class="a t title c" data-tw="393" style="--x:313;--y:64;--ww:740;--fs:80;--lh:112">Marriage Scripture</h2>
     <div class="a rule" style="--x:615;--y:204;--ww:136"></div>
-    <p class="a t c" data-th="217" style="--x:263;--y:242;--ww:840;--fs:20;--lh:31">Submit to one another out of reverence for Christ. Wives, submit yourselves to your own husbands as you do to the Lord. For the husband is the head of the wife as Christ is the head of the church, his body, of which he is the Savior. Now as the church submits to Christ, so also wives should submit to their husbands in everything. Husbands, love your wives, just as Christ loved the church and gave himself up for her to make her holy, cleansing her by the washing with water through the word, and to present her to himself as a radiant church, without stain or wrinkle or any other blemish, but holy and blameless.</p>
-    <p class="a t c green ref" style="--x:263;--y:459;--ww:840;--fs:15;--lh:23">Ephesians 5:21–27</p>
+    <p class="a t c" data-th="310" style="--x:263;--y:242;--ww:840;--fs:20;--lh:31">Submit to one another out of reverence for Christ.<br><sup>22</sup> Wives, submit yourselves to your own husbands as you do to the Lord. <sup>23</sup> For the husband is the head of the wife as Christ is the head of the church, his body, of which he is the Savior. <sup>24</sup> Now as the church submits to Christ, so also wives should submit to their husbands in everything.<br><sup>25</sup> Husbands, love your wives, just as Christ loved the church and gave himself up for her <sup>26</sup> to make her holy, cleansing her by the washing with water through the word, <sup>27</sup> and to present her to himself as a radiant church, without stain or wrinkle or any other blemish, but holy and blameless.</p>
+    <p class="a t c green ref" style="--x:263;--y:562;--ww:840;--fs:15;--lh:23">Ephesians 5:21–27</p>
   </section>
 
-  <section class="s evt-d" style="--h:768">
+  <section class="s evt-d" style="--h:702;--cut:45">
     <h2 class="a t title c" data-tw="366" style="--x:314;--y:71;--ww:739;--fs:80;--lh:112">Holy Matrimony</h2>
     <p class="a t c" style="--x:77;--y:188;--ww:1212;--fs:16;--lh:22">As a way of honouring God and placing Him at the heart of our marriage, we will be holding our Holy Matrimony ceremony at Petaling Jaya Evangelical Free Church (PJEFC). We would be honoured to have you join us as we celebrate this special and meaningful beginning of our journey together. Further details will be shared through our RSVP link.</p>
     <div class="a rule" style="--x:615;--y:264;--ww:136"></div>
@@ -286,11 +285,11 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
     <p class="a t c dress-d" style="--x:313;--y:681;--ww:740;--fs:16;--lh:22">We look forward to celebrating with you!</p>
   </section>
 
-  <section class="s" style="--h:768">
+  <section class="s" style="--h:656;--cut:70">
     <div class="a hh fr" style="--x:217;--y:117;--ww:893;--hh:564"><img src="../c/ph-lake.jpg" alt="Yoong Ming and Cassey sitting by a lake at dusk" loading="lazy" style="object-position:50% 89%"></div>
   </section>
 
-  <section class="s ct" style="--h:768">
+  <section class="s ct" style="--h:624;--cut:85">
     <h2 class="a t title" data-tw="373" style="--x:112;--y:155;--ww:404;--fs:106.5;--lh:82.9">Contact Details</h2>
     <p class="a t" style="--x:112;--y:284;--ww:149;--fs:17.3;--lh:24">Yoong Ming</p>
     <p class="a t" style="--x:309;--y:284;--ww:291;--fs:16;--lh:22"><a href="tel:+60109889156">(60) 10-988 9156</a><br><a href="mailto:hoyoongming@hotmail.com">hoyoongming@hotmail.com</a></p>
