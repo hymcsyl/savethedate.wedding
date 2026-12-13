@@ -43,6 +43,13 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 .snd { position: absolute; right: 14px; bottom: 14px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
   background: rgba(251, 247, 238, .92); font-size: 16px; line-height: 32px; padding: 0; cursor: pointer; }
 .snd:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+/* hold to run faster: a wide button under the game, so one thumb holds it while the other taps the game to jump */
+.dash { width: min(100%, 720px); height: 52px; border-radius: 26px; border: 1px solid var(--ink); margin-top: -4px;
+  background: rgba(251, 247, 238, .92); color: var(--ink); font: 400 13px var(--body); letter-spacing: .03em; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.dash.on { background: var(--ink); color: var(--bg); }
+.dash:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+.hud .clock { font-variant-numeric: tabular-nums; }
 .hud .lives { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; font-size: 13px; letter-spacing: 2px; }
 .hud .lives i { font-style: normal; opacity: .22; filter: grayscale(1); }
 .overlay { position: absolute; inset: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
@@ -87,15 +94,18 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   <canvas id="game" width="400" height="240" aria-label="Game: Yoong Ming runs to reach Cassey. Tap or press space to jump."></canvas>
   <button class="snd" id="snd" type="button" aria-label="Mute sound">🔊</button>
   <div class="place" id="place" aria-live="polite"></div>
-  <div class="hud" aria-hidden="true"><span>♥ <b id="hearts">0</b></span><span id="lives" class="lives">💍💍💍</span></div>
+  <div class="hud" aria-hidden="true"><span>♥ <b id="hearts">0</b></span><span class="clock">⏱ <b id="clock">0.0</b>s</span><span id="lives" class="lives">💍💍💍</span></div>
 
   <div class="overlay" id="start">
     <p class="big">Help Yoong Ming reach his bride!</p>
-    <p class="small">Tap the screen or press Space to jump. Collect hearts ♥ and bowls of curry tom yam 🍲 on the way. You have 3 rings 💍: bump into 3 things and it's game over!</p>
+    <p class="small">Tap the screen or press Space to jump. Hold the button under the game (or the → key) to run faster. Collect hearts ♥ and bowls of curry tom yam 🍲 on the way. You have 3 rings 💍: bump into 3 things and it's game over!</p>
+    <p class="small">Most hearts wins. Same hearts? The faster time ranks higher.</p>
     <div class="row"><button class="btn" id="go" type="button">Start</button></div>
   </div>
 
 </div>
+
+<button class="dash" id="dash" type="button" aria-label="Hold to run faster">» Hold to run faster</button>
 
 <div class="overlay endpanel" id="end" hidden>
   <p class="big" id="end-title">You made it!</p>
@@ -121,13 +131,13 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   <p class="board-empty" id="board-empty" hidden>No scores yet. Reach Cassey to be the first!</p>
 </section>
 
-<p class="tip">Tap · Space · ↑ to jump</p>
+<p class="tip">Tap · Space · ↑ to jump &nbsp;·&nbsp; Hold the button or → to run faster</p>
 <a class="back" id="back" href="/joy/">← Back to main page</a>
 
 <script>
 (function () {
   "use strict";
-  var cv = document.getElementById("game"), ctx = cv.getContext("2d");
+  var cv = document.getElementById("game"), ctx = cv.getContext("2d"), clockEl = document.getElementById("clock");
   var W = 400, H = 240, GROUND = 200, P = 2;           // logical size, ground line, pixel size for sprites
 
   // ---------- back links go to whichever save-the-date the guest came from ----------
@@ -235,7 +245,11 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
     { rows: CASE, px: 3, w: 27, h: 27, label: "suitcase" },
     { rows: DEER, px: 3, w: 42, h: 33, label: "deer" }];
   var st, obs, items, clouds, pops, last = 0, raf = 0, running = false;
-  var best = 0; try { best = +localStorage.getItem("ymc-run-best") || 0; } catch (e) {}
+  var best = 0, bestT = 0; try { best = +localStorage.getItem("ymc-run-best") || 0; bestT = +localStorage.getItem("ymc-run-best-t") || 0; } catch (e) {}
+  var dash = false;                                      // held: run faster
+  // more hearts wins; same hearts, the faster time (no time counts as slowest)
+  function better(h1, t1, h2, t2) { return h1 !== h2 ? h1 > h2 : (t1 || 1e9) < (t2 || 1e9); }
+  function secs(t) { return (Math.round(t * 10) / 10).toFixed(1) + "s"; }
   // ---------- sound: a little 8-bit tune and effects, made in the browser (no audio files) ----------
   var Snd = (function () {
     var ac = null, master = null, musicBus = null, on = true, timer = null, nextT = 0, stepN = 0;
@@ -297,7 +311,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   }
 
   function reset() {
-    st = { x: 0, speed: 165, y: GROUND, vy: 0, onGround: true, t: 0, hearts: 0, bumps: 0, lives: LIVES, slow: 0, inv: 0, phase: "run", walk: 0, endT: 0 };
+    st = { x: 0, speed: 165, y: GROUND, vy: 0, onGround: true, t: 0, hearts: 0, bumps: 0, lives: LIVES, slow: 0, inv: 0, phase: "run", walk: 0, endT: 0, runT: 0 };
     obs = []; items = []; pops = [];
     clouds = []; for (var i = 0; i < 5; i++) clouds.push({ x: Math.random() * W, y: 18 + Math.random() * 60, s: .15 + Math.random() * .2 });
     // obstacles and pickups along the road, none in the last stretch before Cassey
@@ -475,7 +489,8 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   function step(dt) {
     st.t += dt;
     if (st.phase === "run") {
-      var target = Math.min(235, 165 + st.x / 80);
+      var target = Math.min(235, 165 + st.x / 80) * (dash ? 1.6 : 1);
+      st.runT += dt; clockEl.textContent = st.runT.toFixed(1);
       st.speed += ((st.slow > 0 ? target * .35 : target) - st.speed) * Math.min(1, dt * 4);
       st.x += st.speed * dt;
       st.slow = Math.max(0, st.slow - dt); st.inv = Math.max(0, st.inv - dt);
@@ -533,7 +548,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   }
 
   function start() {
-    reset(); showLives(); document.getElementById("hearts").textContent = "0";
+    reset(); showLives(); document.getElementById("hearts").textContent = "0"; clockEl.textContent = "0.0";
     document.getElementById("start").hidden = true; document.getElementById("end").hidden = true;
     running = true; cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop);
     Snd.stopMusic(); Snd.startMusic();
@@ -541,20 +556,35 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   }
   function finish(won) {
     running = false;
-    var newBest = won && st.hearts > best;
-    if (newBest) { best = st.hearts; try { localStorage.setItem("ymc-run-best", best); } catch (e) {} }
+    var t = Math.round(st.runT * 10) / 10;
+    var newBest = won && better(st.hearts, t, best, bestT);
+    if (newBest) { best = st.hearts; bestT = t; try { localStorage.setItem("ymc-run-best", best); localStorage.setItem("ymc-run-best-t", bestT); } catch (e) {} }
+    setDash(false);
     document.getElementById("end-title").textContent = won ? "You made it!" : "Oh no! Try again";
     document.getElementById("end-score").textContent = won
-      ? "Hearts collected: " + st.hearts + (newBest ? "  (new best!)" : best ? "  ·  Best: " + best : "") + (st.bumps ? "" : "  ·  No bumps!")
+      ? "Hearts: " + st.hearts + "  ·  Time: " + secs(t) + (newBest ? "  (new best!)" : best ? "  ·  Best: " + best + (bestT ? " in " + secs(bestT) : "") : "") + (st.bumps ? "" : "  ·  No bumps!")
       : "Cassey is still waiting under the arch. You got " + Math.round(Math.min(1, st.x / LEVEL) * 100) + "% of the way there.";
-    Board.offer(won ? { hearts: st.hearts, bumps: st.bumps } : null);
+    Board.offer(won ? { hearts: st.hearts, bumps: st.bumps, time: t } : null);
     document.getElementById("end").hidden = false;
     document.getElementById("end").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   // ---------- controls: tap, click, space, up arrow ----------
   cv.addEventListener("pointerdown", function (e) { e.preventDefault(); jump(); });
+  // hold "» Faster" (or the right arrow / D key) to run faster; works with one thumb on it and the other tapping to jump
+  var dashBtn = document.getElementById("dash");
+  function setDash(v) { dash = v; dashBtn.classList.toggle("on", v); }
+  dashBtn.addEventListener("pointerdown", function (e) {
+    e.preventDefault(); e.stopPropagation(); setDash(true);
+    try { dashBtn.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { dashBtn.addEventListener(n, function () { setDash(false); }); });
+  dashBtn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  dashBtn.addEventListener("click", function (e) { e.preventDefault(); });
+  window.addEventListener("blur", function () { setDash(false); });
+  document.addEventListener("keyup", function (e) { if (e.code === "ArrowRight" || e.key === "d" || e.key === "D") setDash(false); });
   document.addEventListener("keydown", function (e) {
+    if ((e.code === "ArrowRight" || e.key === "d" || e.key === "D") && running) { e.preventDefault(); setDash(true); return; }
     if (e.code === "Space" || e.code === "ArrowUp" || e.key === "w") {
       if (running) { e.preventDefault(); jump(); }
       else if (!document.getElementById("start").hidden) { e.preventDefault(); start(); }
@@ -576,7 +606,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
       list.innerHTML = "";
       top.forEach(function (s) {
         var li = document.createElement("li"), n = document.createElement("span"), h = document.createElement("b");
-        n.textContent = s.name; h.textContent = "♥ " + s.hearts;
+        n.textContent = s.name; h.textContent = "♥ " + s.hearts + (s.time ? "  ·  " + secs(s.time) : "");
         if (mine && s.name.toLowerCase() === mine.toLowerCase()) li.className = "me";
         li.appendChild(n); li.appendChild(h); list.appendChild(li);
       });
@@ -596,11 +626,13 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
       if (!name || !run) return;
       mine = name; btn.disabled = true;
       try { localStorage.setItem("ymc-run-name", name); } catch (err) {}
-      var body = new URLSearchParams({ kind: "score", name: name, hearts: run.hearts, bumps: run.bumps });
+      var body = new URLSearchParams({ kind: "score", name: name, hearts: run.hearts, bumps: run.bumps, time: run.time });
       // show it straight away; the sheet catches up a moment later
       var at = top.findIndex(function (s) { return s.name.toLowerCase() === name.toLowerCase(); });
-      if (at < 0) top.push({ name: name, hearts: run.hearts }); else top[at].hearts = Math.max(top[at].hearts, run.hearts);
-      top.sort(function (a, b) { return b.hearts - a.hearts; }); top = top.slice(0, 10); render();
+      var mineRun = { name: name, hearts: run.hearts, time: run.time };
+      if (at < 0) top.push(mineRun); else if (better(run.hearts, run.time, top[at].hearts, top[at].time)) top[at] = mineRun;
+      top.sort(function (a, b) { return better(a.hearts, a.time, b.hearts, b.time) ? -1 : better(b.hearts, b.time, a.hearts, a.time) ? 1 : 0; });
+      top = top.slice(0, 10); render();
       run = null; form.hidden = true;
       msg.textContent = "Saved! Your best score counts on the board."; msg.hidden = false;
       fetch(URL_, { method: "POST", mode: "no-cors", body: body })
