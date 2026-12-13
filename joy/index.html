@@ -180,7 +180,7 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
     <p class="a t j" style="--x:42;--y:285;--ww:291;--fs:12.7;--lh:19">We met at church, and our very first conversation was about… how good the curry tom yam was. 🍲</p>
     <p class="a t j" style="--x:42;--y:323;--ww:291;--fs:12.7;--lh:19">Our first date was a walk in the park, just walking and talking. That one conversation turned into many more, and many more good meals together.</p>
     <p class="a t j" style="--x:42;--y:399;--ww:291;--fs:12.7;--lh:19">Then came the proposal. Cassey thought she was going on a girls' trip, until Yoong Ming suddenly appeared to surprise her. 💍</p>
-    <p class="a t j" style="--x:42;--y:475;--ww:291;--fs:12.7;--lh:19"><span class="together-days">1,396</span> days together and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
+    <p class="a t j" style="--x:42;--y:475;--ww:291;--fs:12.7;--lh:19"><span class="together-days">1,397</span> days together and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
     <div class="a hh fr" style="--x:23;--y:564;--ww:330;--hh:436"><img src="../c/ph-proposal.jpg" alt="Yoong Ming and Cassey at the proposal, with flowers and balloons" loading="lazy" style="object-position:50% 50%"></div>
     <div class="a hh fr" style="--x:52;--y:1016;--ww:272;--hh:283"><img src="../c/ph-selfie.jpg" alt="Yoong Ming and Cassey taking a selfie at night, Cassey holding a bouquet" loading="lazy" style="object-position:50% 50%"></div>
   </section>
@@ -256,7 +256,7 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
     <p class="a t j" style="--x:54;--y:359;--ww:368;--fs:16;--lh:24">We met at church, and our very first conversation was about… how good the curry tom yam was. 🍲</p>
     <p class="a t j" style="--x:54;--y:407;--ww:368;--fs:16;--lh:24">Our first date was a walk in the park, just walking and talking. That one conversation turned into many more, and many more good meals together.</p>
     <p class="a t j" style="--x:54;--y:503;--ww:368;--fs:16;--lh:24">Then came the proposal. Cassey thought she was going on a girls' trip, until Yoong Ming suddenly appeared to surprise her. 💍</p>
-    <p class="a t j" style="--x:54;--y:599;--ww:368;--fs:16;--lh:24"><span class="together-days">1,396</span> days together and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
+    <p class="a t j" style="--x:54;--y:599;--ww:368;--fs:16;--lh:24"><span class="together-days">1,397</span> days together and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
     <div class="a hh fr" style="--x:474;--y:125;--ww:417;--hh:551"><img src="../c/ph-proposal.jpg" alt="Yoong Ming and Cassey at the proposal, with flowers and balloons" loading="lazy"></div>
     <div class="a hh fr" style="--x:966;--y:222;--ww:344;--hh:358"><img src="../c/ph-selfie.jpg" alt="Yoong Ming and Cassey taking a selfie at night, Cassey holding a bouquet" loading="lazy"></div>
   </section>
@@ -330,9 +330,6 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
     + "&location=" + encodeURIComponent("PJEFC, Petaling Jaya");
   document.querySelectorAll(".cal").forEach(function (a) { a.href = calUrl; });
 
-  // days together, counted from 27 Feb 2023
-  var together = Math.floor((Date.now() - Date.UTC(2023, 1, 26, 16)) / 86400000);
-  document.querySelectorAll(".together-days").forEach(function (el) { el.textContent = together.toLocaleString("en-US"); });
 
   // open the envelope: it sinks and fades while the names page comes up out of it, then the page scrolls freely
   var opened = false;
