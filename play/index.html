@@ -5,19 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Run to Cassey · Yoong Ming &amp; Cassey</title>
 <meta name="description" content="A little game while you wait for 1 May 2027: help Yoong Ming reach his bride.">
-<meta property="og:title" content="Run to Cassey · 帮勇明找到新娘">
+<meta property="og:title" content="Run to Cassey · Yoong Ming &amp; Cassey">
 <meta property="og:description" content="A little game while you wait for 1 May 2027.">
 <meta property="og:image" content="https://savethedate.yoongmingandcassey.com/card.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&family=Press+Start+2P&display=swap">
 <style>
 /* Mini game page: same cream paper, script titles and ink lines as the Canva save-the-date. The game is one canvas in chunky pixels. */
 @font-face { font-family: "YC Title"; src: url("/fonts/title-script.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "YC Body"; src: url("/fonts/body-marcellus.woff2") format("woff2"); font-display: swap; }
 :root { --bg: #FBF7EE; --ink: #222222; --brown: #60311B; --green: #2F4A30; --line: rgba(34,34,34,.35);
   --title: "YC Title", "Pinyon Script", "Segoe Script", cursive; --body: "YC Body", "Marcellus", Georgia, serif;
-  --zh: "Noto Serif SC", "Microsoft YaHei", serif; --px: "Press Start 2P", "Courier New", monospace; }
+  --px: "YC Body", "Marcellus", Georgia, serif; }
 * { box-sizing: border-box; }
 html { background: var(--bg); overflow-x: hidden; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink); font-family: var(--body); background: var(--bg);
@@ -31,13 +28,12 @@ body::before { left: -8px; top: -8px; }
 body::after { right: -8px; bottom: -8px; transform: rotate(180deg); }
 body > * { position: relative; z-index: 1; }
 h1 { margin: 0; font: 400 clamp(40px, 11vw, 58px)/1 var(--title); color: var(--ink); text-align: center; }
-h1 small { display: block; margin-top: 8px; font: 400 14px var(--zh); letter-spacing: .18em; color: var(--brown); }
 .frame { position: relative; width: min(100%, 720px); padding: 8px; background: #FFFDF8;
   border: 1px solid var(--ink); outline: 1px solid var(--line); outline-offset: 4px; box-shadow: 0 14px 30px -18px rgba(60,40,20,.45); }
 canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges;
   touch-action: manipulation; cursor: pointer; background: #F6EEDD; }
 .hud { position: absolute; left: 16px; right: 16px; top: 14px; display: flex; justify-content: space-between; align-items: center;
-  font: 10px/1 var(--px); color: var(--ink); pointer-events: none; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+  font: 14px/1 var(--px); letter-spacing: .03em; color: var(--ink); pointer-events: none; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
 .hud b { font-weight: 400; color: var(--brown); }
 .place { position: absolute; left: 50%; top: 38px; transform: translate(-50%, -6px); max-width: calc(100% - 40px); padding: 5px 12px;
   background: rgba(251, 247, 238, .95); border: 1px solid var(--line); color: var(--ink); font: 400 12px/1.3 var(--body); text-align: center;
@@ -56,7 +52,6 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 .endpanel { position: static; inset: auto; width: min(100%, 720px); background: rgba(255, 253, 248, .9); border: 1px solid var(--line); padding: 14px 12px; }
 .overlay p { margin: 0; line-height: 1.5; }
 .overlay .big { font: 400 clamp(24px, 6.5vw, 38px)/1.1 var(--title); color: var(--ink); }
-.overlay .zh { font: 400 14px var(--zh); color: var(--brown); letter-spacing: .1em; }
 .overlay .small { font-size: 13px; color: #4A3A30; }
 .btn { appearance: none; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 0;
   font: 400 13px var(--body); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; text-decoration: none; display: inline-block; }
@@ -64,13 +59,12 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 .btn:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
 .tip { margin: 0; font-size: 13px; color: #4A3A30; text-align: center; }
-.tip span { font-family: var(--zh); }
 .back { color: var(--brown); font-size: 14px; }
-@media (max-width: 520px) { .hud { font-size: 8px; top: 12px; left: 12px; right: 12px; } .overlay { gap: 8px; padding: 8px; } .btn { padding: 9px 14px; font-size: 12px; } .overlay .small { font-size: 12px; } }
+@media (max-width: 520px) { .hud { font-size: 12px; top: 12px; left: 12px; right: 12px; } .overlay { gap: 8px; padding: 8px; } .btn { padding: 9px 14px; font-size: 12px; } .overlay .small { font-size: 12px; } }
 </style>
 </head>
 <body>
-<h1>Run to Cassey<small>帮勇明找到新娘</small></h1>
+<h1>Run to Cassey</h1>
 
 <div class="frame">
   <canvas id="game" width="400" height="240" aria-label="Game: Yoong Ming runs to reach Cassey. Tap or press space to jump."></canvas>
@@ -80,27 +74,24 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
 
   <div class="overlay" id="start">
     <p class="big">Help Yoong Ming reach his bride!</p>
-    <p class="zh">帮勇明赶到新娘身边！</p>
-    <p class="small">Tap the screen or press Space to jump. Collect hearts ♥ and bowls of curry tom yam 🍲 on the way. You have 3 rings 💍: bump into 3 things and it's game over!<br><span style="font-family:var(--zh)">点击屏幕或按空格键跳跃，沿路收集爱心和咖喱冬炎汤。碰到3次就要重来哦！</span></p>
-    <div class="row"><button class="btn" id="go" type="button">Start · 开始</button></div>
+    <p class="small">Tap the screen or press Space to jump. Collect hearts ♥ and bowls of curry tom yam 🍲 on the way. You have 3 rings 💍: bump into 3 things and it's game over!</p>
+    <div class="row"><button class="btn" id="go" type="button">Start</button></div>
   </div>
 
 </div>
 
 <div class="overlay endpanel" id="end" hidden>
   <p class="big" id="end-title">You made it!</p>
-  <p class="zh" id="end-zh">你成功了！</p>
   <p class="small" id="end-score"></p>
-  <p class="zh">2027年5月1日 · 婚礼见</p>
   <p class="small">See you on Saturday, 1 May 2027 💍</p>
   <div class="row">
-    <button class="btn" id="again" type="button">Play again · 再玩一次</button>
-    <a class="btn ghost" id="back2" href="/joy/">Back · 返回</a>
+    <button class="btn" id="again" type="button">Play again</button>
+    <a class="btn ghost" id="back2" href="/joy/">Back</a>
   </div>
 </div>
 
-<p class="tip">Tap · Space · ↑ to jump <span>· 点击跳跃</span></p>
-<a class="back" id="back" href="/joy/">← Back to the save-the-date · 返回</a>
+<p class="tip">Tap · Space · ↑ to jump</p>
+<a class="back" id="back" href="/joy/">← Back to main page</a>
 
 <script>
 (function () {
@@ -320,7 +311,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   }
   // ---------- places from our story along the way (simple pixel buildings, not exact copies) ----------
   function label(text, cx, y, bg, fg) {
-    ctx.font = "6px 'Press Start 2P', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "600 8px 'YC Body', Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     var w = Math.ceil(ctx.measureText(text).width) + 8;
     ctx.fillStyle = bg || "#FFF8EC"; ctx.fillRect(Math.round(cx - w / 2), y - 5, w, 10);
     ctx.fillStyle = fg || "#222222"; ctx.fillText(text, Math.round(cx), y + 1);
@@ -355,7 +346,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
     ctx.fillStyle = body; ctx.fillRect(x, b - 74, 124, 74);
     windows(x + 6, b - 60, 7, 4, 12, 8, 4, 5, glass);
     ctx.fillStyle = band; ctx.fillRect(x - 3, b - 84, 130, 12);
-    ctx.font = "6px 'Press Start 2P', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = bandText; ctx.fillText(name, x + 62, b - 77);
+    ctx.font = "600 8px 'YC Body', Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = bandText; ctx.fillText(name, x + 62, b - 77);
     ctx.fillStyle = "#3E4A55"; ctx.fillRect(x + 50, b - 16, 24, 16); ctx.fillStyle = "#9CC6D9"; ctx.fillRect(x + 52, b - 14, 9, 14); ctx.fillRect(x + 63, b - 14, 9, 14);
   }
   function putrajaya(x) {                                // Putrajaya: lake with a long arched bridge
@@ -379,12 +370,12 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
   }
   // world positions are in "landmark space" (they slide past a little slower than the road, like the hills)
   var PLACES = [
-    { x: 430, w: 75, draw: church, cap: "📍 CEFC, where we first met · 我们相识的教会" },
-    { x: 1130, w: 140, draw: uni, cap: "📍 University of Nottingham, Cassey's uni · 泳霖的大学" },
-    { x: 1830, w: 124, draw: function (x) { mall(x, "SUNWAY VELOCITY", "#E9EEF1", "#5FA8B8", "#F08A24", "#FFFFFF"); }, cap: "📍 Sunway Velocity, our hang-out spot · 我们常去的商场" },
-    { x: 2530, w: 124, draw: function (x) { mall(x, "MID VALLEY", "#EFE3CF", "#7FA3C8", "#1F4E8C", "#FFFFFF"); }, cap: "📍 Mid Valley, more makan & shopping · 吃喝逛街" },
-    { x: 3230, w: 160, draw: putrajaya, cap: "📍 Putrajaya, park dates · 布城公园约会" },
-    { x: 3930, w: 150, draw: titiwangsa, cap: "📍 Titiwangsa, lakeside walks · 蒂蒂旺沙湖边散步" }];
+    { x: 430, w: 75, draw: church, cap: "📍 CEFC, where we first met" },
+    { x: 1130, w: 140, draw: uni, cap: "📍 University of Nottingham, Cassey's uni" },
+    { x: 1830, w: 124, draw: function (x) { mall(x, "SUNWAY VELOCITY", "#E9EEF1", "#5FA8B8", "#F08A24", "#FFFFFF"); }, cap: "📍 Sunway Velocity, our hang-out spot" },
+    { x: 2530, w: 124, draw: function (x) { mall(x, "MID VALLEY", "#EFE3CF", "#7FA3C8", "#1F4E8C", "#FFFFFF"); }, cap: "📍 Mid Valley, more makan & shopping" },
+    { x: 3230, w: 160, draw: putrajaya, cap: "📍 Putrajaya, park dates" },
+    { x: 3930, w: 150, draw: titiwangsa, cap: "📍 Titiwangsa, lakeside walks" }];
   var PAR = .8, placeEl = document.getElementById("place"), placeNow = -1;
   function drawPlaces(cam) {
     PLACES.forEach(function (p) { var sx = Math.round(p.x - cam * PAR); if (sx > -p.w - 40 && sx < W + 40) p.draw(sx); });
@@ -435,7 +426,7 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
     // floating texts and hearts
     pops.forEach(function (p) {
       ctx.globalAlpha = Math.max(0, 1 - p.age / p.life);
-      if (p.heart) sprite(HEART, p.x, p.y, 2); else { ctx.fillStyle = p.color; ctx.font = "8px 'Press Start 2P', monospace"; ctx.textAlign = "center"; ctx.fillText(p.text, p.x, p.y); }
+      if (p.heart) sprite(HEART, p.x, p.y, 2); else { ctx.fillStyle = p.color; ctx.font = "11px 'YC Body', Georgia, serif"; ctx.textAlign = "center"; ctx.fillText(p.text, p.x, p.y); }
       ctx.globalAlpha = 1;
     });
     // progress bar: Yoong Ming moving toward Cassey
@@ -522,9 +513,8 @@ canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; 
     var newBest = won && st.hearts > best;
     if (newBest) { best = st.hearts; try { localStorage.setItem("ymc-run-best", best); } catch (e) {} }
     document.getElementById("end-title").textContent = won ? "You made it!" : "Oh no! Try again";
-    document.getElementById("end-zh").textContent = won ? "你成功了！" : "哎呀，再试一次！新娘还在等你！";
     document.getElementById("end-score").textContent = won
-      ? "Hearts collected · 爱心: " + st.hearts + (newBest ? "  (new best!)" : best ? "  ·  Best · 最高: " + best : "") + (st.bumps ? "" : "  ·  No bumps! 完美！")
+      ? "Hearts collected: " + st.hearts + (newBest ? "  (new best!)" : best ? "  ·  Best: " + best : "") + (st.bumps ? "" : "  ·  No bumps!")
       : "Cassey is still waiting under the arch. You got " + Math.round(Math.min(1, st.x / LEVEL) * 100) + "% of the way there.";
     document.getElementById("end").hidden = false;
     document.getElementById("end").scrollIntoView({ behavior: "smooth", block: "nearest" });
