@@ -61,6 +61,8 @@ img { display: block; }
 .flip-y { transform: scaleY(-1); }
 .flip-xy { transform: scale(-1, -1); }
 .names { font-family: var(--names); color: var(--brown); white-space: nowrap; }
+/* her Canva design tilts the names */
+.slant { rotate: -9.5deg; }
 .green { color: var(--green); }
 .caps { font-family: var(--body); text-transform: uppercase; letter-spacing: .02em; }
 .date { font-family: var(--serif); font-style: italic; font-weight: 700; }
@@ -127,8 +129,8 @@ body.lb-open { overflow: hidden; }
 [data-version="church"] .dress-d { translate: 0 calc(var(--w) * -230 / var(--D)); }
 
 /* phone: the names page fills the whole screen (names centred), so the photos only come after scrolling */
-.hero { height: max(calc(var(--w) * 234 / var(--D)), 100vh); height: max(calc(var(--w) * 234 / var(--D)), 100svh); }
-.hero-in { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--w) * 234 / var(--D)); transform: translateY(-50%); }
+.hero { height: max(calc(var(--w) * 490 / var(--D)), 100vh); height: max(calc(var(--w) * 490 / var(--D)), 100svh); }
+.hero-in { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--w) * 490 / var(--D)); transform: translateY(-50%); }
 .scroll-cue { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: 14px; height: 14px; margin-left: -7px;
   border-right: 1.5px solid var(--brown); border-bottom: 1.5px solid var(--brown); transform: rotate(45deg); opacity: .55; animation: cue 1.8s ease-in-out 1.6s infinite; }
 @keyframes cue { 0%, 100% { translate: 0 0; opacity: .25; } 50% { translate: 0 8px; opacity: .7; } }
@@ -153,18 +155,16 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
 </div>
 
 <main class="pg pg-m">
-  <!-- Canva section 2: names in the flower frame (234 px) -->
-  <section class="s hero" style="--h:234" aria-label="Yoong Ming and Cassey, save the date, 1 May 2027">
+  <!-- Canva section 3: names between the wildflower and the hibiscus (her update of 16 Dec 2026) -->
+  <section class="s hero" style="--h:490" aria-label="Yoong Ming and Cassey, save the date, 1 May 2027">
    <div class="hero-in">
-    <img class="a flip-xy" style="--x:15;--y:23;--ww:104" src="../c/floral-corner.png" alt="">
-    <img class="a flip-y" style="--x:257;--y:23;--ww:104" src="../c/floral-corner.png" alt="">
-    <img class="a flip-x" style="--x:15;--y:108;--ww:97" src="../c/floral-corner.png" alt="">
-    <img class="a" style="--x:264;--y:108;--ww:97" src="../c/floral-corner.png" alt="">
-    <h1 class="a t names" style="--x:88;--y:31;--ww:249;--fs:34.8;--lh:70;margin:0;font-weight:400">Yoong Ming</h1>
-    <p class="a t names" style="--x:179;--y:84;--ww:48;--fs:40.2;--lh:38" aria-hidden="true">&amp;</p>
-    <p class="a t names c" style="--x:95;--y:101;--ww:196;--fs:35;--lh:61">Cassey</p>
-    <p class="a t caps green c" style="--x:58;--y:163;--ww:270;--fs:16;--lh:19.2">Save the Date:</p>
-    <p class="a t date green c" style="--x:53;--y:186;--ww:270;--fs:17.8;--lh:21.4">May 01, 2027</p>
+    <img class="a" style="--x:15;--y:77;--ww:93" src="../c/wildflower.png" alt="">
+    <img class="a" style="--x:68;--y:248;--ww:240" src="../c/hibiscus.png" alt="">
+    <h1 class="a t names c slant" data-tw="254" style="--x:62;--y:5;--ww:340;--fs:34.8;--lh:76;margin:0;font-weight:400">Yoong Ming</h1>
+    <p class="a t names c slant" data-tw="24" style="--x:206;--y:60;--ww:80;--fs:24;--lh:44" aria-hidden="true">&amp;</p>
+    <p class="a t names c slant" data-tw="115" style="--x:149;--y:86;--ww:200;--fs:35;--lh:76">Cassey</p>
+    <p class="a t caps green c" data-tw="177" style="--x:115;--y:168;--ww:260;--fs:16;--lh:19.2">Save the Date:</p>
+    <p class="a t date green c" data-tw="135" style="--x:113;--y:200;--ww:260;--fs:17.8;--lh:21.4">May 01, 2027</p>
    </div>
     <span class="scroll-cue" aria-hidden="true"></span>
   </section>
@@ -236,15 +236,13 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
 <!-- laptop / PC layout: the Canva desktop design, each section 1366 x 768 -->
 <main class="pg pg-d">
   <section class="s" style="--h:768" aria-label="Yoong Ming and Cassey, save the date, 1 May 2027">
-    <img class="a flip-xy" style="--x:35;--y:29;--ww:389" src="../c/floral-corner.png" alt="">
-    <img class="a flip-y" style="--x:941;--y:29;--ww:389" src="../c/floral-corner.png" alt="">
-    <img class="a flip-x" style="--x:35;--y:349;--ww:363" src="../c/floral-corner.png" alt="">
-    <img class="a" style="--x:968;--y:349;--ww:363" src="../c/floral-corner.png" alt="">
-    <p class="a t names" data-tw="706" style="--x:303;--y:65;--ww:800;--fs:130.2;--lh:287">Yoong Ming</p>
-    <p class="a t names" data-tw="112" style="--x:655;--y:236;--ww:200;--fs:150.6;--lh:201" aria-hidden="true">&amp;</p>
-    <p class="a t names" data-tw="341" style="--x:532;--y:324;--ww:420;--fs:130.9;--lh:226">Cassey</p>
-    <p class="a t caps green c" data-tw="496" style="--x:196;--y:553;--ww:1010;--fs:60;--lh:72">Save the Date:</p>
-    <p class="a t date green c" data-tw="356" style="--x:178;--y:640;--ww:1010;--fs:66.7;--lh:80">May 01, 2027</p>
+    <img class="a" style="--x:69;--y:237;--ww:254" src="../c/wildflower.png" alt="">
+    <img class="a" style="--x:1036;--y:131;--ww:303" src="../c/hibiscus.png" alt="">
+    <p class="a t names c slant" data-tw="687" style="--x:203;--y:124;--ww:900;--fs:130;--lh:200">Yoong Ming</p>
+    <p class="a t names c slant" data-tw="63" style="--x:593;--y:277;--ww:200;--fs:87;--lh:120" aria-hidden="true">&amp;</p>
+    <p class="a t names c slant" data-tw="316" style="--x:449;--y:340;--ww:500;--fs:130;--lh:200">Cassey</p>
+    <p class="a t caps green c" data-tw="475" style="--x:187;--y:551;--ww:1010;--fs:60;--lh:72">Save the Date:</p>
+    <p class="a t date green c" data-tw="363" style="--x:179;--y:642;--ww:1010;--fs:66.7;--lh:80">May 01, 2027</p>
   </section>
 
   <section class="s" style="--h:656;--cut:70">
