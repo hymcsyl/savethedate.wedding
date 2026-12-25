@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Save the Date · Yoong Ming &amp; Cassey</title>
+<meta name="description" content="Yoong Ming &amp; Cassey are getting married. Saturday, 1 May 2027 · Rama V, Kuala Lumpur.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Save the Date · Yoong Ming &amp; Cassey">
+<meta property="og:description" content="Saturday, 1 May 2027 · Rama V, Kuala Lumpur. Tap to open your save-the-date · 点击打开电子喜帖">
+<meta property="og:image" content="https://savethedate.yoongmingandcassey.com/peace/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="1120">
+<meta property="og:url" content="https://savethedate.yoongmingandcassey.com/peace/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF7EE">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23B8706A'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23FBF7EE'%3EY%26amp;C%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../c/envelope.png" as="image">
+<style>
+/* Save-the-date copied from the couple's Canva design (mobile layout, 376 px wide), 13 Dec 2026.
+   Every element sits at the same place and size as in Canva: positions are Canva pixels (x, y, width,
+   font size, line height) scaled to the screen width with --w. Fonts are free look-alikes of the Canva fonts
+   (Canva fonts can't be used outside Canva). The envelope (Canva page 1) opens to the names page.
+   Previous versions are in backups\ (canva-v1-2026-12-13.html, invitation-style-2026-12-12, ...). */
+@font-face { font-family: "YC Title"; src: url("/fonts/title-script.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "YC Names"; src: url("/fonts/great-vibes-latin.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "YC Body"; src: url("/fonts/body-marcellus.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "YC Serif"; src: url("/fonts/text-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
+:root {
+  --bg: #FBF7EE; --ink: #222222; --brown: #60311B; --green: #2F4A30;
+  --title: "YC Title", "Pinyon Script", "Segoe Script", cursive;
+  --names: "YC Names", "Great Vibes", "Segoe Script", cursive;
+  --body: "YC Body", "Marcellus", Georgia, serif;
+  --serif: "YC Serif", "Playfair Display", Georgia, serif;
+  --zh: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  --w: min(100vw, 480px);          /* the Canva phone page is 376 px wide; everything scales with this */
+  --D: 376;                        /* design width: 376 on phones, 1366 for the laptop layout */
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); overflow-x: hidden; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent; }
+body.closed { overflow: hidden; height: 100vh; height: 100dvh; }
+img { display: block; }
+[data-version="church"] .v-both { display: none !important; }
+/* church-only page: Dress Code moves up into the space the dinner part leaves */
+[data-version="church"] .evt { --h: 450 !important; }
+[data-version="church"] .dress { translate: 0 calc(var(--w) * -231 / var(--D)); }
+/* dinner-only page (/peace/): the church part is removed by the build script, the dinner part and Dress Code move up */
+[data-version="dinner"] .evt { --h: 450 !important; }
+[data-version="dinner"] .evt .v-both > *, [data-version="dinner"] .dress { translate: 0 calc(var(--w) * -231 / var(--D)); }
+
+/* one Canva section = .s with its Canva height; one Canva element = .a placed with Canva x, y, width (and height) */
+.pg { position: relative; width: var(--w); margin: 0 auto; }
+.s { position: relative; height: calc(var(--w) * var(--h) / var(--D)); }
+.a { position: absolute; margin: 0; left: calc(var(--w) * var(--x) / var(--D)); top: calc(var(--w) * (var(--y) - var(--cut, 0)) / var(--D));
+  width: calc(var(--w) * var(--ww) / var(--D)); }
+.a.hh { height: calc(var(--w) * var(--hh) / var(--D)); }
+.t { font-size: calc(var(--w) * var(--fs) / var(--D)); line-height: calc(var(--w) * var(--lh) / var(--D)); }
+.fr { overflow: hidden; }
+.fr img { width: 100%; height: 100%; object-fit: cover; }
+.flip-x { transform: scaleX(-1); }
+.flip-y { transform: scaleY(-1); }
+.flip-xy { transform: scale(-1, -1); }
+.names { font-family: var(--names); color: var(--brown); white-space: nowrap; }
+/* her Canva design tilts the names */
+.slant { rotate: -9.5deg; }
+.green { color: var(--green); }
+.caps { font-family: var(--body); text-transform: uppercase; letter-spacing: .02em; }
+.date { font-family: var(--serif); font-style: italic; font-weight: 700; }
+.title { font-family: var(--title); font-weight: 400; color: var(--ink); white-space: nowrap; }
+.c { text-align: center; }
+.j { text-align: justify; }
+.p + .p { margin-top: 0; }
+.ref { display: block; font-size: .75em; line-height: 1.5; margin-top: .6em; text-transform: uppercase; letter-spacing: calc(var(--w) * 1.5 / var(--D)); }
+.rule { height: calc(var(--w) * 3 / var(--D)); background:
+  radial-gradient(circle, var(--ink) 1.2px, transparent 1.6px) center / 6px 100% no-repeat,
+  linear-gradient(var(--ink), var(--ink)) left center / 44% 1px no-repeat,
+  linear-gradient(var(--ink), var(--ink)) right center / 44% 1px no-repeat; opacity: .7; }
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; text-transform: uppercase;
+  height: calc(var(--w) * var(--bh, 45) / var(--D)); padding: 0 calc(var(--w) * 8 / var(--D)); font-family: var(--body); color: var(--ink); border: 1px solid var(--ink); cursor: pointer; }
+.btn.solid { background: var(--ink); color: var(--bg); }
+.btn { flex-direction: column; } .btn small { font-size: .68em; text-transform: none; letter-spacing: .03em; margin-top: .25em; line-height: 1.2; }
+.btn:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
+.ct a { color: inherit; text-decoration: none; }
+
+/* ---------- page 1: the envelope (Canva section 1), shown first; tapping it opens the names page ---------- */
+.env { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--bg); transition: opacity .8s ease .45s, visibility 0s linear 1.3s; }
+.env-btn { position: relative; width: calc(var(--w) * 346 / 376); padding: 0; border: 0; background: none; cursor: pointer;
+  transition: transform .95s cubic-bezier(.55, 0, .3, 1), opacity .7s ease .15s; }
+.env-btn img { width: 100%; height: auto; }
+.env-btn:focus-visible { outline: 2px solid var(--brown); outline-offset: 6px; border-radius: 12px; }
+.env-hint { margin: calc(var(--w) * 18 / 376) 0 0; text-align: center; font: 400 14px var(--body); letter-spacing: .1em; color: var(--brown); animation: envPulse 2.4s ease-in-out infinite; }
+.env-hint span { display: block; margin-top: 2px; font: 500 13px var(--zh); letter-spacing: .16em; }
+@keyframes envPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+body.opening .env-btn { transform: translateY(12vh) scale(.8); opacity: 0; }
+body.opening .env-hint { opacity: 0; animation: none; transition: opacity .3s; }
+body.opening .env, body.open .env { opacity: 0; visibility: hidden; pointer-events: none; }
+body.open .env { display: none; }
+body.closed .pg { visibility: hidden; }
+body.opening .pg, body.open .pg { animation: pageOut 1.2s cubic-bezier(.2, .7, .2, 1) .3s both; }
+@keyframes pageOut { from { opacity: 0; transform: translateY(16vh) scale(.92); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .env-hint { animation: none; } body.opening .pg, body.open .pg { animation: none; } }
+
+/* ---------- music button and the game pop-up ---------- */
+.music { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 30; width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid rgba(34, 34, 34, .25); background: rgba(251, 247, 238, .92); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.music svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music .ico-off { display: none; }
+.music.off .ico-on { display: none; }
+.music.off .ico-off { display: block; }
+.music[hidden] { display: none; }
+.gamebox { position: fixed; inset: 0; z-index: 80; background: var(--bg); }
+.gamebox iframe { display: block; width: 100%; height: 100%; border: 0; }
+.gamebox-close { position: absolute; top: max(10px, env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid rgba(34, 34, 34, .3); background: var(--bg); color: var(--ink); font-size: 26px; line-height: 40px; cursor: pointer; }
+body.lb-open { overflow: hidden; }
+
+/* ---------- laptop / PC: the Canva desktop layout (1366 x 768 per section, scaled to fit the window like Canva) ---------- */
+.pg-d { --D: 1366; --w: var(--wd, 100vw); display: none; }
+@media (min-width: 768px) {
+  .pg-m { display: none; }
+  .pg-d { display: block; }
+  .env-btn { width: calc(var(--wd, 100vw) * 600 / 1366); }
+  .env-hint { margin-top: calc(var(--wd, 100vw) * 14 / 1366); font-size: clamp(16px, 1.25vw, 24px); }
+  .env-hint span { font-size: clamp(13px, 1vw, 19px); }
+}
+[data-version="church"] .evt-d { --h: 493 !important; }
+[data-version="church"] .dress-d { translate: 0 calc(var(--w) * -230 / var(--D)); }
+[data-version="dinner"] .evt-d { --h: 482 !important; }
+[data-version="dinner"] .evt-d .v-both > *, [data-version="dinner"] .dress-d { translate: 0 calc(var(--w) * -220 / var(--D)); }
+
+/* phone: the names page fills the whole screen (names centred), so the photos only come after scrolling */
+.hero { height: max(calc(var(--w) * 490 / var(--D)), 100vh); height: max(calc(var(--w) * 490 / var(--D)), 100svh); }
+.hero-in { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--w) * 490 / var(--D)); transform: translateY(-50%); }
+.scroll-cue { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: 14px; height: 14px; margin-left: -7px;
+  border-right: 1.5px solid var(--brown); border-bottom: 1.5px solid var(--brown); transform: rotate(45deg); opacity: .55; animation: cue 1.8s ease-in-out 1.6s infinite; }
+@keyframes cue { 0%, 100% { translate: 0 0; opacity: .25; } 50% { translate: 0 8px; opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
+
+/* our names at the very bottom (from the earlier version) */
+.foot { margin: 0; padding: 34px 0 calc(64px + env(safe-area-inset-bottom, 0px)); text-align: center;
+  font: 400 clamp(26px, 3vw, 44px)/1.2 var(--names); color: var(--brown); }
+.foot span { display: block; margin-top: 6px; font: 500 clamp(13px, 1vw, 16px) var(--zh); letter-spacing: .18em; }
+body.closed .foot { visibility: hidden; }
+body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .7, .2, 1) .3s both; }
+</style>
+</head>
+<body class="closed" data-version="dinner">
+
+<!-- page 1: the envelope -->
+<div class="env" id="env">
+  <button class="env-btn" id="env-btn" type="button" aria-label="Open the envelope">
+    <img src="../c/envelope.png" width="771" height="800" alt="A watercolour envelope with flowers and a wax seal">
+  </button>
+  <p class="env-hint">Tap the envelope to open<span>点击信封打开</span></p>
+</div>
+
+<main class="pg pg-m">
+  <!-- Canva section 3: names between the wildflower and the hibiscus (her update of 16 Dec 2026) -->
+  <section class="s hero" style="--h:490" aria-label="Yoong Ming and Cassey, save the date, 1 May 2027">
+   <div class="hero-in">
+    <img class="a" style="--x:15;--y:77;--ww:93" src="../c/wildflower.png" alt="">
+    <img class="a" style="--x:68;--y:248;--ww:240" src="../c/hibiscus.png" alt="">
+    <h1 class="a t names c slant" data-tw="254" style="--x:62;--y:5;--ww:340;--fs:34.8;--lh:76;margin:0;font-weight:400">Yoong Ming</h1>
+    <p class="a t names c slant" data-tw="24" style="--x:206;--y:60;--ww:80;--fs:24;--lh:44" aria-hidden="true">&amp;</p>
+    <p class="a t names c slant" data-tw="115" style="--x:149;--y:86;--ww:200;--fs:35;--lh:76">Cassey</p>
+    <p class="a t caps green c" data-tw="177" style="--x:115;--y:168;--ww:260;--fs:16;--lh:19.2">Save the Date:</p>
+    <p class="a t date green c" data-tw="135" style="--x:113;--y:200;--ww:260;--fs:17.8;--lh:21.4">May 01, 2027</p>
+   </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
+  </section>
+
+  <!-- Canva section 3: deer photo (380 px) -->
+  <section class="s" style="--h:278;--cut:62">
+    <div class="a hh fr" style="--x:15;--y:92;--ww:346;--hh:218"><img src="../c/ph-deer.jpg" alt="Yoong Ming and Cassey with two deer, holding a sign: 好久不见，婚礼见，2027.05.01" style="object-position:50% 62%"></div>
+  </section>
+
+  <!-- Canva section 4: Our Story and two photos (1357 px) -->
+  <section class="s" style="--h:1299;--cut:32" aria-labelledby="st-h">
+    <h2 class="a t title c" id="st-h" data-tw="99" style="--x:66;--y:58;--ww:244;--fs:105.6;--lh:105.3">Our</h2>
+    <p class="a t title c" data-tw="152" style="--x:66;--y:163;--ww:244;--fs:105.6;--lh:105.3" aria-hidden="true">Story</p>
+    <p class="a t j" style="--x:42;--y:285;--ww:291;--fs:12.7;--lh:19">We met at church, and our very first conversation was about… how good the curry tom yam was. 🍲</p>
+    <p class="a t j" style="--x:42;--y:323;--ww:291;--fs:12.7;--lh:19">Our first date was a walk in the park, just walking and talking. That one conversation turned into many more, and many more good meals together.</p>
+    <p class="a t j" style="--x:42;--y:399;--ww:291;--fs:12.7;--lh:19">Then came the proposal. Cassey thought she was going on a girls' trip, until Yoong Ming suddenly appeared to surprise her. 💍</p>
+    <p class="a t j" style="--x:42;--y:475;--ww:291;--fs:12.7;--lh:19"><span class="together-days">1,396</span> days together and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
+    <div class="a hh fr" style="--x:23;--y:564;--ww:330;--hh:436"><img src="../c/ph-proposal.jpg" alt="Yoong Ming and Cassey at the proposal, with flowers and balloons" loading="lazy" style="object-position:50% 50%"></div>
+    <div class="a hh fr" style="--x:52;--y:1016;--ww:272;--hh:283"><img src="../c/ph-selfie.jpg" alt="Yoong Ming and Cassey taking a selfie at night, Cassey holding a bouquet" loading="lazy" style="object-position:50% 50%"></div>
+  </section>
+
+  <!-- Canva section 5: flowers and Marriage Scripture (her update of 16 Dec 2026: red flowers between the title and the verses, one paragraph; the pink flower sits 35 px higher than hers to clear the title) -->
+  <section class="s" style="--h:885" aria-labelledby="sc-h">
+    <img class="a" style="--x:-4;--y:277;--ww:144;rotate:28deg" src="../c/tulips.png" alt="" loading="lazy">
+    <img class="a" style="--x:326;--y:77;--ww:48;rotate:-22deg" src="../c/blossom.png" alt="" loading="lazy">
+    <h2 class="a t title c" id="sc-h" data-tw="312" style="--x:-105;--y:118;--ww:586;--fs:63.3;--lh:88.7">Marriage Scripture</h2>
+    <div class="a rule" style="--x:134;--y:213;--ww:108"></div>
+    <p class="a t c" data-th="376" style="--x:15;--y:511;--ww:346;--fs:16;--lh:24.6">Submit to one another out of reverence for Christ. Wives, submit yourselves to your own husbands as you do to the Lord. For the husband is the head of the wife as Christ is the head of the church, his body, of which he is the Savior. Now as the church submits to Christ, so also wives should submit to their husbands in everything. Husbands, love your wives, just as Christ loved the church and gave himself up for her to make her holy, cleansing her by the washing with water through the word, and to present her to himself as a radiant church, without stain or wrinkle or any other blemish, but holy and blameless.<span class="ref green">Ephesians 5:21–27</span></p>
+  </section>
+
+  <!-- Canva section 6: Dinner Reception, Dress Code (742 px) -->
+  <section class="s evt" style="--h:681;--cut:40">
+    <div class="v-both">
+      <h2 class="a t title c" data-tw="276" style="--x:-104;--y:287;--ww:585;--fs:63.3;--lh:88.6">Dinner Reception</h2>
+      <p class="a t c" style="--x:15;--y:379;--ww:346;--fs:12.7;--lh:17.4">Surrounded by our closest family and friends, we would love for you to join us as we celebrate the joy of our marriage at an intimate wedding dinner reception.</p>
+      <p class="a t c" style="--x:15;--y:431;--ww:346;--fs:12.7;--lh:17.4">We look forward to sharing this special evening with you. Further details will be shared through our wedding RSVP website.</p>
+      <div class="a rule" style="--x:134;--y:498;--ww:108"></div>
+    </div>
+    <h2 class="a t title c dress" data-tw="170" style="--x:-104;--y:512;--ww:585;--fs:63.3;--lh:88.6">Dress Code</h2>
+    <p class="a t c dress" style="--x:15;--y:604;--ww:346;--fs:12.7;--lh:17.4">We may be sharing specific dress code guidance with different groups of family and friends separately.</p>
+    <p class="a t c dress" style="--x:15;--y:638;--ww:346;--fs:12.7;--lh:17.4">If you have not received any specific instructions, we kindly suggest smart casual attire.</p>
+    <p class="a t c dress" style="--x:15;--y:673;--ww:346;--fs:12.7;--lh:17.4">We look forward to celebrating with you!</p>
+  </section>
+
+  <!-- Canva section 7: lake photo (380 px) -->
+  <section class="s" style="--h:278;--cut:62">
+    <div class="a hh fr" style="--x:15;--y:92;--ww:346;--hh:218"><img src="../c/ph-lake.jpg" alt="Yoong Ming and Cassey sitting by a lake at dusk" loading="lazy" style="object-position:50% 84%"></div>
+  </section>
+
+  <!-- Canva section 8: Contact Details, buttons, kimono photo (878 px) -->
+  <section class="s ct" style="--h:713;--cut:90" aria-labelledby="ct-h">
+    <h2 class="a t title" id="ct-h" data-tw="295" style="--x:28;--y:123;--ww:330;--fs:84.3;--lh:65.6">Contact Details</h2>
+    <p class="a t" style="--x:28;--y:218;--ww:118;--fs:13.7;--lh:19">Yoong Ming</p>
+    <p class="a t" style="--x:184;--y:218;--ww:190;--fs:12.7;--lh:17.4"><a href="tel:+60109889156">(60) 10-988 9156</a><br><a href="mailto:hoyoongming@hotmail.com">hoyoongming@hotmail.com</a></p>
+    <p class="a t" style="--x:28;--y:265;--ww:118;--fs:13.7;--lh:19">Cassey</p>
+    <p class="a t" style="--x:184;--y:265;--ww:190;--fs:12.7;--lh:17.4"><a href="tel:+60182668263">(60) 18-266 8263</a><br><a href="mailto:cassey.sou@gmail.com">cassey.sou@gmail.com</a></p>
+    <a class="a t btn solid cal" target="_blank" rel="noopener" style="--x:28;--y:314;--ww:146;--fs:13.7;--lh:19">Add the date to Google Calendar</a>
+    <a class="a t btn" href="/play/" style="--x:197;--y:314;--ww:146;--fs:13.7;--lh:19">Play a mini game<small>(while waiting for the day)</small></a>
+    <div class="a hh fr" style="--x:28;--y:374;--ww:316;--hh:409"><img src="../c/ph-kimono.jpg" alt="Yoong Ming and Cassey in kimono beside rows of capsule machines" loading="lazy" style="object-position:50% 48%"></div>
+  </section>
+</main>
+
+<!-- laptop / PC layout: the Canva desktop design, each section 1366 x 768 -->
+<main class="pg pg-d">
+  <section class="s" style="--h:768" aria-label="Yoong Ming and Cassey, save the date, 1 May 2027">
+    <img class="a" style="--x:69;--y:237;--ww:254" src="../c/wildflower.png" alt="">
+    <img class="a" style="--x:1036;--y:131;--ww:303" src="../c/hibiscus.png" alt="">
+    <p class="a t names c slant" data-tw="687" style="--x:203;--y:124;--ww:900;--fs:130;--lh:200">Yoong Ming</p>
+    <p class="a t names c slant" data-tw="63" style="--x:593;--y:277;--ww:200;--fs:87;--lh:120" aria-hidden="true">&amp;</p>
+    <p class="a t names c slant" data-tw="316" style="--x:449;--y:340;--ww:500;--fs:130;--lh:200">Cassey</p>
+    <p class="a t caps green c" data-tw="475" style="--x:187;--y:551;--ww:1010;--fs:60;--lh:72">Save the Date:</p>
+    <p class="a t date green c" data-tw="363" style="--x:179;--y:642;--ww:1010;--fs:66.7;--lh:80">May 01, 2027</p>
+  </section>
+
+  <section class="s" style="--h:656;--cut:70">
+    <div class="a hh fr" style="--x:217;--y:117;--ww:893;--hh:564"><img src="../c/ph-deer.jpg" alt="Yoong Ming and Cassey with two deer, holding a sign: 好久不见，婚礼见，2027.05.01" style="object-position:50% 71%"></div>
+  </section>
+
+  <section class="s" style="--h:718;--cut:20">
+    <h2 class="a t title c" data-tw="149" style="--x:84;--y:73;--ww:308;--fs:133.4;--lh:133">Our</h2>
+    <p class="a t title c" data-tw="192" style="--x:84;--y:206;--ww:308;--fs:133.4;--lh:133" aria-hidden="true">Story</p>
+    <p class="a t j" style="--x:54;--y:359;--ww:368;--fs:16;--lh:24">We met at church, and our very first conversation was about… how good the curry tom yam was. 🍲</p>
+    <p class="a t j" style="--x:54;--y:407;--ww:368;--fs:16;--lh:24">Our first date was a walk in the park, just walking and talking. That one conversation turned into many more, and many more good meals together.</p>
+    <p class="a t j" style="--x:54;--y:503;--ww:368;--fs:16;--lh:24">Then came the proposal. Cassey thought she was going on a girls' trip, until Yoong Ming suddenly appeared to surprise her. 💍</p>
+    <p class="a t j" style="--x:54;--y:599;--ww:368;--fs:16;--lh:24"><span class="together-days">1,396</span> days together and counting. Through it all, God has been leading our story. Now we're getting married, and we'd love for you to be there to celebrate with us.</p>
+    <div class="a hh fr" style="--x:474;--y:125;--ww:417;--hh:551"><img src="../c/ph-proposal.jpg" alt="Yoong Ming and Cassey at the proposal, with flowers and balloons" loading="lazy"></div>
+    <div class="a hh fr" style="--x:966;--y:222;--ww:344;--hh:358"><img src="../c/ph-selfie.jpg" alt="Yoong Ming and Cassey taking a selfie at night, Cassey holding a bouquet" loading="lazy"></div>
+  </section>
+
+  <section class="s" style="--h:653;--cut:40">
+    <img class="a" style="--x:-23;--y:403;--ww:178;rotate:28deg" src="../c/tulips.png" alt="" loading="lazy">
+    <img class="a" style="--x:1182;--y:61;--ww:173;rotate:-22deg" src="../c/blossom.png" alt="" loading="lazy">
+    <h2 class="a t title c" data-tw="393" style="--x:313;--y:64;--ww:740;--fs:80;--lh:112">Marriage Scripture</h2>
+    <div class="a rule" style="--x:615;--y:204;--ww:136"></div>
+    <p class="a t c" data-th="250" style="--x:263;--y:236;--ww:840;--fs:20;--lh:31">Submit to one another out of reverence for Christ. Wives, submit yourselves to your own husbands as you do to the Lord. For the husband is the head of the wife as Christ is the head of the church, his body, of which he is the Savior. Now as the church submits to Christ, so also wives should submit to their husbands in everything. Husbands, love your wives, just as Christ loved the church and gave himself up for her to make her holy, cleansing her by the washing with water through the word, and to present her to himself as a radiant church, without stain or wrinkle or any other blemish, but holy and blameless.<span class="ref green">Ephesians 5:21–27</span></p>
+  </section>
+
+  <section class="s evt-d" style="--h:702;--cut:45">
+    <div class="v-both">
+      <h2 class="a t title c" data-tw="348" style="--x:314;--y:291;--ww:739;--fs:80;--lh:112">Dinner Reception</h2>
+      <p class="a t c" style="--x:77;--y:407;--ww:1212;--fs:16;--lh:22">Surrounded by our closest family and friends, we would love for you to join us as we celebrate the joy of our marriage at an intimate wedding dinner reception.</p>
+      <p class="a t c" style="--x:77;--y:429;--ww:1212;--fs:16;--lh:22">We look forward to sharing this special evening with you. Further details will be shared through our wedding RSVP website.</p>
+      <div class="a rule" style="--x:615;--y:498;--ww:136"></div>
+    </div>
+    <h2 class="a t title c dress-d" data-tw="215" style="--x:314;--y:521;--ww:739;--fs:80;--lh:112">Dress Code</h2>
+    <p class="a t c dress-d" style="--x:313;--y:637;--ww:740;--fs:16;--lh:22">We may be sharing specific dress code guidance with different groups of family and friends separately.</p>
+    <p class="a t c dress-d" style="--x:313;--y:659;--ww:740;--fs:16;--lh:22">If you have not received any specific instructions, we kindly suggest smart casual attire.</p>
+    <p class="a t c dress-d" style="--x:313;--y:681;--ww:740;--fs:16;--lh:22">We look forward to celebrating with you!</p>
+  </section>
+
+  <section class="s" style="--h:656;--cut:70">
+    <div class="a hh fr" style="--x:217;--y:117;--ww:893;--hh:564"><img src="../c/ph-lake.jpg" alt="Yoong Ming and Cassey sitting by a lake at dusk" loading="lazy" style="object-position:50% 89%"></div>
+  </section>
+
+  <section class="s ct" style="--h:624;--cut:85">
+    <h2 class="a t title" data-tw="373" style="--x:112;--y:155;--ww:404;--fs:106.5;--lh:82.9">Contact Details</h2>
+    <p class="a t" style="--x:112;--y:284;--ww:149;--fs:17.3;--lh:24">Yoong Ming</p>
+    <p class="a t" style="--x:309;--y:284;--ww:291;--fs:16;--lh:22"><a href="tel:+60109889156">(60) 10-988 9156</a><br><a href="mailto:hoyoongming@hotmail.com">hoyoongming@hotmail.com</a></p>
+    <p class="a t" style="--x:112;--y:368;--ww:149;--fs:17.3;--lh:24">Cassey</p>
+    <p class="a t" style="--x:309;--y:368;--ww:291;--fs:16;--lh:22"><a href="tel:+60182668263">(60) 18-266 8263</a><br><a href="mailto:cassey.sou@gmail.com">cassey.sou@gmail.com</a></p>
+    <a class="a t btn solid cal" target="_blank" rel="noopener" style="--x:112;--y:454;--ww:185;--bh:57;--fs:17.3;--lh:24">Add the date to Google Calendar</a>
+    <a class="a t btn" href="/play/" style="--x:331;--y:454;--ww:185;--bh:57;--fs:17.3;--lh:24">Play a mini game<small>(while waiting for the day)</small></a>
+    <div class="a hh fr" style="--x:731;--y:132;--ww:400;--hh:517"><img src="../c/ph-kimono.jpg" alt="Yoong Ming and Cassey in kimono beside rows of capsule machines" loading="lazy"></div>
+  </section>
+</main>
+
+<p class="foot">Yoong Ming &amp; Cassey<span>何勇明 · 苏泳霖 · 2027.05.01</span></p>
+
+<audio id="bgm" src="../song.m4a" preload="auto"></audio>
+<button class="music" id="music" type="button" aria-label="Mute music" hidden>
+  <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<script>
+(function () {
+  "use strict";
+  var B = document.body.classList;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // always start at the top with the envelope closed (browsers otherwise jump back or restore a half-open page)
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
+
+  // calendar: church + dinner (the church-only page swaps these two values)
+  var CAL_DATES = "20270501T103000Z/20270501T143000Z";
+  var CAL_PLACE = "Rama V, No. 5 Jalan U-Thant, Kuala Lumpur";
+  var CAL_DETAILS = "Wedding dinner at Rama V, No. 5 Jalan U-Thant, KL (guests arrive 6:30 pm)\nFormal invitation to follow.";
+  var calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent("Yoong Ming & Cassey's Wedding")
+    + "&dates=" + CAL_DATES + "&details=" + encodeURIComponent(CAL_DETAILS)
+    + "&location=" + encodeURIComponent(CAL_PLACE);
+  document.querySelectorAll(".cal").forEach(function (a) { a.href = calUrl; });
+
+  // days together, counted from 27 Feb 2023
+  var together = Math.floor((Date.now() - Date.UTC(2023, 1, 26, 16)) / 86400000);
+  document.querySelectorAll(".together-days").forEach(function (el) { el.textContent = together.toLocaleString("en-US"); });
+
+  // open the envelope: it sinks and fades while the names page comes up out of it, then the page scrolls freely
+  var opened = false;
+  function open(instant) {
+    if (opened) return; opened = true;
+    window.scrollTo(0, 0);
+    if (instant || reduce) { B.remove("closed"); B.add("open"); reveal(); return; }
+    B.add("opening");
+    setTimeout(function () { B.remove("closed"); reveal(); }, 700);
+    setTimeout(function () { B.remove("opening"); B.add("open"); }, 1500);
+  }
+  document.getElementById("env-btn").addEventListener("click", open);
+  document.getElementById("env").addEventListener("click", function (e) { if (e.target.id === "env") open(); });
+
+  // sections fade in as they scroll into view
+  var rv = Array.prototype.slice.call(document.querySelectorAll(".rv"));
+  function reveal() {
+    if (!("IntersectionObserver" in window)) { rv.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    rv.forEach(function (el) { io.observe(el); });
+  }
+
+  // ---- background music: starts softly when the envelope is opened (browsers only allow sound after a tap) ----
+  var audio = document.getElementById("bgm"), mbtn = document.getElementById("music"), wantOn = true, resumeOnShow = false, fadeTimer = null;
+  audio.addEventListener("ended", function () { audio.currentTime = 0; audio.play().catch(function () {}); });
+  function fadeTo(target, ms) {
+    clearInterval(fadeTimer); var start = audio.volume, t0 = Date.now();
+    fadeTimer = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / ms); audio.volume = Math.max(0, Math.min(1, start + (target - start) * k)); if (k >= 1) clearInterval(fadeTimer); }, 50);
+  }
+  function setUi() { var on = !audio.paused; mbtn.classList.toggle("off", !on); mbtn.setAttribute("aria-label", on ? "Mute music" : "Play music"); }
+  function startMusic() {
+    // starts at once at full level (it used to fade in over 2.5 s, which felt like a delay)
+    clearInterval(fadeTimer); audio.volume = .55; var p = audio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  document.getElementById("env-btn").addEventListener("click", startMusic);
+  mbtn.addEventListener("click", function () {
+    if (audio.paused) { wantOn = true; audio.play().then(function () { fadeTo(.55, 800); setUi(); }).catch(function () {}); }
+    else { wantOn = false; audio.pause(); setUi(); }
+  });
+  audio.addEventListener("playing", function () { mbtn.hidden = false; setUi(); });
+  audio.addEventListener("pause", setUi);
+  audio.addEventListener("error", function () { mbtn.hidden = true; });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { resumeOnShow = !audio.paused; if (resumeOnShow) audio.pause(); }
+    else if (resumeOnShow && wantOn) audio.play().catch(function () {});
+  });
+
+  // ---- little game: opens on top of the page; music pauses and carries on when it is closed ----
+  var box = null, resumeMusic = false, lastFocus = null;
+  function closeGame() {
+    if (!box) return;
+    box.parentNode.removeChild(box); box = null; B.remove("lb-open");
+    if (resumeMusic) audio.play().catch(function () {});
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function openGame(e) {
+    e.preventDefault(); if (box) return;
+    lastFocus = document.activeElement;
+    resumeMusic = !audio.paused; if (resumeMusic) audio.pause();
+    box = document.createElement("div");
+    box.className = "gamebox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Run to Cassey game");
+    box.innerHTML = '<iframe src="/play/?embed=1" title="Run to Cassey game" allow="autoplay"></iframe>' +
+      '<button type="button" class="gamebox-close" aria-label="Close the game">&times;</button>';
+    document.body.appendChild(box); B.add("lb-open");
+    box.querySelector(".gamebox-close").addEventListener("click", closeGame);
+    box.querySelector("iframe").focus();
+  }
+  document.querySelectorAll('a[href="/play/"]').forEach(function (a) { a.addEventListener("click", openGame); });
+  window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data === "ymc-close-game") closeGame(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box) closeGame(); });
+
+  // The stand-in fonts are wider than Canva's, so size each title to the width it shows in Canva (data-tw, Canva px)
+  // and shrink the long scripture paragraphs until they fit their Canva height (data-th)
+  function fitText() {
+    // laptop layout: like Canva, each 1366 x 768 section fits the window's width and height
+    var root = document.documentElement;
+    root.style.setProperty("--wd", Math.min(root.clientWidth, window.innerHeight * 1366 / 768) + "px");
+    document.querySelectorAll("[data-tw]").forEach(function (el) {
+      var pg = el.closest(".pg"), w = pg.getBoundingClientRect().width; if (!w) return;   // the hidden layout is skipped
+      var u = w / (pg.classList.contains("pg-d") ? 1366 : 376);
+      el.style.fontSize = "";
+      var r = document.createRange(); r.selectNodeContents(el);
+      var tw = r.getBoundingClientRect().width;
+      if (tw > 0) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * (+el.dataset.tw * u) / tw) + "px";
+    });
+    document.querySelectorAll(".pg").forEach(function (pg) {
+      var w = pg.getBoundingClientRect().width; if (!w) return;
+      var u = w / (pg.classList.contains("pg-d") ? 1366 : 376);
+      var fit = pg.querySelectorAll("[data-th]"), least = Infinity;
+      fit.forEach(function (el) {
+        el.style.fontSize = "";
+        var fs = parseFloat(getComputedStyle(el).fontSize), max = +el.dataset.th * u + 1, i = 0;
+        while (el.offsetHeight > max && i++ < 25) { fs *= 0.97; el.style.fontSize = fs + "px"; }
+        least = Math.min(least, fs);
+      });
+      fit.forEach(function (el) { el.style.fontSize = least + "px"; });   // paragraphs in one layout share one size
+    });
+  }
+  fitText();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
+  window.addEventListener("resize", fitText);
+
+  // "#open" at the end of the link skips the envelope (kept last, once everything above is set up)
+  if (location.hash === "#open") open(true);
+})();
+</script>
+
+</body>
+</html>

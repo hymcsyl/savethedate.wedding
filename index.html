@@ -47,6 +47,9 @@ img { display: block; }
 /* church-only page: Dress Code moves up into the space the dinner part leaves */
 [data-version="church"] .evt { --h: 450 !important; }
 [data-version="church"] .dress { translate: 0 calc(var(--w) * -231 / var(--D)); }
+/* dinner-only page (/peace/): the church part is removed by the build script, the dinner part and Dress Code move up */
+[data-version="dinner"] .evt { --h: 450 !important; }
+[data-version="dinner"] .evt .v-both > *, [data-version="dinner"] .dress { translate: 0 calc(var(--w) * -231 / var(--D)); }
 
 /* one Canva section = .s with its Canva height; one Canva element = .a placed with Canva x, y, width (and height) */
 .pg { position: relative; width: var(--w); margin: 0 auto; }
@@ -126,6 +129,8 @@ body.lb-open { overflow: hidden; }
 }
 [data-version="church"] .evt-d { --h: 493 !important; }
 [data-version="church"] .dress-d { translate: 0 calc(var(--w) * -230 / var(--D)); }
+[data-version="dinner"] .evt-d { --h: 482 !important; }
+[data-version="dinner"] .evt-d .v-both > *, [data-version="dinner"] .dress-d { translate: 0 calc(var(--w) * -220 / var(--D)); }
 
 /* phone: the names page fills the whole screen (names centred), so the photos only come after scrolling */
 .hero { height: max(calc(var(--w) * 490 / var(--D)), 100vh); height: max(calc(var(--w) * 490 / var(--D)), 100svh); }
@@ -196,9 +201,11 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
 
   <!-- Canva section 6: Holy Matrimony, Dinner Reception, Dress Code (742 px) -->
   <section class="s evt" style="--h:681;--cut:40">
+    <div class="v-church">
     <h2 class="a t title c" data-tw="290" style="--x:-104;--y:56;--ww:585;--fs:63.3;--lh:88.6">Holy Matrimony</h2>
     <p class="a t c" style="--x:15;--y:148;--ww:346;--fs:12.7;--lh:17.4">As a way of honouring God and placing Him at the heart of our marriage, we will be holding our Holy Matrimony ceremony at Petaling Jaya Evangelical Free Church (PJEFC). We would be honoured to have you join us as we celebrate this special and meaningful beginning of our journey together. Further details will be shared through our RSVP link.</p>
     <div class="a rule" style="--x:134;--y:273;--ww:108"></div>
+    </div>
     <div class="v-both">
       <h2 class="a t title c" data-tw="276" style="--x:-104;--y:287;--ww:585;--fs:63.3;--lh:88.6">Dinner Reception</h2>
       <p class="a t c" style="--x:15;--y:379;--ww:346;--fs:12.7;--lh:17.4">Surrounded by our closest family and friends, we would love for you to join us as we celebrate the joy of our marriage at an intimate wedding dinner reception.</p>
@@ -265,9 +272,11 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
   </section>
 
   <section class="s evt-d" style="--h:702;--cut:45">
+    <div class="v-church">
     <h2 class="a t title c" data-tw="366" style="--x:314;--y:71;--ww:739;--fs:80;--lh:112">Holy Matrimony</h2>
     <p class="a t c" style="--x:77;--y:188;--ww:1212;--fs:16;--lh:22">As a way of honouring God and placing Him at the heart of our marriage, we will be holding our Holy Matrimony ceremony at Petaling Jaya Evangelical Free Church (PJEFC). We would be honoured to have you join us as we celebrate this special and meaningful beginning of our journey together. Further details will be shared through our RSVP link.</p>
     <div class="a rule" style="--x:615;--y:264;--ww:136"></div>
+    </div>
     <div class="v-both">
       <h2 class="a t title c" data-tw="348" style="--x:314;--y:291;--ww:739;--fs:80;--lh:112">Dinner Reception</h2>
       <p class="a t c" style="--x:77;--y:407;--ww:1212;--fs:16;--lh:22">Surrounded by our closest family and friends, we would love for you to join us as we celebrate the joy of our marriage at an intimate wedding dinner reception.</p>
@@ -317,11 +326,12 @@ body.opening .foot, body.open .foot { animation: pageOut 1.2s cubic-bezier(.2, .
 
   // calendar: church + dinner (the church-only page swaps these two values)
   var CAL_DATES = "20270501T020000Z/20270501T143000Z";
+  var CAL_PLACE = "PJEFC, Petaling Jaya";
   var CAL_DETAILS = "Church ceremony at PJEFC, Petaling Jaya (guests arrive 10:00 am)\nWedding dinner at Rama V, No. 5 Jalan U-Thant, KL (guests arrive 6:30 pm)\nFormal invitation to follow.";
   var calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent("Yoong Ming & Cassey's Wedding")
     + "&dates=" + CAL_DATES + "&details=" + encodeURIComponent(CAL_DETAILS)
-    + "&location=" + encodeURIComponent("PJEFC, Petaling Jaya");
+    + "&location=" + encodeURIComponent(CAL_PLACE);
   document.querySelectorAll(".cal").forEach(function (a) { a.href = calUrl; });
 
   // days together, counted from 27 Feb 2023
